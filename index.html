@@ -469,6 +469,9 @@ body.dark .health{background:linear-gradient(180deg,#1d2230,#191e2b);border-colo
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
 
+/* 自动优化报告 */
+.opt-report{margin-top:12px;padding:12px 14px;background:var(--accent-soft);border:1px solid var(--line);border-radius:10px;font-size:13px;line-height:1.75;max-height:360px;overflow:auto;animation:cardIn .35s var(--ease) both}
+
 /* ---------- Print ---------- */
 @media print{
   html,body{background:#fff!important;height:auto;overflow:visible}
@@ -582,6 +585,8 @@ body.dark .dropzone{color:var(--muted)}
           <button class="top-btn ghost" onclick="closeMore();openImport()">导入已有简历</button>
           <button class="top-btn ghost" onclick="closeMore();openExamplePicker()">载入示例</button>
           <button class="top-btn ghost" onclick="closeMore();toggleJdPanel()">JD 关键词匹配</button>
+          <button class="top-btn accent" onclick="closeMore();autoOptimizeAll()">⚡ 一键自动优化</button>
+          <button class="top-btn ghost" onclick="closeMore();openApplyHelper()">🚀 投递助手</button>
           <button class="top-btn ghost" onclick="closeMore();applyStarToProjects()">一键 STAR 结构化</button>
           <button class="top-btn ghost" onclick="closeMore();resetAppearance()">重置外观</button>
           <button class="top-btn ghost" onclick="closeMore();showShortcuts()">快捷键</button>
@@ -654,6 +659,84 @@ body.dark .dropzone{color:var(--muted)}
       <button class="top-btn ghost" onclick="closeImport()">取消</button>
       <button class="top-btn primary" onclick="doImport()">开始导入</button>
     </div>
+  </div>
+</div>
+
+<!-- 自动优化报告 modal -->
+<div class="modal-bg" id="optReportModal" onclick="if(event.target===this)closeOptReport()">
+  <div class="modal" style="max-width:600px">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
+      <h3 style="margin:0">⚡ 一键自动优化报告</h3>
+      <button onclick="closeOptReport()" style="color:var(--muted);font-size:20px;line-height:1">×</button>
+    </div>
+    <div id="optReportBody"></div>
+  </div>
+</div>
+
+<!-- 投递助手 modal（整合 get_jobs 配置流程） -->
+<div class="modal-bg" id="applyModal" onclick="if(event.target===this)closeApplyHelper()">
+  <div class="modal" style="max-width:640px">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
+      <h3 style="margin:0">🚀 投递助手 · 自动投递配置</h3>
+      <button onclick="closeApplyHelper()" style="color:var(--muted);font-size:20px;line-height:1">×</button>
+    </div>
+    <p style="color:var(--muted);font-size:13px;margin:6px 0 10px">基于开源项目 <b>loks666/get_jobs</b>（工作无忧）：从当前简历自动生成投递关键词、个性化打招呼语与配置文件，一键复制到 get_jobs 使用。</p>
+
+    <h4 style="margin:10px 0 6px;font-size:13px">1️⃣ 选择投递平台</h4>
+    <div class="ai-quick" style="display:flex;flex-wrap:wrap;gap:6px">
+      <label class="toggle-chip" style="cursor:pointer"><input type="checkbox" id="pBoss" checked style="accent-color:var(--accent);margin-right:4px">Boss直聘 ⭐推荐</label>
+      <label class="toggle-chip" style="cursor:pointer"><input type="checkbox" id="pLiepin" checked style="accent-color:var(--accent);margin-right:4px">猎聘 ⭐推荐</label>
+      <label class="toggle-chip" style="cursor:pointer"><input type="checkbox" id="p51" style="accent-color:var(--accent);margin-right:4px">51job</label>
+      <label class="toggle-chip" style="cursor:pointer"><input type="checkbox" id="pZhilian" style="accent-color:var(--accent);margin-right:4px">智联招聘</label>
+    </div>
+
+    <h4 style="margin:12px 0 6px;font-size:13px">2️⃣ 投递设置</h4>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      <div class="field"><label>目标城市</label><input id="apCity" placeholder="如：上海"></div>
+      <div class="field"><label>期望薪资</label><input id="apSalary" placeholder="如：15-25K"></div>
+    </div>
+    <div class="field"><label>投递关键词（自动生成，可编辑；每行一个）</label>
+      <textarea id="apKeywords" rows="3"></textarea></div>
+    <div class="knob-row" style="margin:2px 0 10px">
+      <button class="mini-btn ghost" onclick="genKeywords()">🔄 根据简历重新生成关键词</button>
+    </div>
+
+    <h4 style="margin:10px 0 6px;font-size:13px">3️⃣ 打招呼语（get_jobs sayHi，Boss 直聘用）</h4>
+    <div class="field"><textarea id="apSayHi" rows="3"></textarea></div>
+    <div class="knob-row" style="margin:2px 0 10px">
+      <button class="top-btn accent" onclick="genSayHi()">✨ 根据简历生成打招呼语</button>
+      <button class="mini-btn ghost" onclick="copySayHi()">复制</button>
+    </div>
+
+    <h4 style="margin:10px 0 6px;font-size:13px">4️⃣ 环境配置 .env（复制到 get_jobs 项目根目录）</h4>
+    <div class="field"><textarea id="apEnv" rows="4" style="font-family:ui-monospace,monospace;font-size:12px"></textarea></div>
+    <div class="knob-row" style="margin:2px 0 10px">
+      <button class="top-btn primary" onclick="buildEnv()">生成 .env 配置</button>
+      <button class="mini-btn ghost" onclick="copyEnv()">复制 .env</button>
+      <button class="mini-btn ghost" onclick="downloadEnv()">下载 .env</button>
+    </div>
+
+    <details style="margin-top:6px"><summary style="cursor:pointer;font-size:13px;font-weight:600;color:var(--accent)">📖 接入步骤与平台注意事项（点击展开）</summary>
+      <div class="opt-report" style="margin-top:8px;max-height:280px">
+        <b>接入步骤（来自 get_jobs 官方 README）</b>
+        <ol style="padding-left:18px;margin:6px 0">
+          <li><code>git clone https://github.com/loks666/get_jobs.git</code>（国内可用 Gitee 镜像）</li>
+          <li>配置环境：JDK 21 + Gradle（程序自动下载对应 chromedriver）</li>
+          <li>把本页生成的 <b>.env</b> 复制到项目根目录；启动 GetJobsApplication</li>
+          <li>打开网页端 <code>http://localhost:8888</code>，把本页生成的<b>城市 / 关键词 / 薪资 / 打招呼语</b>填入并保存</li>
+          <li>各平台扫码登录（Cookie 持久，约每周扫码一次），开始自动投递；结束后自动更新企业黑名单 + 企业微信推送</li>
+        </ol>
+        <b>平台注意事项</b>
+        <ul style="padding-left:18px;margin:6px 0">
+          <li><b>Boss直聘</b>：打招呼上限每日 150 次；投递结束自动拉黑不合适公司</li>
+          <li><b>猎聘</b>：需在<b>猎聘手机 App 最新版</b>设置打招呼语（默认或自定义均可）；微信扫码登录</li>
+          <li><b>智联招聘</b>：需先在平台指定默认投递简历（在线简历或附件简历），否则投递失败</li>
+          <li><b>51job / 智联</b>：平台现状一般，投递有上限，优先 Boss + 猎聘</li>
+          <li><b>图片简历</b>：把 PDF 转为 resume.jpg 放入 resources 目录，配置 sendImgResume=true 可自动发送，提高回复率</li>
+          <li><b>网络</b>：需关闭代理（针对国内平台）；AI 配置按 get_jobs 最新 README（.env 中 BASE_URL / API_KEY / MODEL）</li>
+        </ul>
+      </div>
+    </details>
   </div>
 </div>
 
@@ -1129,6 +1212,180 @@ function genSummary(){
   toast('已根据简历生成自我评价草稿，请微调后使用 ✓');
 }
 
+/* ================= 一键自动改简历（内置离线引擎） ================= */
+/* 单句改写：弱动词强化 + 长句拆分 + 量化占位 */
+function improveSentence(text){
+  let t=(text||'').trim();
+  if(!t) return {text:'', changed:false, tags:[]};
+  const tags=[];
+  const before=t;
+  // 1) 长段按 ；。折行（超过 90 字且无换行）
+  if(t.length>90 && !/\n/.test(t)){ t=t.replace(/([。；;])\s*/g,'$1\n').trim(); tags.push('断句'); }
+  // 2) 子句首弱动词 → 强动词
+  let weakFixed=0;
+  WEAK_VERBS.forEach(w=>{
+    const re=new RegExp('(^|[。；;\\n])\\s*'+w.w);
+    if(re.test(t)){ t=t.replace(new RegExp('(^|[。；;\\n])\\s*'+w.w,'g'), '$1'+w.s.split('/')[0]); weakFixed++; }
+  });
+  if(weakFixed) tags.push('弱动词强化×'+weakFixed);
+  // 3) 空泛词清理（"很多""一些"→ 具体占位）
+  if(/很多|一些|大量|若干/.test(t)){ t=t.replace(/很多|一些|大量|若干/g,'X 个').trim(); tags.push('空泛词量化'); }
+  // 4) 无量化 → 追加占位提示
+  if(!/\d/.test(t) && !/X/.test(t)){ t=t.replace(/[。\s]*$/,'')+'（建议补充量化：如提升 X% / 从 A 到 B）'; tags.push('量化占位'); }
+  // 5) 收尾标点
+  if(!/[。；\n）]$/.test(t)){ t+='。'; }
+  return {text:t, changed:t!==before, tags};
+}
+function autoOptimizeAll(){
+  const v=getActiveVer(); if(!v){ toast('暂无简历数据'); return; }
+  if(!confirm('一键自动优化将对全部经历/项目描述执行：断句、弱动词强化、空泛词量化、量化占位，并在需要时生成自我评价。\n\n继续？')){
+    closeMore(); return;
+  }
+  const report=[];
+  const stage=getStage(v);
+  const apply=(arrKey, field, label, nameFn)=>{
+    (v[arrKey]||[]).forEach((item,i)=>{
+      const r=improveSentence(item[field]);
+      if(r.changed){
+        report.push({label:label+' · '+(nameFn(item,i)), tags:r.tags});
+        item[field]=r.text;
+      }
+    });
+  };
+  apply('experiences','desc', stage==='social'?'工作经历':'实践经历', it=>it.org||it.role||'条目');
+  apply('projects','actions','项目 · 动作', it=>it.name||'项目');
+  apply('projects','results','项目 · 成果', it=>it.name||'项目');
+  // 技能描述里的空泛词
+  const sk=v.skills.tech||'';
+  if(/很多|一些|大量|若干/.test(sk)){ v.skills.tech=sk.replace(/很多|一些|大量|若干/g,'X 项'); report.push({label:'专业技能', tags:['空泛词量化']}); }
+  // 自我评价缺失 → 自动生成
+  let genSummaryFlag=false;
+  if(!v.summary){ genSummary(); genSummaryFlag=true; report.push({label:'自我评价', tags:['根据简历自动生成']}); }
+  saveState(); renderAll(); closeMore();
+  // 渲染报告
+  const body=document.getElementById('optReportBody');
+  if(body){
+    if(!report.length){
+      body.innerHTML='<p style="font-size:13px;color:var(--muted)">当前简历已较精炼，没有需要自动修改的条目 👍<br>可查看右侧「简历体检」的优先建议继续打磨。</p>';
+    }else{
+      body.innerHTML=`<p style="font-size:13px;margin:0 0 8px">共自动修改 <b style="color:var(--accent)">${report.length}</b> 处${genSummaryFlag?'（含自动生成自我评价）':''}，请逐条核对事实后微调：</p>`
+        +'<ul style="padding-left:18px;margin:0">'+report.map(r=>`<li style="margin:5px 0"><b>${esc(r.label)}</b>　${r.tags.map(t=>`<span style="font-size:11px;color:var(--accent);border:1px solid var(--line);border-radius:8px;padding:1px 7px;margin-right:4px;display:inline-block">${esc(t)}</span>`).join('')}</li>`).join('')+'</ul>'
+        +'<p style="font-size:12px;color:var(--muted);margin:10px 0 0">提示：量化占位（X）需替换为真实数字；改动均基于原文事实，未新增经历。</p>';
+    }
+  }
+  document.getElementById('optReportModal').classList.add('show');
+  toast('自动优化完成：修改 '+report.length+' 处 ✓');
+}
+function closeOptReport(){ document.getElementById('optReportModal').classList.remove('show'); }
+
+/* ================= 投递助手（整合 loks666/get_jobs 配置流程） ================= */
+const APPLY_KEYWORDS={
+  backend:['Java','后端开发','SpringBoot','微服务','服务端'],
+  frontend:['前端开发','Vue','React','小程序','TypeScript'],
+  test:['软件测试','自动化测试','测试开发','Selenium','Python'],
+  ops:['运维工程师','DevOps','SRE','Kubernetes','Linux'],
+  algo:['算法工程师','机器学习','深度学习','NLP','CV'],
+  embedded:['嵌入式软件','C++','单片机','驱动开发','RTOS'],
+  product:['产品经理','产品设计','需求分析','B端产品'],
+  admin:['人力资源','行政专员','财务会计','HRBP','招聘']
+};
+function genKeywords(){
+  const v=getActiveVer();
+  const roleId=(v&&v.roleId)||'backend';
+  const base=APPLY_KEYWORDS[roleId]||APPLY_KEYWORDS.backend;
+  // 从简历技能中补充 2 个关键词
+  const skills=(v&&v.skills.tech||'').split(/[；;。\n,，]/).map(s=>s.trim()).filter(s=>s.length>=2&&s.length<=12);
+  const extra=skills.filter(s=>!base.some(k=>s.includes(k)||k.includes(s))).slice(0,2);
+  document.getElementById('apKeywords').value=[...base,...extra].join('\n');
+  toast('已根据简历生成投递关键词 ✓');
+}
+function genSayHi(){
+  const v=getActiveVer(); if(!v) return;
+  const stage=getStage(v);
+  const role=roleName(v.roleId)||'目标岗位';
+  const kw=(document.getElementById('apKeywords').value||'').split('\n').map(s=>s.trim()).filter(Boolean);
+  const skills=(v.skills.tech||'').split(/[；;。\n]/).map(s=>s.replace(/^(熟练|精通|掌握|熟悉|能|会)/,'').trim()).filter(s=>s.length>1).slice(0,3);
+  const skillStr=skills.length?skills.join('、'):(kw.slice(0,3).join('、')||'相关技术');
+  const pool=[];
+  (v.experiences||[]).forEach(e=>{ if(e.desc) pool.push(...e.desc.split(/[。\n；;]/)); });
+  (v.projects||[]).forEach(p=>{ if(p.results) pool.push(...p.results.split(/[。\n；;]/)); });
+  let best=(pool.find(x=>/\d/.test(x))||'').trim();
+  if(best.length>50) best=best.slice(0,48)+'…';
+  const edu=(v.education&&v.education[0])||{};
+  let s;
+  if(stage==='social'){
+    const yrs=v.basic?.years||'X 年';
+    s=`您好！我有${yrs}${role}经验，专注${skillStr}方向；`+(best?`${best}。`:'')+`看到贵司该岗位与我的经历非常匹配，期待与您进一步沟通，可随时发送完整简历，谢谢！`;
+  }else{
+    const sch=edu.school||v.basic?.school||'';
+    const maj=edu.major||'';
+    s=`您好！我是${sch}${maj?maj+'专业':''}应届生，掌握${skillStr}；`+(best?`${best}。`:'')+`对贵司该岗位非常感兴趣，学习能力强、可尽快到岗，期待与您进一步沟通，谢谢！`;
+  }
+  document.getElementById('apSayHi').value=s;
+  toast('已根据简历生成打招呼语 ✓');
+}
+function applyPlatforms(){
+  const p=[];
+  if(document.getElementById('pBoss')?.checked) p.push('boss');
+  if(document.getElementById('pLiepin')?.checked) p.push('liepin');
+  if(document.getElementById('p51')?.checked) p.push('job51');
+  if(document.getElementById('pZhilian')?.checked) p.push('zhilian');
+  return p.length?p:['boss','liepin'];
+}
+function buildEnv(){
+  const city=document.getElementById('apCity').value.trim();
+  const salary=document.getElementById('apSalary').value.trim();
+  const kw=(document.getElementById('apKeywords').value||'').split('\n').map(s=>s.trim()).filter(Boolean).join('、');
+  const sayHi=document.getElementById('apSayHi').value.trim();
+  const platforms=applyPlatforms();
+  const v=getActiveVer();
+  const env=[
+    '# ============ get_jobs 环境配置（由 简历工坊 生成） ============',
+    '# 打招呼语（Boss 直聘使用；猎聘需在猎聘 App 中设置）',
+    `sayHi=${sayHi||'您好，我对贵司该岗位很感兴趣，期待与您沟通！'}`,
+    '',
+    '# ===== 企业微信推送（可选） =====',
+    'HOOK_URL=https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=your_key_here',
+    '',
+    '# ===== AI 配置（按 get_jobs 最新 README；不需要 AI 可留空） =====',
+    'BASE_URL=https://api.openai.com',
+    'API_KEY=',
+    'MODEL=gpt-5-nano',
+    '',
+    '# ===== 投递偏好（网页端 http://localhost:8888 可视化配置更方便） =====',
+    `platforms=${platforms.join(',')}`,
+    city?`city=${city}`:'# city=（填写目标城市）',
+    kw?`keywords=${kw}`:'# keywords=（填写投递关键词）',
+    salary?`salary=${salary}`:'# salary=（填写期望薪资）',
+    '# 黑名单（网页端可维护，投递结束后自动更新）',
+    '# companyBlacklist='
+  ].join('\n');
+  document.getElementById('apEnv').value=env;
+  toast('.env 已生成 ✓ 复制到 get_jobs 项目根目录');
+}
+function copyText(text,msg){
+  navigator.clipboard.writeText(text).then(()=>toast(msg||'已复制 ✓')).catch(()=>toast('复制失败，请手动选择复制'));
+}
+function copyEnv(){ const t=document.getElementById('apEnv').value; if(!t.trim()){toast('请先点击「生成 .env 配置」');return;} copyText(t,'.env 已复制 ✓'); }
+function copySayHi(){ const t=document.getElementById('apSayHi').value; if(!t.trim()){toast('请先生成打招呼语');return;} copyText(t,'打招呼语已复制 ✓'); }
+function downloadEnv(){
+  const t=document.getElementById('apEnv').value;
+  if(!t.trim()){ toast('请先点击「生成 .env 配置」'); return; }
+  const blob=new Blob([t],{type:'text/plain'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='.env'; a.click();
+  URL.revokeObjectURL(a.href);
+  toast('.env 已下载 ✓');
+}
+function openApplyHelper(){
+  document.getElementById('applyModal').classList.add('show');
+  const v=getActiveVer();
+  if(v && v.basic && v.basic.city) document.getElementById('apCity').value=v.basic.city;
+  if(!(document.getElementById('apKeywords').value||'').trim()) genKeywords();
+  if(!(document.getElementById('apSayHi').value||'').trim()) genSayHi();
+  if(!(document.getElementById('apEnv').value||'').trim()) buildEnv();
+}
+function closeApplyHelper(){ document.getElementById('applyModal').classList.remove('show'); }
+
 /* ---------------- 渲染：侧栏 ---------------- */
 function renderApp(){
   renderStage();
@@ -1456,7 +1713,7 @@ function editSummary(v){
   return `
   <div class="card"><h2>自我评价 <span class="hint">建议 2~3 句，突出与目标岗位最相关亮点</span></h2>
     <div class="field-actions" style="margin:0 0 8px">
-      <button type="button" class="mini-btn ghost" onclick="genSummary()" title="根据已填内容自动生成草稿，再微调">✨ 根据简历自动生成</button>
+      <button type="button" class="mini-btn ghost" onclick="genSummary()" title="离线规则生成草稿，再微调">✨ 根据简历自动生成</button>
     </div>
     <div class="field"><label>自我评价</label>
     <textarea rows="6" oninput="setKey('summary',this.value)">${esc(v.summary)}</textarea></div>
