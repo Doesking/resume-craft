@@ -582,6 +582,7 @@ body.dark .dropzone{color:var(--muted)}
         <div class="more-menu">
           <button class="top-btn ghost" onclick="closeMore();backupData()">备份数据</button>
           <button class="top-btn ghost" onclick="closeMore();document.getElementById('restoreFile').click()">恢复备份</button>
+          <button class="top-btn ghost" onclick="closeMore();exportMarkdown()">导出 Markdown</button>
           <button class="top-btn ghost" onclick="closeMore();openImport()">导入已有简历</button>
           <button class="top-btn ghost" onclick="closeMore();openExamplePicker()">载入示例</button>
           <button class="top-btn ghost" onclick="closeMore();toggleJdPanel()">JD 关键词匹配</button>
@@ -832,6 +833,72 @@ function weakVerbCount(text){
   return n;
 }
 
+/* ---------------- 文字细节检查（错别字/标点/空格） ---------------- */
+const TYPOS={'做为':'作为','既使':'即使','频幕':'屏幕','帐号':'账号','登陆':'登录','按装':'安装','试尝':'尝试','部暑':'部署','负贵':'负责'};
+function textIssues(v){
+  const parts=[];
+  (v.experiences||[]).forEach(e=>parts.push(e.desc));
+  (v.projects||[]).forEach(p=>parts.push(p.actions,p.results,p.desc));
+  parts.push(v.summary||'',v.skills.tech||'');
+  const all=parts.filter(Boolean).join('\n');
+  const issues=[];
+  Object.keys(TYPOS).forEach(w=>{ if(all.includes(w)) issues.push('错别字「'+w+'」应为「'+TYPOS[w]+'」'); });
+  const half=(all.match(/[\u4e00-\u9fa5],|[\u4e00-\u9fa5]\(|[\u4e00-\u9fa5]\)/g)||[]).length;
+  if(half) issues.push('中文语境混用 '+half+' 处半角标点（, ( )），建议统一全角');
+  if(/  +/.test(all)) issues.push('存在连续空格');
+  if(/；\s*；|，\s*，/.test(all)) issues.push('标点重复');
+  return issues;
+}
+
+/* ---------------- 导出 Markdown ---------------- */
+function exportMarkdown(){
+  const v=getActiveVer(); if(!v){ toast('暂无简历数据'); return; }
+  const b=v.basic||{};
+  const L=[];
+  L.push('# '+(b.name||'简历'));
+  const info=[b.phone,b.email,b.city||''].filter(Boolean).join(' ｜ ');
+  if(info) L.push(info);
+  if(b.gradYear) L.push('毕业年份：'+b.gradYear);
+  if(b.years) L.push('工作年限：'+b.years);
+  L.push('');
+  if(v.education.length){
+    L.push('## 教育背景');
+    v.education.forEach(e=>L.push('- '+(e.school||'')+'　'+(e.degree||'')+'　'+(e.major||'')+'（'+(e.start||'')+' ~ '+(e.end||'')+'）'));
+    L.push('');
+  }
+  if(v.experiences.length){
+    L.push('## '+(getStage(v)==='social'?'工作经历':'实践经历'));
+    v.experiences.forEach(e=>{
+      L.push('### '+(e.org||'')+(e.role?' · '+e.role:'')+(e.start||e.end?'（'+(e.start||'')+' ~ '+(e.end||'')+'）':''));
+      (e.desc||'').split(/\n/).filter(Boolean).forEach(x=>L.push('- '+x));
+      L.push('');
+    });
+  }
+  if(v.projects.length){
+    L.push('## 项目经历');
+    v.projects.forEach(p=>{
+      L.push('### '+(p.name||'')+(p.start||p.end?'（'+(p.start||'')+' ~ '+(p.end||'')+'）':''));
+      if(p.desc) L.push(p.desc);
+      (p.actions||'').split(/\n/).filter(Boolean).forEach(x=>L.push('- '+x));
+      if(p.results) L.push('**成果**：'+p.results);
+      L.push('');
+    });
+  }
+  if(v.skills.tech||v.skills.office||v.skills.certs){
+    L.push('## 技能与证书');
+    if(v.skills.tech) L.push('- 专业技能：'+v.skills.tech);
+    if(v.skills.office) L.push('- 办公能力：'+v.skills.office);
+    if(v.skills.certs) L.push('- 证书：'+v.skills.certs);
+    L.push('');
+  }
+  if(v.summary){ L.push('## 自我评价'); L.push(v.summary); }
+  const blob=new Blob([L.join('\n')],{type:'text/markdown;charset=utf-8'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob); a.download=exportFileName('md');
+  document.body.appendChild(a); a.click(); a.remove();
+  toast('已导出 Markdown ✓');
+}
+
 /* ---------------- 存储 ---------------- */
 let settings = {
   accent:'#3b6ef6', layout:'single', theme:'light', contentTheme:'clean',
@@ -1053,12 +1120,17 @@ function computeHealth(v){
   const pages=estimatePages();
   const pageScore = pages<=1?100:(pages===2?65:45);
   if(pages>1) tips.push('当前约 '+pages+' 页：校招/社招均建议 1 页，可用“字号 / 行距 / 模块显隐”压缩，或删减与目标岗位无关的经历');
+  // 6 细节规范（错别字/标点混用/空格）
+  const issues=textIssues(v);
+  const detail=Math.max(0,100-issues.length*12);
+  if(issues.length) tips.push('细节规范：'+issues.slice(0,2).join('；')+(issues.length>2?' 等 '+issues.length+' 处，用「一键自动优化」前请先手工修正错别字':''));
   const dims=[
     {name:'完整性', score:complete},
     {name:'量化程度', score:quant},
     {name:'动词力度', score:verb},
     {name:'精炼度', score:brev},
-    {name:'一页排版', score:pageScore}
+    {name:'一页排版', score:pageScore},
+    {name:'细节规范', score:detail}
   ];
   const overall=Math.round(dims.reduce((a,d)=>a+d.score,0)/dims.length);
   return {overall, dims, tips:tips.slice(0,3)};
