@@ -1243,6 +1243,10 @@ function autoOptimizeAll(){
   }
   const report=[];
   const stage=getStage(v);
+  // 优化前自动备份当前版本（可随时回退）
+  const backup=JSON.parse(JSON.stringify(v));
+  backup.id=uid(); backup.name='优化前备份 · '+backup.name;
+  state.versions.push(backup); saveState(); renderVersions();
   const apply=(arrKey, field, label, nameFn)=>{
     (v[arrKey]||[]).forEach((item,i)=>{
       const r=improveSentence(item[field]);
