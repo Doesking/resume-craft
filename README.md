@@ -1,152 +1,123 @@
 # 简历工坊 · ResumeCraft
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
-[![Offline](https://img.shields.io/badge/Offline-100%25-success.svg)](#隐私与离线)
+[![Offline](https://img.shields.io/badge/Offline-100%25-success.svg)](#隐私与安全)
 [![Zero Dependency](https://img.shields.io/badge/Dependencies-0-lightgrey.svg)](#技术说明)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](./CONTRIBUTING.md)
 
-**本地、离线、零依赖、单文件** 的中文简历编辑器。双击 `index.html` 即可使用——无需安装、无需联网，数据只保存在本机浏览器。
+**本地、离线、零依赖、单文件** 的中文简历编辑与求职助手。  
+双击 [`index.html`](./index.html) 即可使用——无需安装、无需登录、无需联网。数据只保存在你自己浏览器里。
 
-面向 **校招应届** 与 **社招跳槽**：从撰写、体检、JD 匹配、模板产出到投递跟踪，可在本地一站式完成。
+面向 **校招应届** 与 **社招跳槽**：从写清楚 → 体检 → JD 匹配 → 一岗一版 → 面试准备 → 导出投递包，尽量在本地一次跑通。
 
-## 界面主题
+> 欢迎 Star / Issue / PR，一起打磨。请先阅读 [CREDITS.md](./CREDITS.md) 了解版权与借鉴声明，避免纠纷。
 
-顶栏可切换两种界面主题：
+---
 
-| 主题 | 说明 |
+## 功能一览
+
+### 求职作战流程
+
+1. 选 **校招 / 社招** 与目标岗位（章节顺序、诊断会切换）  
+2. 填写或 **导入** `.docx / .pdf / .txt` 旧简历  
+3. **智能体检**：完整性 / 量化 / 动词 / 精炼 / 一页 / 细节  
+4. 粘贴 **JD（岗位描述）** → 关键词命中率  
+5. **一键 JD 定制版**：自动补缺失关键词（需你改成真实经历）  
+6. **量化表达向导**：写成「动作 + 方法 + 数字结果」  
+7. **高频面试题**（按岗位）+ 自拟答案（本地保存）  
+8. **导出投递包**：Word 简历 + 求职信（附 JD 备忘）  
+9. **投递记录**：公司 / 岗位 / 状态 / 跟进日期  
+
+### 编辑与产出
+
+- 多版本管理（一岗一版）、照片压缩上传  
+- 8 套内容版式 × 单/双栏 × 强调色 × 字号行距  
+- 玻璃亮色 / 深色界面主题，多分辨率与缩放自适应  
+- 离线润色、STAR 结构化、一键自动优化（会先备份）  
+- 例句库、模块编排（可自定义「开源 / 论文 / 竞赛」）  
+- 导出 Word / PDF / Markdown；JSON 全量备份恢复  
+
+---
+
+## 在线使用
+
+| 方式 | 说明 |
 |------|------|
-| **玻璃亮色**（默认） | 亮色调 + 半透明毛玻璃面板，类似 iOS 系统界面的透明玻璃质感 |
-| **深色** | 深色护眼，适合夜间使用 |
-
-说明：主题只影响**编辑器界面**；简历预览始终是白底，与打印/PDF 一致。
-
-## 什么是「JD 匹配」？
-
-**JD = 岗位描述（Job Description）**，也就是招聘网站上写的「岗位职责 / 任职要求」。
-
-把 JD 整段粘贴进工具后，系统会：
-
-1. 自动抽取其中的技术与能力关键词（如 Java、Spring Boot、MySQL、微服务）
-2. 对照你当前填写的简历，统计 **已命中 / 未覆盖** 的词
-3. 给出命中率；缺词可一键写入润色建议
-
-用途：海投前检查简历有没有写全岗位要求里的技能，降低被关键词初筛刷掉的概率。
-
-## 求职作战流程（推荐按此走）
-
-1. **选阶段 / 岗位** → 校招或社招，章节顺序自动切换  
-2. **填好主简历** → 载入示例对照，或导入旧简历  
-3. **智能体检** → 按六维评分补量化、删空话  
-4. **粘贴目标 JD** → 看关键词命中率  
-5. **一键生成 JD 定制版** → 自动补缺失关键词到技能/摘要（需你再改成真实经历）  
-6. **量化表达向导** → 把项目成果写成「动作 + 数字结果」  
-7. **高频面试题** → 按岗位练 5 道核心题，答案存在本机  
-8. **导出投递包** → Word 简历 + 求职信（含 JD 备忘）  
-9. **投递记录** → 记公司/岗位/状态 + 下次跟进日  
-
-## 一站式流程
-
-1. **选阶段与岗位** — 校招 / 社招 + 8 类岗位；章节顺序随阶段自动切换（校招教育优先，社招工作经历优先）
-2. **填写或导入** — 表单编辑，或导入 `.docx / .pdf / .txt`
-3. **顶栏「工作台」**
-   - 智能体检（六维评分 + 检查清单）
-   - 模板库（8 套成套视觉方案）
-   - 例句助手
-   - JD 关键词匹配
-   - 求职信草稿
-   - 面试自检清单
-   - 导出（Word / PDF / Markdown / JSON）
-   - 模块编排（可自定义章节；手动排序后可一键「恢复推荐顺序」）
-   - 投递记录
-4. **润色优化** — 离线润色、STAR 结构化、一键自动优化（会自动备份优化前版本）
-5. **投递助手** — 生成打招呼语、投递关键词等配置片段
-
-## 核心能力
-
-- **JD 一岗一版**：粘贴岗位描述，自动新开版本并补入缺失关键词
-- **投递包导出**：Word 简历 + 求职信（含 JD 命中/待补关键词）
-- **量化表达向导**：按「动作 + 方法 + 数字结果」生成可投递句式
-- **岗位高频面试题**：后端/前端/测试/运维/算法/产品/HR 离线题库 + 自拟答案
-- **投递跟进**：公司/岗位/状态 + 下次跟进日期
-
-- 校招 / 社招分流：字段、章节顺序、诊断、示例均自适应
-- 8 套内容版式 + 单/双栏 + 强调色 + 字号/行距 + 模块显隐
-- 多版本管理，一岗一版
-- 照片上传（本地压缩保存）
-- 页数实时估算
-- JD 关键词匹配（离线）
-- 导入旧简历、导出 Word / PDF / Markdown / JSON 备份
-- 纯本地运行，无后端、无埋点
-
-## 在线使用（点击即用）
-
-- **临时公网链接**（本地隧道，进程运行期间有效）：见部署时输出的 `https://*.loca.lt` / `https://*.localtunnel.me` 地址
-- **永久链接（推荐）**：推送到 GitHub 并开启 Pages 后访问  
-  `https://<你的用户名>.github.io/<仓库名>/`  
-  本仓库已内置 `.github/workflows/pages.yml`，推送到 `main` 后在仓库 **Settings → Pages → Source: GitHub Actions** 即自动发布
-
-### 一键发布到 GitHub Pages
+| **打开单文件** | 下载或克隆后双击 `index.html` |
+| **静态托管** | 仓库已含 [GitHub Pages 工作流](./.github/workflows/pages.yml)，推送到 `main` 后在 **Settings → Pages → Source: GitHub Actions** 即可得到 `https://<user>.github.io/<repo>/` |
+| **临时预览** | 也可任意 `python3 -m http.server` 本地预览 |
 
 ```bash
-# 1) 登录（一次）
-gh auth login
-
-# 2) 创建远程仓库并推送
-gh repo create resume-craft --public --source=. --push
-
-# 3) 开启 Pages（Actions 方式）
-gh api repos/{owner}/resume-craft/pages \
-  -X POST -f build_type=workflow || true
+git clone <本仓库地址>
+cd resume-craft
+python3 -m http.server 8765
+# 打开 http://127.0.0.1:8765
 ```
 
-## 快速开始
+### 发布到 GitHub Pages
 
-1. 打开 [`index.html`](./index.html)（推荐 Chrome / Edge）
-2. 左侧选择 **求职阶段** 与 **目标岗位**
-3. 按标签填写，或「更多 ▾ → 导入 / 载入示例」
-4. 点顶栏 **工作台** 完成体检、JD 匹配、导出等
-5. 填写过程中会**自动保存**到本机（约 1 秒防抖 + 定时兜底）；顶栏可看到「已自动保存」
-6. 快捷键：`Ctrl/Cmd+S` 保存，`Ctrl/Cmd+P` 打印 PDF，`Ctrl/Cmd+Enter` 润色
-7. 空白简历时，体检区会提示「载入示例 / 导入旧简历」，可从模板快速开始
+```bash
+gh auth login
+gh repo create resume-craft --public --source=. --push
+gh api repos/$(gh api user -q .login)/resume-craft/pages -X POST -f build_type=workflow || true
+```
 
-## UI 与动效
+---
 
-- **主题即时切换**：玻璃亮色 / 深色切换只改界面 class，约 1–3ms，不再卡顿
-- **标签对比度**：激活 Tab 始终「强调色底 + 白字」，不会被玻璃背景盖住
-- **微交互**：按钮光泽扫过、岗位圆点呼吸、卡片浮起、JD 按钮呼吸、工作台图标旋转等
-- **内联 SVG 图标**：顶栏与工作台使用描边风格图标（零依赖）
-- **可访问性**：遵循 `prefers-reduced-motion`，系统关闭动画时自动降级
+## 隐私与安全
 
-## 自适应与缩放
+- **纯静态单文件**：无后端、无账号、无埋点、无第三方 CDN  
+- **不调用任何在线 AI / 招聘接口**（详见 [CREDITS.md](./CREDITS.md)）  
+- 数据仅写入浏览器 `localStorage` 与你主动导出的文件  
+- 「投递助手」只生成配置文本，对接的 [loks666/get_jobs](https://github.com/loks666/get_jobs) 为 **外部独立项目**，其代码 **不在本仓库**  
 
-不同窗口尺寸、浏览器缩放下均可正常编辑与预览：
+---
 
-| 场景 | 行为 |
-|------|------|
-| 宽屏（>1400px） | 侧栏 + 编辑 + A4 预览 |
-| 1280 左右笔记本 | 侧栏略窄，预览保留 |
-| ≤1100px | 隐藏预览，编辑区占满 |
-| ≤720px / 手机 | 侧栏抽屉（☰），表单单列，预览隐藏 |
-| 缩放 75%–150%+ | 顶栏可横向滚动，标签/按钮不溢出 |
+## 版权与借鉴（摘要）
 
-打印 PDF 始终按 A4 输出简历正文，不受界面缩放影响。
+完整说明见 **[CREDITS.md](./CREDITS.md)**。摘要如下：
 
-## 目录
+| 项 | 说明 |
+|----|------|
+| 源码 / 模板 / 文案 | 本仓库 **原创**，MIT 发布 |
+| 第三方 JS 库 / 字体 / CDN | **无** |
+| 图标 | 自绘 stroke SVG，风格语汇参考 Feather / Lucide（未打包其资源） |
+| 产品思想借鉴 | ResumeSample、awesome-resume-for-chinese、visiky/resume、Reactive Resume、get_jobs 等，**只吸收思路、未复制代码** |
+| 硬件/浏览器 API | localStorage、Canvas、FileReader、DecompressionStream、Print 等标准 API |
+
+若您是上述项目作者并希望调整表述，欢迎开 Issue。
+
+---
+
+## 参与贡献
+
+请读 **[CONTRIBUTING.md](./CONTRIBUTING.md)**。简要约定：
+
+- 保持「双击 HTML 即可用」，避免引入构建与强制联网  
+- 新增资源须在 CREDITS.md 登记许可证  
+- 示例数据使用虚构人物，勿含真实隐私  
+
+**好的第一个 PR：** 补一条岗位面试题、修一个错别字、改善空状态文案、加一个浏览器兼容补丁。
+
+---
+
+## 目录结构
 
 ```
 resume-craft/
-├── index.html   # 单文件应用
-├── README.md
-├── LICENSE
-├── .gitignore
-└── docs/
+├── index.html           # 单文件应用（核心）
+├── README.md            # 本文件
+├── CREDITS.md           # 版权 / 借鉴 / 依赖声明
+├── CONTRIBUTING.md      # 贡献指南
+├── LICENSE              # MIT
+├── .github/workflows/   # GitHub Pages 发布
+└── docs/                # 界面截图
 ```
 
-## 技术说明
+## 浏览器支持
 
-- 原生 HTML / CSS / JS，零构建、零依赖
-- 数据仅存 `localStorage`
-- Word 导出为自研 OOXML；打印通过克隆预览节点完成
+现代 Chrome / Edge / Firefox / Safari。`.docx` 解析需要较新的 `DecompressionStream`。
 
 ## License
 
-[MIT](./LICENSE)
+[MIT](./LICENSE) © ResumeCraft Contributors
