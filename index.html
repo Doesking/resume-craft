@@ -1151,6 +1151,17 @@ liq-main,.liq-main{ max-height:min(72vh, 640px); }
   }
 }
 
+/* ---------- 求职助手增强 ---------- */
+.q-item{border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:10px 12px;margin-bottom:8px;background:rgba(255,255,255,.03)}
+.q-item h5{margin:0 0 4px;font-size:12px;color:#fff}
+.q-item p{margin:0;font-size:12px;line-height:1.55;color:rgba(232,236,255,.72)}
+.q-item .ans{margin-top:6px;width:100%;min-height:56px;border-radius:8px;border:1px solid rgba(255,255,255,.12);background:rgba(8,12,24,.45);color:#e8ecff;padding:8px;font-size:12px;font-family:inherit}
+.pack-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.star-wiz textarea,.star-wiz input{width:100%;margin-bottom:8px}
+.star-wiz label{display:block;font-size:12px;margin-bottom:4px;color:rgba(232,236,255,.8)}
+@media (max-width:720px){
+  .q-item{margin-bottom:6px}
+}
 /* ---------- Responsive overrides (final, high priority) ---------- */
 @media (max-width:1280px){
   .sidebar{ width:260px !important; min-width:260px !important; }
@@ -3650,6 +3661,7 @@ function renderJdTab(){
     <div class="liq-row" style="margin-top:8px">
       <button class="liq-btn primary" onclick="runJdMatch(true)">对照简历开始匹配</button>
       <button class="liq-btn" onclick="suggestJdFix()">缺词 → 润色建议</button>
+      <button class="liq-btn primary" onclick="createJdTargetedVersion()">一键生成 JD 定制版</button>
       <label style="font-size:11px">侧重
         <select id="liqJdMode" onchange="var m=document.getElementById('jdMode'); if(m) m.value=this.value">
           <option value="all">全文</option><option value="proj">项目/经历</option><option value="skill">技能</option>
@@ -3707,6 +3719,55 @@ function renderCoverTab(){
 }
 
 /* ===== 面试清单 ===== */
+const INTERVIEW_QA = {
+  backend:[
+    {q:'请用 2 分钟介绍一个你最熟的项目', tip:'STAR：背景一句、你的职责、技术方案、量化结果'},
+    {q:'接口超时你会怎么排查？', tip:'链路日志 → 慢 SQL / 缓存未命中 → 依赖 RT → 线程池 / GC'},
+    {q:'MySQL 索引失效的常见场景？', tip:'函数包列、隐式转换、前导 %、联合索引不最左、优化器选择全表'},
+    {q:'如何保证接口幂等？', tip:'唯一业务号 + 状态机 / 去重表 / 幂等令牌'},
+    {q:'Redis 用在哪些场景？会有什么坑？', tip:'缓存穿透/击穿/雪崩，一致性，内存与淘汰策略'}
+  ],
+  frontend:[
+    {q:'一次很慢的首屏你怎么优化？', tip:'测指标 → 资源体积/请求 → 渲染阻塞 → 预加载与缓存'},
+    {q:'React/Vue 组件为什么会重复渲染？', tip:'引用不稳定、状态位置过高、缺少 memo/useMemo'},
+    {q:'如何做移动端适配？', tip:'viewport / rem·vw / 响应式布局 / 安全区'},
+    {q:'跨域怎么处理？', tip:'CORS 预检、代理、网关统一出口'},
+    {q:'说一个你主导的体验优化', tip:'量化：LCP/CLS、转化率、错误率'}
+  ],
+  test:[
+    {q:'如何设计登录模块的测试用例？', tip:'等价类/边界值/异常/安全，覆盖正向+逆向'},
+    {q:'发现一个偶现缺陷怎么处理？', tip:'保留现场、日志/录屏、复现步骤、降低频次假设、回归策略'},
+    {q:'接口自动化怎么保证可维护？', tip:'分层、数据工厂、断言可读、失败归因、CI 门禁'},
+    {q:'上线前你的质量准入标准？', tip:'用例通过率、缺陷等级、核心链路自动化、回滚预案'}
+  ],
+  devops:[
+    {q:'线上 CPU 飙高如何应急？', tip:'top → 进程 → 线程栈 / 火焰图 → 发布回滚或扩容 → 复盘'},
+    {q:'你们如何做发布与回滚？', tip:'灰度、健康检查、监控阈值、一键回滚'},
+    {q:'日志怎么设计便于排障？', tip:'traceId、结构化、等级规范、采样与告警'}
+  ],
+  algo:[
+    {q:'讲一个你做过的效果优化', tip:'问题定义、数据、方案对比、离线/在线指标、收益'},
+    {q:'如何评估模型是否可以上线？', tip:'离线指标 + 在线 AB + 坏例分析 + 成本'},
+    {q:'数据泄漏怎么防？', tip:'时间切分、去重、特征穿越检查'}
+  ],
+  product:[
+    {q:'讲一个你从 0 到 1 的需求', tip:'用户问题、方案取舍、指标、上线结果'},
+    {q:'需求被砍你怎么推进？', tip:'利益相关方、数据证据、最小可行方案'},
+    {q:'如何定义成功指标？', tip:'北极星 + 过程指标 + 护栏指标'}
+  ],
+  hr:[
+    {q:'请做 1 分钟自我介绍', tip:'身份 + 2 个匹配点 + 求职动机，控制时间'},
+    {q:'你的优缺点是什么？', tip:'优点用案例；缺点说改进中的真实点'},
+    {q:'为什么选择我们？为什么离职？', tip:'对业务的理解 + 正面叙事，不抱怨前司'},
+    {q:'期望薪资与到岗时间？', tip:'结合市场区间给范围；到岗时间明确'}
+  ]
+};
+function roleQKey(rid){
+  if(['backend','frontend','test','devops','algo'].includes(rid)) return rid;
+  if(rid==='embedded') return 'backend';
+  if(rid==='product') return 'product';
+  return 'hr';
+}
 function interviewItems(){
   const v=getActiveVer()||{}; const b=v.basic||{}; const stage=getStage(v);
   const list=[
@@ -3728,8 +3789,12 @@ function interviewItems(){
   return list;
 }
 function renderInterviewTab(){
+  const v=getActiveVer()||{};
   const items=interviewItems();
   let saved={}; try{ saved=JSON.parse(localStorage.getItem(ivKey())||'{}'); }catch(e){}
+  const qKey=roleQKey(v.roleId||'backend');
+  const qs=INTERVIEW_QA[qKey]||INTERVIEW_QA.hr;
+  let ans={}; try{ ans=JSON.parse(localStorage.getItem('resumecraft_qa_'+(v.roleId||'all'))||'{}'); }catch(e){}
   return `
   <div class="liq-card">
     <h4>投递 / 面试自检清单 <span class="liq-pill">可勾选</span></h4>
@@ -3745,10 +3810,34 @@ function renderInterviewTab(){
     <div class="liq-row" style="margin-top:10px">
       <button class="liq-btn" onclick="ivReset()">重置清单</button>
       <button class="liq-btn primary" onclick="setWbTab('cover')">下一步：求职信</button>
-      <button class="liq-btn" onclick="setWbTab('export')">下一步：导出</button>
+      <button class="liq-btn" onclick="setWbTab('export')">导出投递包</button>
+    </div>
+  </div>
+  <div class="liq-card">
+    <h4>高频面试题 · ${roleName(v.roleId)||'通用'} <span class="liq-pill">离线题库</span></h4>
+    <p>先按提示自拟答案要点，再对照简历项目展开。答案自动保存在本机。</p>
+    ${qs.map((item,i)=>`
+      <div class="q-item">
+        <h5>${i+1}. ${item.q}</h5>
+        <p>答题抓手：${item.tip}</p>
+        <textarea class="ans" placeholder="写下你的答案要点…" oninput="saveQa(${i},this.value)">${esc(ans[i]||'')}</textarea>
+      </div>`).join('')}
+  </div>
+  <div class="liq-card">
+    <h4>量化表达向导</h4>
+    <p>把「做了 XX」改成「结果 + 数字」。填完一键写入项目成果。</p>
+    <div class="liq-row" style="margin-top:6px">
+      <button class="liq-btn primary" onclick="openBulletWizard()">打开量化向导</button>
+      <button class="liq-btn" onclick="setWbTab('phrases')">参考例句</button>
     </div>
   </div>`;
 }
+function saveQa(i,val){
+  const v=getActiveVer()||{}; const k='resumecraft_qa_'+(v.roleId||'all');
+  let ans={}; try{ ans=JSON.parse(localStorage.getItem(k)||'{}'); }catch(e){}
+  ans[i]=val; localStorage.setItem(k, JSON.stringify(ans));
+}
+function qaStorageKey(){ return 'resumecraft_qa_'+(((getActiveVer()||{}).roleId)||'all'); }
 function ivKey(){ return 'resumecraft_iv_'+getStage(getActiveVer())+'_'+((getActiveVer()||{}).roleId||'all'); }
 function ivCheck(i,checked){
   let obj={}; try{ obj=JSON.parse(localStorage.getItem(ivKey())||'{}'); }catch(e){}
@@ -3770,11 +3859,7 @@ function copyText(t, msg){
     ta.remove();
   }
 }
-function downloadText(name, content){
-  const blob=new Blob([content||''],{type:'text/plain;charset=utf-8'});
-  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; a.click();
-  setTimeout(()=>URL.revokeObjectURL(a.href),500); toast('已下载 '+name);
-}
+/* downloadText defined below */
 
 /* ----- 模板库 ----- */
 function currentTplId(){
@@ -3862,6 +3947,15 @@ function insertPhrase(idx){
 function renderExportTab(){
   return `
   <div class="export-card">
+    <h4>📦 一键投递包（推荐）</h4>
+    <p>同时导出 <b>Word 简历 + 求职信（含 JD 关键词备忘）</b>，投递邮件可直接附上。</p>
+    <div class="pack-row" style="margin-top:8px">
+      <button class="top-btn primary" onclick="exportApplyPack()">导出投递包</button>
+      <button class="top-btn accent" onclick="createJdTargetedVersion()">生成 JD 定制版</button>
+      <button class="top-btn ghost" onclick="openBulletWizard()">量化表达向导</button>
+    </div>
+  </div>
+  <div class="export-card">
     <h4>📄 Word（.docx）</h4>
     <p>内置 OOXML 导出，可直接投递或用 Word/WPS 继续编辑。文件名：姓名-岗位-阶段.docx</p>
     <button class="top-btn primary" onclick="exportWord()">导出 Word</button>
@@ -3873,25 +3967,16 @@ function renderExportTab(){
   </div>
   <div class="export-card">
     <h4>📝 Markdown</h4>
-    <p>适合发博客/放 GitHub/粘贴到在线简历站。</p>
+    <p>适合发博客 / 放 GitHub / 粘贴到在线简历站。</p>
     <button class="top-btn ghost" onclick="exportMarkdown()">导出 Markdown</button>
   </div>
   <div class="export-card">
-    <h4>🧾 JSON（当前版本）</h4>
-    <p>结构化数据，便于二次处理、比对或写入其他系统。</p>
-    <button class="top-btn ghost" onclick="exportJson()">导出当前 JSON</button>
-  </div>
-  <div class="export-card">
-    <h4>📦 投递包（推荐）</h4>
-    <p>连续导出：JSON 备份（全版本+投递记录） + Markdown（当前版） + Word（当前版）。浏览器可能询问“允许多文件下载”。</p>
-    <button class="top-btn accent" onclick="exportPackage()">一键导出投递包</button>
-  </div>
-  <div class="export-card">
     <h4>🗂 全量备份</h4>
-    <p>含设置、所有版本、投递记录，换电脑可恢复。</p>
-    <button class="top-btn ghost" onclick="backupData()">备份 JSON</button>
+    <p>导出全部版本 + 设置为 JSON 备份，防止浏览器数据丢失。</p>
+    <button class="top-btn ghost" onclick="backupData()">备份全部数据</button>
   </div>`;
 }
+
 function downloadBlob(filename, blobOrString, mime){
   const blob = blobOrString instanceof Blob ? blobOrString : new Blob([blobOrString], {type:mime||'application/octet-stream'});
   const url=URL.createObjectURL(blob);
@@ -4019,6 +4104,7 @@ function renderTrackTab(){
   <div class="knob-row" style="margin-bottom:10px">
     <input id="appCompany" placeholder="公司" style="height:30px;border:1px solid var(--line);border-radius:8px;padding:0 8px;width:120px">
     <input id="appRole" placeholder="岗位" style="height:30px;border:1px solid var(--line);border-radius:8px;padding:0 8px;width:120px">
+    <input id="appFollow" type="date" title="下次跟进日期" style="height:30px;border:1px solid var(--line);border-radius:8px;padding:0 8px;width:140px">
     <select id="appVer" style="height:30px;border:1px solid var(--line);border-radius:8px;padding:0 6px;max-width:160px">
       ${(state.versions||[]).map(v=>`<option value="${v.id}" ${v.id===state.activeVer?'selected':''}>${esc(v.name)}</option>`).join('')}
     </select>
@@ -4048,12 +4134,14 @@ function addApplication(){
   const role=(document.getElementById('appRole')||{}).value||'';
   const versionId=(document.getElementById('appVer')||{}).value||state.activeVer;
   const status=(document.getElementById('appStatus')||{}).value||'apply';
+  const follow=(document.getElementById('appFollow')||{}).value||nextFollowDate(3);
   if(!company.trim()){ toast('请填写公司名'); return; }
   ensureApps().unshift({
     id:'a'+Date.now().toString(36),
     company:company.trim(),
     role:(role||'').trim() || roleName((state.versions.find(v=>v.id===versionId)||{}).roleId) || '',
     versionId, status,
+    followUp:follow,
     date:new Date().toISOString().slice(0,10),
     note:''
   });
@@ -4068,6 +4156,141 @@ function cycleAppStatus(i){
 function removeApplication(i){
   if(!confirm('删除这条投递记录？')) return;
   ensureApps().splice(i,1); saveState(); renderWorkbench();
+}
+
+/* ---------------- 一岗一版：根据 JD 生成针对性版本 ---------------- */
+function currentJdText(){
+  const a=document.getElementById('jdText');
+  const b=document.getElementById('liqJdText');
+  return ((a&&a.value)||'') || ((b&&b.value)||'');
+}
+function createJdTargetedVersion(){
+  const v=getActiveVer(); if(!v){ toast('暂无简历'); return; }
+  const jd=currentJdText().trim();
+  if(!jd){ toast('请先在 JD 匹配里粘贴岗位描述'); toggleJdPanel(true); return; }
+  const kws=extractJdKeywords(jd, 24);
+  const blob=resumeTextBlob(v,'all').toLowerCase();
+  const miss=kws.filter(k=>!blob.includes(k.toLowerCase()));
+  const hit=kws.filter(k=>blob.includes(k.toLowerCase()));
+  // 1) 深拷贝当前版本为「针对性版本」
+  const copy=JSON.parse(JSON.stringify(v));
+  copy.id=uid();
+  copy.name=(v.name||'简历')+' · JD定制';
+  // 2) 把缺失关键词自然并入技能（去重、限 6 个）
+  if(miss.length){
+    const add=miss.slice(0,6);
+    const base=(copy.skills&&copy.skills.tech||'').trim();
+    copy.skills=copy.skills||{tech:'',certs:'',office:''};
+    copy.skills.tech=(base?base.replace(/[。\s]*$/,'')+'；':'')+'结合岗位要求能上手：'+add.join('、')+'。';
+  }
+  // 3) 摘要点题
+  if(copy.summary){
+    copy.summary=copy.summary.replace(/（润色重点：.*?）\s*$/,'').replace(/（针对岗位：.*?）\s*$/,'');
+    copy.summary+='（针对岗位关键词：'+hit.slice(0,4).concat(miss.slice(0,2)).filter(Boolean).join('、')+'）';
+  }else{
+    copy.summary='围绕目标岗位关键词准备项目讲述与技术深挖（'+hit.concat(miss).slice(0,5).join('、')+'）。';
+  }
+  state.versions.push(copy);
+  state.activeVer=copy.id;
+  saveState(); renderApp();
+  toast('已生成 JD 定制版（补入 '+miss.slice(0,6).length+' 个关键词），请人工润色');
+  setWbTab&&setWbTab('export');
+}
+
+/* ---------------- 投递包：Word + 求职信 + 关键词 ---------------- */
+function downloadText(name, content){
+  const blob=new Blob([content||''],{type:'text/plain;charset=utf-8'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),500);
+}
+function exportApplyPack(){
+  const v=getActiveVer(); if(!v){ toast('暂无简历'); return; }
+  const base=(v.basic&&v.basic.name||'简历').replace(/\s+/g,'');
+  const role=roleName(v.roleId)||'目标岗';
+  // 1) Word
+  try{ exportWord(); }catch(e){ console.warn(e); }
+  // 2) 求职信 + JD 备忘（同一份 txt，便于邮件正文粘贴）
+  const cover=genCoverLetter();
+  const jd=currentJdText().trim();
+  let extra='';
+  if(jd){
+    const kws=extractJdKeywords(jd, 24);
+    const blob=resumeTextBlob(v,'all').toLowerCase();
+    const hits=kws.filter(k=>blob.includes(k.toLowerCase()));
+    const miss=kws.filter(k=>!blob.includes(k.toLowerCase()));
+    extra='\n\n========\n投递备忘（可不发给对方）\nJD 关键词命中：'+(hits.join('、')||'无')+
+      '\n建议再补：'+(miss.join('、')||'无')+
+      '\n使用版本：'+(v.name||'');
+  }
+  setTimeout(()=>{
+    downloadText(base+'-'+role+'-求职信.txt', cover+extra);
+    toast('投递包已导出：Word 简历 + 求职信.txt');
+  }, 400);
+}
+
+function openBulletWizard(){
+  let host=document.getElementById('bulletWiz');
+  if(!host){
+    host=document.createElement('div');
+    host.id='bulletWiz';
+    host.className='modal-bg';
+    host.onclick=function(e){ if(e.target===host) closeBulletWizard(); };
+    document.body.appendChild(host);
+  }
+  const v=getActiveVer()||{};
+  const p=(v.projects||[]).find(x=>x.name)||{};
+  host.innerHTML=`
+    <div class="modal star-wiz" style="max-width:560px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <h3 style="margin:0">量化表达向导</h3>
+        <button onclick="closeBulletWizard()" style="color:var(--muted);font-size:20px">×</button>
+      </div>
+      <p style="color:var(--muted);font-size:12px;line-height:1.6">按「动作 + 对象 + 数字结果」写一条，比空泛的“负责/参与”有说服力得多。</p>
+      <label>我做了什么（动作 + 对象）</label>
+      <input id="bwAct" placeholder="如：重构商品搜索接口" value="${esc(p.actions||'')}">
+      <label>关键方法 / 技术</label>
+      <input id="bwHow" placeholder="如：引入 Redis 缓存 + 索引优化" value="${esc(p.tech||'')}">
+      <label>量化结果（必须含数字）</label>
+      <input id="bwNum" placeholder="如：P99 从 800ms 降到 280ms" value="${esc(p.results||'')}">
+      <label>预览</label>
+      <textarea id="bwPreview" rows="3" readonly></textarea>
+      <div class="liq-row" style="justify-content:flex-end;margin-top:8px">
+        <button class="liq-btn" onclick="closeBulletWizard()">取消</button>
+        <button class="liq-btn ghost" onclick="bwCompose()">生成句子</button>
+        <button class="liq-btn primary" onclick="bwApply()">写入当前项目成果</button>
+      </div>
+    </div>`;
+  host.classList.add('show');
+  bwCompose();
+}
+function closeBulletWizard(){
+  const host=document.getElementById('bulletWiz');
+  if(host) host.classList.remove('show');
+}
+function bwCompose(){
+  const act=(document.getElementById('bwAct')||{}).value||'';
+  const how=(document.getElementById('bwHow')||{}).value||'';
+  const num=(document.getElementById('bwNum')||{}).value||'';
+  const s=[act&&act.replace(/[。\s]+$/,'')+(how?('，'+how.replace(/^[，、。;；]+/,'')):''), num&&('，实现'+num.replace(/[。\s]+$/,''))].filter(Boolean).join('');
+  const out=s? (s.endsWith('。')?s:s+'。') : '（填写左侧字段后自动生成）';
+  const el=document.getElementById('bwPreview'); if(el) el.value=out;
+}
+function bwApply(){
+  const txt=(document.getElementById('bwPreview')||{}).value||'';
+  if(!txt || txt.startsWith('（')){ toast('请先填写并生成句子'); return; }
+  const v=getActiveVer(); if(!v) return;
+  const p=(v.projects||[]).find(x=>x.name)||(v.projects||[])[0];
+  if(!p){ toast('请先创建项目'); return; }
+  p.results = (p.results? p.results.replace(/[。\s]*$/,'')+'；':'') + txt;
+  markDirty(); renderAll();
+  closeBulletWizard();
+  toast('已写入项目成果，请再润色');
+}
+
+/* ---------------- 投递记录增强：跟进提醒 + 回复率 ---------------- */
+function nextFollowDate(offsetDays){
+  const d=new Date(); d.setDate(d.getDate()+(offsetDays||3));
+  return d.toISOString().slice(0,10);
 }
 
 /* ---------------- 工具 ---------------- */
