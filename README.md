@@ -4,6 +4,10 @@
 [![Offline](https://img.shields.io/badge/Offline-100%25-success.svg)](#隐私与安全)
 [![Zero Dependency](https://img.shields.io/badge/Dependencies-0-lightgrey.svg)](#技术说明)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](./CONTRIBUTING.md)
+[![在线直达](https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E7%9B%B4%E8%BE%BE-GitHub%20Pages-2ea44f?logo=githubpages&logoColor=white)](https://doesking.github.io/resume-craft/)
+
+> 🚀 **不想下载？直接在线用**：<https://doesking.github.io/resume-craft/>
+> 与本地版是同一份 `index.html`，功能完全一致；数据依然只存在你自己的浏览器里，不上传任何服务器。
 
 **本地、离线、零依赖、单文件** 的中文简历编辑与求职助手。  
 双击 [`index.html`](./index.html) 即可使用——无需安装、无需登录、无需联网。数据只保存在你自己浏览器里。
@@ -113,6 +117,13 @@ resume-craft/
 ├── .github/workflows/   # GitHub Pages 发布
 └── docs/                # 界面截图
 ```
+
+## 在线访问与部署
+
+- **在线版（永久地址）**：<https://doesking.github.io/resume-craft/>
+- 推送 `main` 后由 [`.github/workflows/pages.yml`](./.github/workflows/pages.yml) 自动发布，无需手动构建
+- 想自建一份：Fork 本仓库 → **Settings → Pages → Source 选 `GitHub Actions`** → 等一次 Actions 跑完即可
+- 也可以完全不部署：直接下载 `index.html` 双击打开，功能一致
 
 ## 浏览器支持
 
