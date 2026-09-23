@@ -1,3 +1,9 @@
 .DS_Store
-*.png
-*.pdf
+Thumbs.db
+work/
+*.log
+.playwright-mcp/
+node_modules/
+.idea/
+.vscode/
+*.tmp
