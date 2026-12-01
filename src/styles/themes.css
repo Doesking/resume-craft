@@ -84,7 +84,7 @@ body.dark .kw.miss{color:#ff7b72}
 .list-item.dragging{opacity:.45;border-style:dashed}
 .list-item.drag-over{border-color:var(--accent);box-shadow:var(--ring)}
 .star-btn{font-size:11px;color:var(--accent);margin-left:6px;padding:2px 8px;border-radius:8px;border:1px dashed var(--line-2)}
-.star-btn:hover{background:var(--accent-soft);border-color:var(--accent)}
+@media (hover:hover){.star-btn:hover{background:var(--accent-soft);border-color:var(--accent)}}
 .score-ring{
   width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;
   font-weight:800;font-size:14px;color:#fff;flex-shrink:0;
@@ -96,39 +96,39 @@ body.dark .kw.miss{color:#ff7b72}
   box-shadow:0 8px 24px rgba(59,110,246,.35);display:inline-flex;align-items:center;gap:6px;
   transition:transform var(--dur) var(--spring);
 }
-.jd-fab:hover{transform:translateY(-2px) scale(1.03)}
+@media (hover:hover){.jd-fab:hover{transform:translateY(-2px) scale(1.03)}}
 /* ================= 大厂风格 UI 增强（灵动微交互） ================= */
 /* 品牌渐变 + logo 光效 */
 .brand .logo{background:linear-gradient(135deg,#4f7cff,#7a5cf6);box-shadow:0 6px 16px rgba(79,124,255,.38);transition:transform var(--dur) var(--spring),box-shadow var(--dur) var(--ease)}
-.brand .logo:hover{transform:rotate(-6deg) scale(1.06);box-shadow:0 8px 22px rgba(122,92,246,.45)}
+@media (hover:hover){.brand .logo:hover{transform:rotate(-6deg) scale(1.06);box-shadow:0 8px 22px rgba(122,92,246,.45)}}
 .brand h1{background:linear-gradient(90deg,var(--ink),#5a6bff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 
 /* 主按钮：渐变 + 悬浮扫光 */
 .top-btn.primary,.top-btn.accent,.top-btn.print{position:relative;overflow:hidden}
 .top-btn.primary{background:linear-gradient(135deg,#4f7cff,var(--accent));box-shadow:0 4px 14px rgba(79,124,255,.32)}
-.top-btn.primary:hover{box-shadow:0 8px 22px rgba(79,124,255,.42)}
+@media (hover:hover){.top-btn.primary:hover{box-shadow:0 8px 22px rgba(79,124,255,.42)}}
 .top-btn.accent{background:linear-gradient(135deg,#7a5cf6,var(--accent))}
 .top-btn.primary::after,.top-btn.accent::after,.top-btn.print::after{
   content:'';position:absolute;top:0;left:-70%;width:45%;height:100%;
   background:linear-gradient(100deg,transparent,rgba(255,255,255,.4),transparent);
   transform:skewX(-20deg);transition:left .55s var(--ease);pointer-events:none}
-.top-btn.primary:hover::after,.top-btn.accent:hover::after,.top-btn.print:hover::after{left:135%}
+@media (hover:hover){.top-btn.primary:hover::after,.top-btn.accent:hover::after,.top-btn.print:hover::after{left:135%}}
 
 /* Tab：渐变激活 + 弹性上浮 */
 .tab{border:1px solid transparent}
-.tab:hover{background:#e9edf6}
-body.dark .tab:hover{background:#2a3348}
+@media (hover:hover){.tab:hover{background:#e9edf6}}
+@media (hover:hover){body.dark .tab:hover{background:#2a3348}}
 .tab.active{background:linear-gradient(135deg,#4f7cff,var(--accent));box-shadow:0 6px 16px rgba(59,110,246,.3)}
 .tab:active{transform:scale(.96)}
 
 /* 卡片：悬浮上移 + 渐变顶光 */
-.card:hover{transform:translateY(-2px)}
-.card:hover{border-color:#dfe5f2}
-body.dark .card:hover{border-color:#33405c}
+@media (hover:hover){.card:hover{transform:translateY(-2px)}}
+@media (hover:hover){.card:hover{border-color:#dfe5f2}}
+@media (hover:hover){body.dark .card:hover{border-color:#33405c}}
 
 /* 侧栏导航：active 光带 */
 .role-pill,.ver-item{transition:background var(--dur) var(--ease),transform var(--dur) var(--spring),box-shadow var(--dur) var(--ease)}
-.role-pill:hover,.ver-item:hover{transform:translateX(2px)}
+@media (hover:hover){.role-pill:hover,.ver-item:hover{transform:translateX(2px)}}
 
 /* 体检卡：入场动效 + 维度错峰 + 数字滚动 */
 .health{background:linear-gradient(180deg,#fdfdff,#f8faff);border-color:#e3e9f6}
@@ -151,11 +151,11 @@ body.dark .health{background:linear-gradient(180deg,#1d2230,#191e2b);border-colo
   outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(59,110,246,.14);background:var(--panel)}
 
 /* 悬浮元素微动效 */
-.mini-btn:hover{transform:translateY(-1px);box-shadow:0 3px 8px rgba(59,110,246,.14)}
+@media (hover:hover){.mini-btn:hover{transform:translateY(-1px);box-shadow:0 3px 8px rgba(59,110,246,.14)}}
 .mini-btn:active{transform:translateY(0) scale(.97)}
-.toggle-chip:hover{transform:translateY(-1px);border-color:#c8d3ea}
-.row-btn:hover{transform:translateY(-1px)}
-.list-item:hover{transform:translateX(2px)}
+@media (hover:hover){.toggle-chip:hover{transform:translateY(-1px);border-color:#c8d3ea}}
+@media (hover:hover){.row-btn:hover{transform:translateY(-1px)}}
+@media (hover:hover){.list-item:hover{transform:translateX(2px)}}
 .list-item{transition:box-shadow var(--dur) var(--ease),border-color var(--dur) var(--ease),transform var(--dur) var(--spring)}
 
 /* JD FAB：呼吸光晕 */
@@ -223,7 +223,7 @@ body.dark.wb-aurora .editor{background:linear-gradient(180deg,rgba(12,16,30,.2),
   width:32px;height:32px;border-radius:10px;border:1px solid rgba(255,255,255,.1);
   background:rgba(255,255,255,.04);color:#c9d2ff;font-size:18px;line-height:1;
 }
-.liq-close:hover{background:rgba(244,114,182,.18);color:#fff;border-color:rgba(244,114,182,.4)}
+@media (hover:hover){.liq-close:hover{background:rgba(244,114,182,.18);color:#fff;border-color:rgba(244,114,182,.4)}}
 .liq-body{position:relative;z-index:2;display:grid;grid-template-columns:168px 1fr;min-height:360px}
 @media(max-width:760px){.liq-body{grid-template-columns:1fr}}
 .liq-nav{padding:12px;border-right:1px solid rgba(255,255,255,.06);display:flex;flex-direction:column;gap:6px}
@@ -233,7 +233,7 @@ body.dark.wb-aurora .editor{background:linear-gradient(180deg,rgba(12,16,30,.2),
   border:1px solid transparent;background:rgba(255,255,255,.03);color:rgba(232,236,255,.7);
   font-size:12px;font-weight:600;text-align:left;transition:all .2s var(--ease);
 }
-.liq-tab:hover{background:rgba(255,255,255,.06);color:#fff}
+@media (hover:hover){.liq-tab:hover{background:rgba(255,255,255,.06);color:#fff}}
 .liq-tab.active{
   background:linear-gradient(135deg, rgba(124,92,255,.35), rgba(34,211,238,.18));
   border-color:rgba(124,92,255,.45);color:#fff;box-shadow:0 6px 20px rgba(124,92,255,.25);
@@ -244,8 +244,11 @@ body.dark.wb-aurora .editor{background:linear-gradient(180deg,rgba(12,16,30,.2),
 .top-btn .btn-ic svg{display:block}
 @media (prefers-reduced-motion: no-preference){
   .btn-ic svg{transition:transform var(--motion-fast) var(--ease-out)}
-  .top-btn:hover .btn-ic svg{transform:scale(1.08)}
-  .liq-tab:hover .ic svg,.liq-tab.active .ic svg{transform:scale(1.06)}
+  @media (hover:hover){.top-btn:hover .btn-ic svg{transform:scale(1.08)}}
+  .liq-tab.active .ic svg{transform:scale(1.06)}
+  @media (hover:hover){
+    .liq-tab:hover .ic svg{transform:scale(1.06)}
+  }
   .liq-tab .ic svg{transition:transform var(--motion-fast) var(--ease-out)}
 }
 .liq-main{padding:14px 16px 18px;overflow:auto;max-height:calc(88vh - 120px)}
@@ -268,7 +271,7 @@ body.dark.wb-aurora .editor{background:linear-gradient(180deg,rgba(12,16,30,.2),
   background:rgba(255,255,255,.06);color:#e8ecff;font-size:12px;font-weight:700;
   display:inline-flex;align-items:center;gap:6px;cursor:pointer;transition:all .2s var(--ease);
 }
-.liq-btn:hover{background:rgba(255,255,255,.1);transform:translateY(-1px)}
+@media (hover:hover){.liq-btn:hover{background:rgba(255,255,255,.1);transform:translateY(-1px)}}
 .liq-btn.primary{
   background:linear-gradient(135deg,#7c5cff,#22d3ee);border:none;color:#041018;
   box-shadow:0 8px 24px rgba(124,92,255,.35);
@@ -313,7 +316,7 @@ body.dark.wb-aurora .editor{background:linear-gradient(180deg,rgba(12,16,30,.2),
 /* ---------- 一键工作台（旧样式保留兼容） ---------- */
 .wb-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}
 .wb-tab{padding:7px 12px;border-radius:9px;font-size:12px;font-weight:600;color:var(--muted);background:#f0f2f7;border:1px solid transparent;transition:all var(--dur) var(--ease)}
-.wb-tab:hover{color:var(--ink);transform:translateY(-1px)}
+@media (hover:hover){.wb-tab:hover{color:var(--ink);transform:translateY(-1px)}}
 .wb-tab.active{background:linear-gradient(135deg,#4f7cff,var(--accent));color:#fff;box-shadow:0 4px 12px rgba(79,124,255,.28)}
 .tpl-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 @media(max-width:640px){.tpl-grid{grid-template-columns:1fr}}
@@ -321,7 +324,7 @@ body.dark.wb-aurora .editor{background:linear-gradient(180deg,rgba(12,16,30,.2),
   border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--panel);
   cursor:pointer;transition:all var(--dur) var(--ease);animation:cardIn .3s var(--ease) both
 }
-.tpl-card:hover{border-color:var(--accent);box-shadow:var(--shadow-hover);transform:translateY(-2px)}
+@media (hover:hover){.tpl-card:hover{border-color:var(--accent);box-shadow:var(--shadow-hover);transform:translateY(-2px)}}
 .tpl-card.on{border-color:var(--accent);box-shadow:0 0 0 2px rgba(59,110,246,.2)}
 .tpl-preview{height:72px;border-radius:8px;margin-bottom:8px;display:flex;overflow:hidden;border:1px solid var(--line)}
 .tpl-preview .rail{width:22%;}
@@ -365,7 +368,7 @@ body.dark.wb-aurora .editor{background:linear-gradient(180deg,rgba(12,16,30,.2),
 /* 细滚动条 */
 .editor::-webkit-scrollbar,.preview-wrap::-webkit-scrollbar,.modal::-webkit-scrollbar{width:8px;height:8px}
 .editor::-webkit-scrollbar-thumb,.preview-wrap::-webkit-scrollbar-thumb,.modal::-webkit-scrollbar-thumb{background:rgba(100,110,140,.22);border-radius:4px}
-.editor::-webkit-scrollbar-thumb:hover,.preview-wrap::-webkit-scrollbar-thumb:hover{background:rgba(100,110,140,.4)}
+@media (hover:hover){.editor::-webkit-scrollbar-thumb:hover,.preview-wrap::-webkit-scrollbar-thumb:hover{background:rgba(100,110,140,.4)}}
 .editor::-webkit-scrollbar-track,.preview-wrap::-webkit-scrollbar-track{background:transparent}
 
 /* 动效降级保护 */
@@ -446,8 +449,8 @@ body.glass .topbar .tb-ai input{
 }
 body.glass .tab:not(.active){background:rgba(255,255,255,.72);color:var(--muted);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 body.glass .tab.active{background:var(--accent)!important;color:#fff!important;backdrop-filter:none;-webkit-backdrop-filter:none}
-body.glass .role-pill:hover,
-body.glass .ver-item:hover{background:rgba(255,255,255,.75)}
+@media (hover:hover){body.glass .role-pill:hover,
+body.glass .ver-item:hover{background:rgba(255,255,255,.75)}}
 body.glass .top-btn.ghost{
   background:rgba(255,255,255,.65);
   border-color:rgba(255,255,255,.85);
@@ -462,14 +465,14 @@ body.glass .brand .logo{box-shadow:0 6px 18px rgba(59,110,246,.28)}
 /* ---------- Dark theme ---------- */
 body.dark{--bg:#12151d;--panel:#1b1f2b;--ink:#e6e9f2;--muted:#98a0b3;--line:#2a3142;--line-2:#333c50;--warn:#e0a14e;--accent-soft:rgba(59,110,246,.14)}
 body.dark .sheet{color:#222;background:#fff}
-body.dark .role-pill:hover,.dark .ver-item:hover{background:#232a3a}
+@media (hover:hover){body.dark .role-pill:hover,.dark .ver-item:hover{background:#232a3a}}
 body.dark .list-item{background:#161b26}
 body.dark .field input,body.dark .field select,body.dark .field textarea{background:#12151d;color:var(--ink)}
 body.dark .top-btn.ghost{background:#1b1f2b;color:var(--ink);border-color:#2a3142}
 body.dark .diag{background:rgba(230,161,78,.12);border-color:rgba(230,161,78,.3)}
 body.dark .card,.dark .modal{background:#1b1f2b}
 body.dark .tab:not(.active){background:#232a3a;color:var(--muted)}
-body.dark .tab:hover:not(.active){color:var(--ink)}
+@media (hover:hover){body.dark .tab:hover:not(.active){color:var(--ink)}}
 body.dark .tab.active{background:var(--accent)!important;color:#fff!important}
 body.dark .dropzone{color:var(--muted)}
 /* ---------- Two-column layout ---------- */

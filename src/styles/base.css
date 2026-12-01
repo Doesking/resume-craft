@@ -38,5 +38,5 @@ input,select,textarea{font-family:inherit;font-size:14px;color:var(--ink);transi
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)!important;box-shadow:var(--ring)}
 ::-webkit-scrollbar{width:10px;height:10px}
 ::-webkit-scrollbar-thumb{background:#cdd3e0;border-radius:8px;border:3px solid transparent;background-clip:content-box}
-::-webkit-scrollbar-thumb:hover{background:#aab2c5;background-clip:content-box;border:3px solid transparent}
+@media (hover:hover){::-webkit-scrollbar-thumb:hover{background:#aab2c5;background-clip:content-box;border:3px solid transparent}}
 .app{display:flex;height:100vh;overflow:hidden}
