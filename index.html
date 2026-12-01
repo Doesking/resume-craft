@@ -19,24 +19,24 @@
     <div class="brand">
       <div class="logo">R</div>
       <div>
-        <h1>简历工坊</h1>
-        <p>ResumeCraft · 本地离线 · 数据安全</p>
+        <h1 data-i18n="app.name">简历工坊</h1>
+        <p data-i18n="app.tagline">ResumeCraft · 本地离线 · 数据安全</p>
       </div>
     </div>
 
-    <div class="nav-sec">求职阶段</div>
+    <div class="nav-sec" data-i18n="nav.jobStage">求职阶段</div>
     <div class="side-section" style="padding:0 12px 8px">
       <div class="stage-row" id="stageRow">
-        <button type="button" class="stage-btn" data-stage="campus" onclick="setStage('campus')">校招应届</button>
-        <button type="button" class="stage-btn" data-stage="social" onclick="setStage('social')">社招跳槽</button>
+        <button type="button" class="stage-btn" data-stage="campus" onclick="setStage('campus')" data-i18n="stage.campus">校招应届</button>
+        <button type="button" class="stage-btn" data-stage="social" onclick="setStage('social')" data-i18n="stage.social">社招跳槽</button>
       </div>
-      <div class="stage-hint" id="stageHint">校招：教育与项目优先；社招：工作经历与量化成果优先。</div>
+      <div class="stage-hint" id="stageHint" data-i18n="stage.hint">校招：教育与项目优先；社招：工作经历与量化成果优先。</div>
     </div>
 
-    <div class="nav-sec">求职目标 · 岗位分类</div>
+    <div class="nav-sec" data-i18n="nav.roleCategory">求职目标 · 岗位分类</div>
     <div class="side-section" id="roleList" style="padding:0 12px 12px"></div>
 
-    <div class="nav-sec">简历版本</div>
+    <div class="nav-sec" data-i18n="nav.resumeVersion">简历版本</div>
     <div class="side-section" id="versionList" style="padding:0 12px 12px"></div>
 
     <div class="sidebar-foot">
@@ -48,71 +48,71 @@
   <!-- Main -->
   <div class="main">
     <div class="topbar" id="topbar">
-      <button class="top-btn ghost side-toggle" id="sideToggle" onclick="toggleSidebar()" title="打开侧栏" aria-label="菜单">☰</button>
-      <div class="role-tag" id="roleTag" title="当前岗位与求职阶段"><span class="rt-txt">未选岗位</span></div>
-      <input id="basicName" class="top-name" placeholder="姓名" title="姓名（与表单同步）">
+      <button class="top-btn ghost side-toggle" id="sideToggle" onclick="toggleSidebar()" title="打开侧栏" data-i18n-title="top.openSidebar" aria-label="菜单">☰</button>
+      <div class="role-tag" id="roleTag" title="当前岗位与求职阶段" data-i18n-title="top.currentRole"><span class="rt-txt" data-i18n="top.noRole">未选岗位</span></div>
+      <input id="basicName" class="top-name" placeholder="姓名" data-i18n-placeholder="top.name" title="姓名（与表单同步）" data-i18n-title="top.nameSync">
       <span class="tb-sep"></span>
-      <div class="tb-group" title="外观">
-        <label title="强调色"><input type="color" id="accentPicker" oninput="setAccent(this.value)" style="width:24px;height:24px;border:none;background:none;cursor:pointer"></label>
-        <select id="layoutPicker" onchange="setLayout(this.value)" title="布局">
-          <option value="single">单栏</option><option value="two">双栏</option>
+      <div class="tb-group" title="外观" data-i18n-title="top.appearance">
+        <label title="强调色" data-i18n-title="top.accent"><input type="color" id="accentPicker" oninput="setAccent(this.value)" style="width:24px;height:24px;border:none;background:none;cursor:pointer"></label>
+        <select id="layoutPicker" onchange="setLayout(this.value)" title="布局" data-i18n-title="top.layout">
+          <option value="single" data-i18n="top.singleCol">单栏</option><option value="two" data-i18n="top.twoCol">双栏</option>
         </select>
-        <select id="themePicker" onchange="setTheme(this.value)" title="界面主题">
-          <option value="glass">玻璃亮色</option><option value="dark">深色</option>
+        <select id="themePicker" onchange="setTheme(this.value)" title="界面主题" data-i18n-title="top.theme">
+          <option value="glass" data-i18n="top.themeGlass">玻璃亮色</option><option value="dark" data-i18n="top.themeDark">深色</option>
         </select>
-        <select id="contentTheme" onchange="setContentTheme(this.value)" title="版式">
-          <option value="clean">清爽</option><option value="modern">现代</option>
-          <option value="classic">经典</option><option value="minimal">极简</option>
-          <option value="sidebar">侧栏深色</option><option value="timeline">时间线</option>
-          <option value="magazine">杂志</option><option value="nyt">头条分栏</option>
+        <select id="contentTheme" onchange="setContentTheme(this.value)" title="版式" data-i18n-title="top.style">
+          <option value="clean" data-i18n="style.clean">清爽</option><option value="modern" data-i18n="style.modern">现代</option>
+          <option value="classic" data-i18n="style.classic">经典</option><option value="minimal" data-i18n="style.minimal">极简</option>
+          <option value="sidebar" data-i18n="style.sidebar">侧栏深色</option><option value="timeline" data-i18n="style.timeline">时间线</option>
+          <option value="magazine" data-i18n="style.magazine">杂志</option><option value="nyt" data-i18n="style.nyt">头条分栏</option>
         </select>
       </div>
       <span class="tb-sep"></span>
       <div class="tb-ai">
-        <input id="polishPrompt" placeholder="润色：更简洁 / 突出领导力">
-        <button class="top-btn accent" onclick="runPolish()" title="离线智能润色（Ctrl+Enter）"><span class="btn-ic" data-icon="1"></span>润色</button>
-        <button class="top-btn ghost" onclick="toggleJdPanel()" title="JD=岗位描述（Job Description）。把招聘要求贴进来，对照简历看关键词有没有写进去"><span class="btn-ic" data-icon="1"></span>JD 匹配</button>
-        <button class="top-btn accent" onclick="openWorkbench('health')" title="体检 / 模板 / JD / 求职信 / 导出 / 投递"><span class="btn-ic" data-icon="1"></span>工作台</button>
+        <input id="polishPrompt" placeholder="润色：更简洁 / 突出领导力" data-i18n-placeholder="top.polishPlaceholder">
+        <button class="top-btn accent" onclick="runPolish()" title="离线智能润色（Ctrl+Enter）" data-i18n-title="top.polishTitle"><span class="btn-ic" data-icon="1"></span><span data-i18n="top.polish">润色</span></button>
+        <button class="top-btn ghost" onclick="toggleJdPanel()" title="JD=岗位描述（Job Description）。把招聘要求贴进来，对照简历看关键词有没有写进去"><span class="btn-ic" data-icon="1"></span><span data-i18n="top.jdMatch">JD 匹配</span></button>
+        <button class="top-btn accent" onclick="openWorkbench('health')" title="体检 / 模板 / JD / 求职信 / 导出 / 投递" data-i18n-title="top.workbenchHint"><span class="btn-ic" data-icon="1"></span><span data-i18n="top.workbench">工作台</span></button>
       </div>
       <div class="spacer"></div>
       <div class="more-wrap" id="moreWrap">
         <button class="top-btn ghost" onclick="toggleMore(event)">更多 ▾</button>
         <div class="more-menu" role="menu">
-          <div class="more-group">内容</div>
-          <button class="top-btn ghost" role="menuitem" onclick="closeMore();openImport()"><span class="btn-ic"></span>导入已有简历</button>
-          <button class="top-btn ghost" role="menuitem" onclick="closeMore();openExamplePicker()">载入示例</button>
-          <button class="top-btn accent" role="menuitem" onclick="closeMore();autoOptimizeAll()">一键自动优化</button>
-          <button class="top-btn ghost" role="menuitem" onclick="closeMore();applyStarToProjects()">STAR 结构化</button>
-          <button class="top-btn ghost" role="menuitem" onclick="closeMore();toggleJdPanel()">JD 关键词匹配</button>
-          <div class="more-group">产出</div>
-          <button class="top-btn ghost" role="menuitem" onclick="closeMore();openWorkbench('health')">智能工作台</button>
-          <button class="top-btn ghost" role="menuitem" onclick="closeMore();openWorkbench('export')">导出中心</button>
-          <button class="top-btn ghost" role="menuitem" onclick="closeMore();exportMarkdown()">导出 Markdown</button>
-          <button class="top-btn ghost" role="menuitem" onclick="closeMore();openApplyHelper()">投递助手</button>
-          <div class="more-group">数据与帮助</div>
-          <button class="top-btn ghost" role="menuitem" onclick="closeMore();backupData()">备份数据</button>
-          <button class="top-btn ghost" role="menuitem" onclick="closeMore();document.getElementById('restoreFile').click()">恢复备份</button>
-          <button class="top-btn ghost" role="menuitem" onclick="closeMore();openWorkbench('modules')">模块编排</button>
-          <button class="top-btn ghost" role="menuitem" onclick="closeMore();resetAppearance()">重置外观</button>
-          <button class="top-btn ghost" role="menuitem" onclick="closeMore();showShortcuts()">快捷键</button>
+          <div class="more-group" data-i18n="menu.group.content">内容</div>
+          <button class="top-btn ghost" role="menuitem" onclick="closeMore();openImport()"><span class="btn-ic"></span><span data-i18n="menu.import">导入已有简历</span></button>
+          <button class="top-btn ghost" role="menuitem" onclick="closeMore();openExamplePicker()" data-i18n="menu.loadExample">载入示例</button>
+          <button class="top-btn accent" role="menuitem" onclick="closeMore();autoOptimizeAll()" data-i18n="menu.autoOptimize">一键自动优化</button>
+          <button class="top-btn ghost" role="menuitem" onclick="closeMore();applyStarToProjects()" data-i18n="menu.star">STAR 结构化</button>
+          <button class="top-btn ghost" role="menuitem" onclick="closeMore();toggleJdPanel()" data-i18n="menu.jdKeywords">JD 关键词匹配</button>
+          <div class="more-group" data-i18n="menu.group.output">产出</div>
+          <button class="top-btn ghost" role="menuitem" onclick="closeMore();openWorkbench('health')" data-i18n="menu.smartWorkbench">智能工作台</button>
+          <button class="top-btn ghost" role="menuitem" onclick="closeMore();openWorkbench('export')" data-i18n="menu.exportCenter">导出中心</button>
+          <button class="top-btn ghost" role="menuitem" onclick="closeMore();exportMarkdown()" data-i18n="menu.exportMd">导出 Markdown</button>
+          <button class="top-btn ghost" role="menuitem" onclick="closeMore();openApplyHelper()" data-i18n="menu.applyAssistant">投递助手</button>
+          <div class="more-group" data-i18n="menu.group.data">数据与帮助</div>
+          <button class="top-btn ghost" role="menuitem" onclick="closeMore();backupData()" data-i18n="menu.backup">备份数据</button>
+          <button class="top-btn ghost" role="menuitem" onclick="closeMore();document.getElementById('restoreFile').click()" data-i18n="menu.restore">恢复备份</button>
+          <button class="top-btn ghost" role="menuitem" onclick="closeMore();openWorkbench('modules')" data-i18n="menu.modules">模块编排</button>
+          <button class="top-btn ghost" role="menuitem" onclick="closeMore();resetAppearance()" data-i18n="menu.resetAppearance">重置外观</button>
+          <button class="top-btn ghost" role="menuitem" onclick="closeMore();showShortcuts()" data-i18n="menu.shortcuts">快捷键</button>
         </div>
       </div>
       <input type="file" id="restoreFile" accept=".json,application/json" style="display:none" onchange="restoreData(this)">
       <span id="saveHint" style="font-size:11px;color:var(--muted);max-width:80px;overflow:hidden;white-space:nowrap"></span>
-      <button class="top-btn primary" onclick="saveNow()" title="保存到本地（Ctrl+S）"><span class="btn-ic" data-icon="1"></span>保存</button>
-      <button class="top-btn print" onclick="printResume()" title="打印 / 另存为 PDF"><span class="btn-ic" data-icon="1"></span>PDF</button>
-      <button class="top-btn primary" onclick="exportWord()" title="导出 .docx"><span class="btn-ic" data-icon="1"></span>Word</button>
+      <button class="top-btn primary" onclick="saveNow()" title="保存到本地（Ctrl+S）" data-i18n-title="top.saveTitle"><span class="btn-ic" data-icon="1"></span><span data-i18n="top.save">保存</span></button>
+      <button class="top-btn print" onclick="printResume()" title="打印 / 另存为 PDF" data-i18n-title="top.pdfTitle"><span class="btn-ic" data-icon="1"></span>PDF</button>
+      <button class="top-btn primary" onclick="exportWord()" title="导出 .docx" data-i18n-title="top.wordTitle"><span class="btn-ic" data-icon="1"></span>Word</button>
     </div>
 
     <div class="body">
       <div class="editor">
         <div class="tabs">
-          <button class="tab active" data-tab="info" onclick="switchTab('info',this)">基本资料</button>
-          <button class="tab" data-tab="edu" onclick="switchTab('edu',this)">教育背景</button>
-          <button class="tab" data-tab="exp" onclick="switchTab('exp',this)">实践经历</button>
-          <button class="tab" data-tab="proj" onclick="switchTab('proj',this)">项目经历</button>
-          <button class="tab" data-tab="skill" onclick="switchTab('skill',this)">技能证书</button>
-          <button class="tab" data-tab="summary" onclick="switchTab('summary',this)">自我评价</button>
+          <button class="tab active" data-tab="info" onclick="switchTab('info',this)" data-i18n="tab.info">基本资料</button>
+          <button class="tab" data-tab="edu" onclick="switchTab('edu',this)" data-i18n="tab.edu">教育背景</button>
+          <button class="tab" data-tab="exp" onclick="switchTab('exp',this)" data-i18n="tab.exp">实践经历</button>
+          <button class="tab" data-tab="proj" onclick="switchTab('proj',this)" data-i18n="tab.proj">项目经历</button>
+          <button class="tab" data-tab="skill" onclick="switchTab('skill',this)" data-i18n="tab.skill">技能证书</button>
+          <button class="tab" data-tab="summary" onclick="switchTab('summary',this)" data-i18n="tab.summary">自我评价</button>
         </div>
         <div class="completeness" id="completeness"></div>
         <div class="jd-panel" id="jdPanel" style="display:none">
@@ -120,7 +120,7 @@
             <button class="mini-btn" style="margin-left:auto" onclick="toggleJdPanel()">收起</button>
           </h3>
           <div class="jd-explain" style="font-size:12px;color:var(--muted);line-height:1.65;margin:0 0 10px;padding:10px 12px;border-radius:10px;background:var(--accent-soft);border:1px solid rgba(59,110,246,.12)">
-            <b style="color:var(--ink)">这是做什么的？</b>
+            <b style="color:var(--ink)" data-i18n="jd.explainTitle">这是做什么的？</b>
             把招聘网站上的「岗位要求 / 任职资格」（也就是 JD）整段复制粘贴到下面，
             系统会自动抽出关键词（如 Java、MySQL、微服务），再对照你当前简历看：
             <b style="color:var(--ink)">哪些写了、哪些没写</b>，并给出命中率。
@@ -128,9 +128,9 @@
           </div>
           <textarea id="jdText" placeholder="在这里粘贴招聘要求（JD）全文…&#10;&#10;示例：&#10;岗位职责：负责 Java 后端接口开发…&#10;任职要求：熟悉 Spring Boot、MySQL、Redis，了解微服务，有高并发经验优先"></textarea>
           <div class="knob-row">
-            <button class="top-btn accent" onclick="runJdMatch()">开始匹配</button>
-            <button class="top-btn ghost" onclick="clearJd()">清空</button>
-            <label>侧重 <select id="jdMode"><option value="all">全文</option><option value="proj">项目/经历</option><option value="skill">技能</option></select></label>
+            <button class="top-btn accent" onclick="runJdMatch()" data-i18n="jd.start">开始匹配</button>
+            <button class="top-btn ghost" onclick="clearJd()" data-i18n="jd.clear">清空</button>
+            <label>侧重 <select id="jdMode"><option value="all" data-i18n="jd.all">全文</option><option value="proj" data-i18n="jd.projects">项目/经历</option><option value="skill" data-i18n="jd.skills">技能</option></select></label>
           </div>
           <div class="jd-result" id="jdResult"></div>
         </div>
@@ -143,7 +143,7 @@
           <div class="a4 sheet" id="sheet"></div>
         </div>
       </div>
-      <button class="jd-fab" onclick="toggleJdPanel()" title="JD 关键词匹配：把招聘要求贴进来，对照简历查关键词是否写全">JD 匹配</button>
+      <button class="jd-fab" onclick="toggleJdPanel()" title="JD 关键词匹配：把招聘要求贴进来，对照简历查关键词是否写全" data-i18n="top.jdMatch">JD 匹配</button>
     </div>
   </div>
 </div>
@@ -152,14 +152,14 @@
 <div class="modal-bg" id="importModal" onclick="if(event.target===this)closeImport()">
   <div class="modal">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
-      <h3 style="margin:0">导入已有简历</h3>
+      <h3 style="margin:0" data-i18n="menu.import">导入已有简历</h3>
       <button onclick="closeImport()" style="color:var(--muted);font-size:20px;line-height:1">×</button>
     </div>
     <p style="color:var(--muted);font-size:13px;margin:6px 0 4px">支持 <b>.docx / .pdf / .txt</b> 文件，或直接粘贴纯文本。工具会自动抽取姓名、电话、邮箱、学校等信息，其余请手动微调。</p>
 
     <div class="dropzone" id="dropzone" ondragover="event.preventDefault();this.classList.add('drag')" ondragleave="this.classList.remove('drag')" ondrop="handleDrop(event)">
-      <div class="dz-title">拖拽文件到这里，或点击选择</div>
-      <p>支持 PDF / Word / 纯文本</p>
+      <div class="dz-title" data-i18n="import.drop">拖拽文件到这里，或点击选择</div>
+      <p data-i18n="import.dropHint">支持 PDF / Word / 纯文本</p>
       <input type="file" id="importFile" accept=".docx,.pdf,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" onchange="handleImportFile(this.files)">
     </div>
 
@@ -167,10 +167,10 @@
       <span style="flex:1;height:1px;background:var(--line)"></span>或手动粘贴<span style="flex:1;height:1px;background:var(--line)"></span>
     </div>
 
-    <textarea id="importText" placeholder="在此粘贴简历文字…"></textarea>
+    <textarea id="importText" placeholder="在此粘贴简历文字…" data-i18n-placeholder="import.textPlaceholder"></textarea>
     <div style="margin-top:14px;text-align:right;display:flex;gap:8px;justify-content:flex-end">
-      <button class="top-btn ghost" onclick="closeImport()">取消</button>
-      <button class="top-btn primary" onclick="doImport()">开始导入</button>
+      <button class="top-btn ghost" onclick="closeImport()" data-i18n="import.cancel">取消</button>
+      <button class="top-btn primary" onclick="doImport()" data-i18n="import.start">开始导入</button>
     </div>
   </div>
 </div>
@@ -182,8 +182,8 @@
       <div class="liq-brand">
         <div class="liq-orb"></div>
         <div>
-          <h3>一站式简历工作台</h3>
-          <p>优化 · 匹配 · 产出 · 投递，本地完成</p>
+          <h3 data-i18n="wb.title">一站式简历工作台</h3>
+          <p data-i18n="wb.tagline">优化 · 匹配 · 产出 · 投递，本地完成</p>
         </div>
       </div>
       <div class="liq-metrics" id="liqMetrics"></div>
@@ -200,7 +200,7 @@
 <div class="modal-bg" id="optReportModal" onclick="if(event.target===this)closeOptReport()">
   <div class="modal" style="max-width:600px">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
-      <h3 style="margin:0">⚡ 一键自动优化报告</h3>
+      <h3 style="margin:0" data-i18n="opt.title">⚡ 一键自动优化报告</h3>
       <button onclick="closeOptReport()" style="color:var(--muted);font-size:20px;line-height:1">×</button>
     </div>
     <div id="optReportBody"></div>
@@ -211,7 +211,7 @@
 <div class="modal-bg" id="applyModal" onclick="if(event.target===this)closeApplyHelper()">
   <div class="modal" style="max-width:640px">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
-      <h3 style="margin:0">🚀 投递助手 · 自动投递配置</h3>
+      <h3 style="margin:0" data-i18n="apply.title">🚀 投递助手 · 自动投递配置</h3>
       <button onclick="closeApplyHelper()" style="color:var(--muted);font-size:20px;line-height:1">×</button>
     </div>
     <p style="color:var(--muted);font-size:13px;margin:6px 0 10px">对接说明：本功能只<b>离线生成配置文本</b>，供你自行复制到开源项目 <a href="https://github.com/loks666/get_jobs" target="_blank" rel="noopener">loks666/get_jobs</a>（工作无忧）使用。<b>ResumeCraft 本身不包含、不调用 get_jobs 代码，也不会请求任何在线 AI / 招聘平台接口。</b></p>
@@ -281,7 +281,7 @@
 <div class="modal-bg" id="exampleModal" onclick="if(event.target===this)closeExamplePicker()">
   <div class="modal">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
-      <h3 style="margin:0">载入示例简历</h3>
+      <h3 style="margin:0" data-i18n="example.title">载入示例简历</h3>
       <button onclick="closeExamplePicker()" style="color:var(--muted);font-size:20px;line-height:1">×</button>
     </div>
     <p style="color:var(--muted);font-size:13px;margin:6px 0 12px">选择一份与你目标接近的示例，套用后改成自己的内容。<b>会覆盖当前版本</b>，建议先「新建版本」再载入。</p>
@@ -289,6 +289,11 @@
   </div>
 </div>
 
+<!-- i18n：字典 + 核心引擎（t() 必须先于业务脚本可用） -->
+<script src="src/i18n/zh-CN.js"></script>
+<script src="src/i18n/en-US.js"></script>
+<script src="src/i18n/dynamic-en.js"></script>
+<script src="src/i18n/i18n.js"></script>
 <script src="src/js/01-data.js"></script>
 <script src="src/js/02-storage.js"></script>
 <script src="src/js/03-health.js"></script>
