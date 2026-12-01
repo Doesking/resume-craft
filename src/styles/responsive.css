@@ -374,7 +374,3 @@ liq-main,.liq-main{ max-height:min(72vh, 640px); }
   .card{ padding:12px; margin-bottom:10px; }
   .list-item{ padding-left:30px; }
 }
-@media (pointer:coarse){
-  .top-btn,.tab,.stage-btn,.liq-btn,.mini-btn,.row-btn{ min-height:36px; }
-  .ver-item .x{ width:28px; height:28px; display:inline-flex; align-items:center; justify-content:center; }
-}
