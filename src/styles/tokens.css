@@ -1,0 +1,62 @@
+/* ============================================================
+   ResumeCraft Design Tokens
+   亮色默认；暗色覆盖。变量统一 rc- 前缀，避免与 base.css 中
+   既有变量（--bg / --panel / --ink / --accent …）撞名。
+   ============================================================ */
+
+:root {
+  /* 背景 */
+  --rc-bg: #FFFFFF;
+  --rc-bg-alt: #F7F8FA;
+  --rc-panel: #FFFFFF;
+  /* 文字 */
+  --rc-text: #111827;
+  --rc-text-muted: #6B7280;
+  /* 语义色 */
+  --rc-primary: #2563EB;
+  --rc-success: #16A34A;
+  --rc-warning: #D97706;
+  --rc-danger: #DC2626;
+  --rc-border: #E5E7EB;
+  /* 圆角 */
+  --rc-radius-card: 8px;
+  --rc-radius-button: 6px;
+  --rc-radius-pill: 999px;
+  /* 间距 */
+  --rc-space-1: 4px;
+  --rc-space-2: 8px;
+  --rc-space-3: 12px;
+  --rc-space-4: 16px;
+  --rc-space-5: 24px;
+  --rc-space-6: 32px;
+  /* 字体 */
+  --rc-font-sans: -apple-system, "PingFang SC", "Microsoft YaHei", Inter, sans-serif;
+  --rc-text-xs: 12px;
+  --rc-text-sm: 14px;
+  --rc-text-md: 16px;
+  --rc-text-lg: 18px;
+  --rc-text-xl: 20px;
+}
+
+/* 暗色：与项目现有主题切换保持一致（base.css 用 body.dark，桌面端也用
+ * [data-theme="dark"] 兜底），两边都覆盖，避免接错选择器后暗色失效。 */
+body.dark,
+[data-theme="dark"] {
+  --rc-bg: #0F1115;
+  --rc-bg-alt: #16181D;
+  --rc-panel: #16181D;
+  --rc-text: #F3F4F6;
+  --rc-text-muted: #9CA3AF;
+  --rc-primary: #3B82F6;
+  --rc-success: #22C55E;
+  --rc-warning: #F59E0B;
+  --rc-danger: #EF4444;
+  --rc-border: #262A33;
+}
+
+/* 基础应用（可选，页面可自行决定是否引入） */
+.rc-tokens-body {
+  background: var(--rc-bg);
+  color: var(--rc-text);
+  font-family: var(--rc-font-sans);
+}
