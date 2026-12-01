@@ -1,5 +1,7 @@
 # 简历工坊 · ResumeCraft
 
+> [English](./README_EN.md) · 简体中文
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![Offline](https://img.shields.io/badge/Offline-100%25-success.svg)](#隐私与安全)
 [![Zero Dependency](https://img.shields.io/badge/Dependencies-0-lightgrey.svg)](#技术说明)
@@ -13,6 +15,8 @@
 双击 [`index.html`](./index.html) 即可使用——无需安装、无需登录、无需联网。数据只保存在你自己浏览器里。
 
 面向 **校招应届** 与 **社招跳槽**：从写清楚 → 体检 → JD 匹配 → 一岗一版 → 面试准备 → 导出投递包，尽量在本地一次跑通。
+
+![简历工坊界面概览](./docs/screenshot-overview.png)
 
 > 欢迎 Star / Issue / PR，一起打磨。请先阅读 [CREDITS.md](./CREDITS.md) 了解版权与借鉴声明，避免纠纷。
 
