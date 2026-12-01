@@ -11,6 +11,7 @@ html,body{ height:100%; overflow:hidden; }
 .sheet h3 .lbl{ overflow-wrap:anywhere; }
 .topbar{
   overflow-x:auto; overflow-y:hidden;
+  overscroll-behavior-x:contain;
   scrollbar-width:thin;
   -webkit-overflow-scrolling:touch;
 }
@@ -197,7 +198,7 @@ liq-main,.liq-main{ max-height:min(72vh, 640px); }
 @media (prefers-reduced-motion: no-preference){
   /* Logo：轻微浮动 */
   .brand .logo{animation:rc-float-y 3.2s var(--ease-soft) infinite}
-  .brand .logo:hover{transform:rotate(-8deg) scale(1.08)}
+  @media (hover:hover){.brand .logo:hover{transform:rotate(-8deg) scale(1.08)}}
 
   /* 按钮：按压 + 光泽扫过（仅 primary/accent/print） */
   .top-btn{transition:transform var(--motion-fast) var(--ease-out), box-shadow var(--motion-base) var(--ease-out), background var(--motion-base) var(--ease-out)}
@@ -208,14 +209,14 @@ liq-main,.liq-main{ max-height:min(72vh, 640px); }
     background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);
     transform:translateX(-120%);pointer-events:none;
   }
-  .top-btn.primary:hover::after,.top-btn.accent:hover::after,.top-btn.print:hover::after{
+  @media (hover:hover){.top-btn.primary:hover::after,.top-btn.accent:hover::after,.top-btn.print:hover::after{
     animation:rc-sheen .7s var(--ease-out)
-  }
+  }}
 
   /* 岗位胶囊：圆点呼吸 + 选中弹入 */
   .role-pill{transition:background var(--motion-base) var(--ease-out), transform var(--motion-base) var(--ease-out), color var(--motion-base) var(--ease-out)}
   .role-pill .dot{transition:transform var(--motion-base) var(--ease-spring), box-shadow var(--motion-base) var(--ease-out)}
-  .role-pill:hover .dot{transform:scale(1.35)}
+  @media (hover:hover){.role-pill:hover .dot{transform:scale(1.35)}}
   .role-pill.active{animation:rc-pop .28s var(--ease-spring)}
   .role-pill.active .dot{box-shadow:0 0 0 4px rgba(255,255,255,.25);animation:rc-breathe 2s var(--ease-soft) infinite}
 
@@ -233,21 +234,21 @@ liq-main,.liq-main{ max-height:min(72vh, 640px); }
   .card,.list-item,.health,.tool-panel,.jd-panel{
     transition:box-shadow var(--motion-base) var(--ease-out), border-color var(--motion-base) var(--ease-out), transform var(--motion-base) var(--ease-out)
   }
-  .card:hover{transform:translateY(-1px)}
+  @media (hover:hover){.card:hover{transform:translateY(-1px)}}
 
   /* 删除 / 拖拽把手 */
-  .list-item .del:hover{animation:rc-wiggle .35s var(--ease-out)}
-  .drag-handle:hover{color:var(--accent);background:var(--accent-soft);transform:scale(1.08)}
+  @media (hover:hover){.list-item .del:hover{animation:rc-wiggle .35s var(--ease-out)}}
+  @media (hover:hover){.drag-handle:hover{color:var(--accent);background:var(--accent-soft);transform:scale(1.08)}}
 
   /* JD 悬浮按钮 */
   .jd-fab{animation:fabPulse 2.8s var(--ease-soft) infinite;transition:transform var(--motion-base) var(--ease-spring)}
-  .jd-fab:hover{transform:translateY(-3px) scale(1.04)}
+  @media (hover:hover){.jd-fab:hover{transform:translateY(-3px) scale(1.04)}}
   .jd-fab:active{transform:translateY(0) scale(.96)}
 
   /* 工作台图标卡 */
   .tb-card{transition:transform var(--motion-base) var(--ease-out), border-color var(--motion-base) var(--ease-out), box-shadow var(--motion-base) var(--ease-out)}
-  .tb-card:hover{transform:translateY(-3px)}
-  .tb-card:hover .ic{animation:rc-wiggle .4s var(--ease-out)}
+  @media (hover:hover){.tb-card:hover{transform:translateY(-3px)}}
+  @media (hover:hover){.tb-card:hover .ic{animation:rc-wiggle .4s var(--ease-out)}}
   .tb-card:active{transform:scale(.97)}
 
   /* 工作台 orb / 分数环 */
@@ -269,7 +270,7 @@ liq-main,.liq-main{ max-height:min(72vh, 640px); }
 
   /* 模板卡 */
   .tpl-card,.tpl-item{transition:transform var(--motion-base) var(--ease-out), border-color var(--motion-base) var(--ease-out), box-shadow var(--motion-base) var(--ease-out)}
-  .tpl-card:hover,.tpl-item:hover{transform:translateY(-2px)}
+  @media (hover:hover){.tpl-card:hover,.tpl-item:hover{transform:translateY(-2px)}}
   .tpl-card.on,.tpl-item.active{animation:rc-pop .24s var(--ease-spring)}
 
   /* Toast 弹入已有；补按压关闭感 */
@@ -286,7 +287,7 @@ liq-main,.liq-main{ max-height:min(72vh, 640px); }
 
   /* 预览纸张轻微浮起 */
   .a4{transition:box-shadow var(--motion-slow) var(--ease-out)}
-  .preview-wrap:hover .a4{box-shadow:0 16px 48px rgba(20,30,60,.2)}
+  @media (hover:hover){.preview-wrap:hover .a4{box-shadow:0 16px 48px rgba(20,30,60,.2)}}
 }
 
 /* 主题相关玻璃面性能：小屏降低 blur */
