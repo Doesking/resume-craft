@@ -1,0 +1,157 @@
+/* ---------------- 工具 ---------------- */
+function esc(s){ return (s==null?'':String(s)).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),2200); }
+function toggleSidebar(){ document.body.classList.toggle('side-open'); }
+function closeSidebar(){ document.body.classList.remove('side-open'); }
+function getMoreBtn(){ return document.querySelector('#moreWrap button'); }
+function getMoreMenu(){ return document.querySelector('#moreWrap .more-menu') || document.querySelector('#moreMenuPortal > .more-menu') || document.querySelector('body > .more-menu.open'); }
+function positionMoreMenu(){
+  const menu=getMoreMenu(); const btn=getMoreBtn();
+  if(!menu||!btn) return;
+  menu.style.maxWidth=Math.min(280, Math.max(160, window.innerWidth-24))+'px';
+  const r=btn.getBoundingClientRect();
+  const rect=menu.getBoundingClientRect();
+  const mw=Math.max(160, rect.width||180);
+  const mh=Math.max(120, rect.height||240);
+  const vw=window.innerWidth, vh=window.innerHeight;
+  let left=r.right-mw;
+  if(left+mw>vw-8) left=vw-mw-8;
+  if(left<8) left=8;
+  let top=r.bottom+6;
+  if(top+mh>vh-8) top=Math.max(8, r.top-mh-6);
+  if(top<8) top=8;
+  menu.style.left=Math.round(left)+'px';
+  menu.style.right='auto';
+  menu.style.top=Math.round(top)+'px';
+}
+function mountMoreMenu(){
+  // portal 到 body：避开顶栏 backdrop-filter 对 fixed 的包含块影响
+  let menu=getMoreMenu(); const w=document.getElementById('moreWrap');
+  if(!menu && w) menu=w.querySelector('.more-menu');
+  if(!menu) return null;
+  if(menu.parentElement!==document.body){
+    document.body.appendChild(menu);
+  }
+  return menu;
+}
+function unmountMoreMenu(){
+  const menu=getMoreMenu(); const w=document.getElementById('moreWrap');
+  if(menu && w && menu.parentElement===document.body){
+    w.appendChild(menu);
+  }
+  if(menu){
+    menu.classList.remove('open');
+    menu.style.display='';
+    menu.style.left=menu.style.top=menu.style.right='';
+  }
+  if(w) w.classList.remove('open');
+}
+function toggleMore(ev){
+  if(ev){ ev.preventDefault(); ev.stopPropagation(); }
+  const w=document.getElementById('moreWrap');
+  const existing=getMoreMenu()||(w&&w.querySelector('.more-menu'));
+  if(!existing){ return; }
+  document.querySelectorAll('.modal-bg.show').forEach(m=>m.classList.remove('show'));
+  const isOpen = existing.classList.contains('open') && existing.parentElement===document.body;
+  if(isOpen){
+    unmountMoreMenu();
+    return;
+  }
+  const menu=mountMoreMenu();
+  if(!menu) return;
+  if(w) w.classList.add('open');
+  menu.classList.add('open');
+  menu.style.display='flex';
+  menu.style.position='fixed';
+  menu.style.zIndex='200';
+  positionMoreMenu();
+  requestAnimationFrame(positionMoreMenu);
+}
+function closeMore(){
+  unmountMoreMenu();
+}
+
+/* 提示“保存”自动触发 */
+setInterval(()=>{ if(_dirty){ saveState(); setSaveHint('已自动保存'); } }, 30000);
+
+/* ---------------- 启动 ---------------- */
+loadState();
+applyAppearance();
+renderApp();
+bindTopIcons();
+// 清理可能残留的弹层，避免遮挡顶栏
+document.querySelectorAll('.modal-bg.show').forEach(m=>m.classList.remove('show'));
+document.body.classList.remove('side-open');
+function syncEditorScroll(){
+  const ed=document.querySelector('.editor');
+  if(!ed) return;
+  ed.classList.toggle('is-scrolled', ed.scrollTop>4);
+}
+(function bindEditorScroll(){
+  const ed=document.querySelector('.editor');
+  if(!ed) return;
+  ed.addEventListener('scroll', syncEditorScroll, {passive:true});
+  // 兜底：wheel/touch 后同步
+  ed.addEventListener('wheel', ()=>requestAnimationFrame(syncEditorScroll), {passive:true});
+  syncEditorScroll();
+})();
+
+function bindTopIcons(){
+  const map=[
+    ['保存','save'],['PDF','file'],['Word','download'],
+    ['润色','spark'],['JD 匹配','target'],['工作台','layers'],
+    ['导入','download'],['示例','grid'],['自动优化','spark'],['STAR','check'],
+    ['智能工作台','layers'],['导出中心','download'],['Markdown','file'],['投递助手','send'],
+    ['备份','save'],['恢复','file'],['模块','layers'],['重置','target'],['快捷键','pen']
+  ];
+  document.querySelectorAll('#topbar .top-btn, #moreWrap .more-menu .top-btn, .more-menu .top-btn').forEach(btn=>{
+    const label=btn.textContent.replace(/\s+/g,'').trim();
+    const hit=map.find(([name])=>label.includes(name.replace(/\s+/g,'')));
+    if(!hit) return;
+    let slot=btn.querySelector('.btn-ic');
+    if(!slot){
+      slot=document.createElement('span');
+      slot.className='btn-ic';
+      btn.insertBefore(slot, btn.firstChild);
+    }
+    slot.innerHTML=rcIcon(hit[1],14);
+  });
+  // Fallback: if slots empty, fill by order
+  const slots=document.querySelectorAll('#topbar .btn-ic[data-icon], #topbar .btn-ic:empty');
+  if(slots.length && !slots[0].innerHTML){
+    const seq=['layers','spark','target','save','file','download'];
+    let i=0;
+    document.querySelectorAll('#topbar .btn-ic').forEach(s=>{
+      if(!s.innerHTML && seq[i]) s.innerHTML=rcIcon(seq[i++],14);
+    });
+  }
+}
+
+/* 顶栏姓名与表单双向同步 */
+(function bindTopName(){
+  const el=document.getElementById('basicName');
+  if(!el) return;
+  el.addEventListener('input', function(){ setBasic('name', this.value); });
+})();
+/* 点击空白关闭更多菜单 / Esc 关闭弹窗 */
+document.addEventListener('click', function(e){
+  const menu=getMoreMenu();
+  const wrap=document.getElementById('moreWrap');
+  const btn=getMoreBtn();
+  const inMenu=menu && menu.contains(e.target);
+  const inBtn=btn && btn.contains(e.target);
+  if((wrap&&wrap.classList.contains('open')||(menu&&menu.classList.contains('open'))) && !inMenu && !inBtn){
+    closeMore();
+  }
+  const side=document.querySelector('.sidebar');
+  if(document.body.classList.contains('side-open') && side && !side.contains(e.target) && e.target.id!=='sideToggle'){
+    closeSidebar();
+  }
+});
+window.addEventListener('resize', function(){
+  const w=document.getElementById('moreWrap');
+  if(w && w.classList.contains('open')) positionMoreMenu();
+});
+document.addEventListener('keydown', function(e){
+  if(e.key==='Escape'){ closeImport(); closeMore(); closeWorkbench(); }
+});

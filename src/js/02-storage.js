@@ -1,0 +1,237 @@
+/* ---------------- 存储 ---------------- */
+let settings = {
+  accent:'#3b6ef6', layout:'single', theme:'glass', contentTheme:'clean',
+  fontScale:100, density:'normal', zoom:100, jdHighlight:false,
+  sectionOrder:null, sectionOrderAuto:true,
+  show:{ courses:true, honors:true, politics:true, age:true, office:true, photoMeta:true }
+};
+let state = { versions:[], activeRole:'', activeVer:'', applications:[] };
+const LS_KEY = 'resumecraft_state_v1';
+
+function loadState(){
+  try{
+    const sr = localStorage.getItem('resumecraft_settings_v1');
+    if(sr){
+      const saved=JSON.parse(sr);
+      settings = Object.assign({accent:'#3b6ef6',layout:'single',theme:'glass',contentTheme:'clean',fontScale:100,density:'normal',
+        sectionOrder:null, sectionOrderAuto:true,
+        show:{courses:true,honors:true,politics:true,age:true,office:true,photoMeta:true}}, saved);
+      if(settings.theme==='light') settings.theme='glass';
+      if(settings.sectionOrderAuto===false && !Array.isArray(settings.sectionOrder)) settings.sectionOrderAuto=true;
+      if(!settings.show) settings.show={courses:true,honors:true,politics:true,age:true,office:true,photoMeta:true};
+      settings.show=Object.assign({courses:true,honors:true,politics:true,age:true,office:true,photoMeta:true}, settings.show);
+      if(!Array.isArray(settings.sectionOrder)||!settings.sectionOrder.length) settings.sectionOrder=['exp','proj','edu','skill','summary'];
+      if(!Array.isArray(settings.customModules)) settings.customModules=[];
+    }
+    const raw = localStorage.getItem(LS_KEY); if(raw) state = JSON.parse(raw);
+    if(state && !Array.isArray(state.applications)) state.applications=[];
+  }catch(e){}
+  if(!state.versions || !state.versions.length){
+    // 内置示例
+    const ex = buildExample();
+    state.versions = [ex];
+    state.activeRole = 'test';
+    state.activeVer = ex.id;
+  }
+}
+let _dirty=false, _saveTimer=null;
+function saveState(){
+  try{
+    localStorage.setItem(LS_KEY, JSON.stringify(state));
+    localStorage.setItem('resumecraft_settings_v1', JSON.stringify(settings));
+    _dirty=false;
+  }catch(e){ toast('保存失败：本地存储空间不足，请删除部分照片或导出后备份'); }
+}
+function markDirty(){
+  _dirty=true;
+  clearTimeout(_saveTimer);
+  _saveTimer=setTimeout(()=>{ saveState(); setSaveHint('已自动保存'); }, 700);
+}
+function setSaveHint(msg){
+  const el=document.getElementById('saveHint');
+  if(el) el.textContent=msg||'';
+}
+function saveNow(){ saveState(); setSaveHint('已保存'); toast('已保存 ✓'); }
+window.addEventListener('beforeunload', function(e){
+  if(_dirty){ saveState(); }
+});
+
+function getActiveRole(){
+  return ROLE_CATALOG.find(r=>r.id===state.activeRole) || ROLE_CATALOG[0];
+}
+function getActiveVer(){
+  return state.versions.find(v=>v.id===state.activeVer) || state.versions[0];
+}
+
+function uid(){ return 'v' + Math.random().toString(36).slice(2,9); }
+
+/* ---------------- 示例数据 ---------------- */
+let EXAMPLE_REFS=[]; // 示例索引，供示例选择器使用
+function buildExample(idx){
+  const EXAMPLES=[
+    {role:'backend', tpl:{ roleId:'backend',
+      basic:{ name:'李琛', phone:'138-0000-0000', email:'lichen.dev@example.com', gender:'男', age:'22', politics:'共青团员', degree:'本科', school:'杭州电子科技大学', major:'计算机科学与技术', gradYear:'2026', github:'https://github.com/lichen', blog:'', portfolio:'https://lichen.vercel.app', photo:'' },
+      education:[{ school:'杭州电子科技大学', major:'计算机科学与技术', degree:'本科', start:'2022.09', end:'2026.06', rank:'专业前 15%', gpa:'3.5 / 4.0', courses:'数据结构、计算机网络、操作系统、数据库系统原理、Java 程序设计', honors:'校级二等奖学金、蓝桥杯省赛三等奖' }],
+      experiences:[{ org:'某科技公司（远程实习）', role:'Java 后端开发实习生', start:'2025.07', end:'2025.10', desc:'参与电商后台 RESTful 接口开发，负责商品模块 CRUD 与分页查询；使用 Spring Boot + MyBatis 重构 3 个接口，压测响应时间下降 20%；配合前端联调并修复跨域与参数校验问题。' }],
+      projects:[{ name:'校园二手交易平台', role:'项目负责人 / 后端', tech:'Spring Boot + MySQL + Redis', start:'2025.03', end:'2025.06', goal:'解决校园闲置物品信息零散、交易撮合效率低的问题，搭建 B2C 二手交易平台。', actions:'设计用户、商品、订单、收藏 4 类核心数据表并建立索引；实现登录鉴权（JWT）、商品搜索、购物车与订单流程；使用 Redis 缓存热点商品并做库存扣减。', results:'单日可支撑约 2000 次商品查询，接口平均响应 <300ms；完成 30+ 个接口的功能测试用例，覆盖主要业务路径。' }],
+      skills:{ tech:'熟练使用 Java、Spring Boot、MyBatis；掌握 MySQL 事务与索引、Redis 基本使用；会使用 Git 进行版本管理，能基于 Postman 完成接口调试。', certs:'英语四级、软考初级程序员', office:'熟练使用 Word、Excel、Markdown，能编写接口文档与项目说明。' },
+      summary:'计算机科学与技术专业，具备 Java 后端开发实际项目经验，熟悉接口开发、数据库设计与基本性能优化；学习能力强、做事严谨，能快速上手团队开发流程。' }},
+    {role:'frontend', tpl:{ roleId:'frontend',
+      basic:{ name:'王梓涵', phone:'139-0000-0000', email:'wangzihan@example.com', gender:'女', age:'21', politics:'共青团员', degree:'本科', school:'南京邮电大学', major:'软件工程', gradYear:'2027', github:'https://github.com/wangzihan', blog:'https://blog.wangzihan.dev', portfolio:'', photo:'' },
+      education:[{ school:'南京邮电大学', major:'软件工程', degree:'本科', start:'2023.09', end:'2027.06', rank:'专业前 20%', gpa:'3.4 / 4.0', courses:'前端开发基础、JavaScript、计算机网络、数据库系统原理、交互设计', honors:'校级科技创新奖学金、网页设计大赛二等奖' }],
+      experiences:[{ org:'校内工作室', role:'前端开发成员', start:'2025.03', end:'至今', desc:'参与学院活动报名系统前端开发，负责页面搭建与组件封装；使用 Vue3 + Element Plus 还原 6 个核心页面，优化移动端适配与交互反馈。' }],
+      projects:[{ name:'个人博客系统', role:'独立开发', tech:'Vue3 + Vite + Tailwind CSS', start:'2025.05', end:'2025.08', goal:'搭建个人技术博客，沉淀学习笔记并练习前端工程化。', actions:'实现文章列表、标签筛选、Markdown 渲染与暗色模式；封装异步请求与状态管理；优化首屏加载，使用懒加载与代码分割。', results:'部署上线后 Lighthouse 性能评分 90+；累计撰写 20+ 篇技术文章，形成稳定的版本管理习惯。' }],
+      skills:{ tech:'熟练使用 HTML5、CSS3、JavaScript、Vue3、Vite；掌握 Tailwind CSS 与响应式布局；了解 TypeScript、Git、npm 工程化流程。', certs:'大学英语四级', office:'熟练使用 Word、Excel、PPT 与 Figma 基础操作。' },
+      summary:'软件工程专业学生，有实际前端项目与工程化实践，注重组件复用与体验细节；责任心强、学习快，能独立推进页面从设计到上线的完整流程。' }},
+    {role:'test', tpl:{ roleId:'test',
+      basic:{ name:'周雨桐', phone:'137-0000-0000', email:'zhouyutong@example.com', gender:'女', age:'22', politics:'共青团员', degree:'本科', school:'重庆邮电大学', major:'软件工程', gradYear:'2026', github:'https://github.com/zhouyutong', blog:'', portfolio:'', photo:'' },
+      education:[{ school:'重庆邮电大学', major:'软件工程', degree:'本科', start:'2022.09', end:'2026.06', rank:'专业前 25%', gpa:'3.3 / 4.0', courses:'软件测试技术、软件工程、数据库系统原理、操作系统、计算机网络', honors:'校级三等奖学金' }],
+      experiences:[{ org:'某互联网公司（测试实习）', role:'软件测试实习生', start:'2025.07', end:'2025.09', desc:'参与 Web 端功能测试与回归测试，编写并执行 80+ 条测试用例，发现并跟踪 25+ 个缺陷；使用 Postman 完成接口测试，配合开发定位问题并验证修复。' }],
+      projects:[{ name:'在线考试系统（测试模块）', role:'测试负责人', tech:'Java + MySQL + Selenium', start:'2025.03', end:'2025.06', goal:'保障在线考试系统核心功能质量，覆盖注册、登录、组卷、交卷评分等流程。', actions:'设计等价类、边界值测试用例 60+ 条；使用 Selenium 编写自动化冒烟脚本；搭建缺陷跟踪表，统计缺陷分布与修复状态。', results:'核心功能测试通过率提升至 95% 以上，回归测试耗时由 2 小时压缩至 30 分钟。' }],
+      skills:{ tech:'掌握软件测试流程与用例设计方法（等价类、边界值）；能使用 Postman 做接口测试、Selenium 做 Web 自动化；熟悉 MySQL 基本查询与缺陷管理流程。', certs:'计算机二级、英语四级', office:'熟练使用 Excel 进行测试数据整理与报告输出。' },
+      summary:'软件工程专业，具备测试实习与项目测试经验，熟悉测试用例设计与执行、缺陷跟踪与回归流程；做事严谨细致，有较强的质量意识与文档能力。' }},
+    {role:'backend', tpl:{ roleId:'backend', stage:'social',
+      basic:{ name:'张浩', phone:'136-0000-0000', email:'zhanghao@example.com', gender:'男', age:'27', politics:'群众', degree:'本科', school:'杭州电子科技大学', major:'计算机科学与技术', gradYear:'2021', years:'3 年经验', city:'杭州', available:'一个月内', github:'https://github.com/zhanghao-dev', blog:'', portfolio:'', photo:'' },
+      education:[{ school:'杭州电子科技大学', major:'计算机科学与技术', degree:'本科', start:'2017.09', end:'2021.06', rank:'', gpa:'3.4 / 4.0', courses:'', honors:'' }],
+      experiences:[
+        { org:'某电商科技有限公司', role:'Java 后端工程师', start:'2023.03', end:'至今', desc:'负责订单与库存核心链路，主导分库分表改造，日均订单 40w+ 场景下 P99 延迟从 800ms 降至 280ms；推动接口幂等与消息重试规范，故障恢复时间缩短 40%。' },
+        { org:'某软件外包公司', role:'后端开发工程师', start:'2021.07', end:'2023.02', desc:'参与 SaaS 基建迭代，交付 20+ REST 接口；编写单元/集成测试，核心模块覆盖率从 35% 提升到 72%；支撑 3 个客户上线交付。' }
+      ],
+      projects:[{ name:'订单中台重构', role:'核心开发', tech:'Spring Boot + MySQL + RocketMQ + Redis', start:'2024.02', end:'2024.11', goal:'解决订单状态机分散、超时关单不一致问题，统一交易状态流转。', actions:'梳理 6 类状态迁移；引入延迟消息与对账任务；抽离领域服务并补齐监控告警。', results:'状态不一致工单下降 90%；对账差异从日均 200+ 降到个位数。' }],
+      skills:{ tech:'熟练使用 Java、Spring Boot、MyBatis；掌握 MySQL 分库分表、索引优化与事务；熟悉 Redis、RocketMQ、Docker、K8s 基础；有线上稳定性与性能调优经验。', certs:'软考中级软件设计师', office:'擅长技术方案文档、故障复盘与跨团队协作。' },
+      summary:'3 年 Java 后端经验，深耕电商交易链路，具备高并发改造与稳定性治理实战；关注可观测性与工程规范，能在业务节奏中稳定交付。' }},
+    {role:'frontend', tpl:{ roleId:'frontend', stage:'social',
+      basic:{ name:'陈思远', phone:'135-0000-0000', email:'chensiyuan@example.com', gender:'男', age:'29', politics:'群众', degree:'硕士', school:'浙江大学', major:'软件工程', gradYear:'2021', years:'4 年经验', city:'上海', available:'随时', github:'https://github.com/siyuan-fe', blog:'https://blog.siyuan.dev', portfolio:'https://siyuan.dev', photo:'' },
+      education:[{ school:'浙江大学', major:'软件工程', degree:'硕士', start:'2018.09', end:'2021.06', rank:'', gpa:'3.6 / 4.0', courses:'', honors:'' }],
+      experiences:[
+        { org:'某互联网公司', role:'前端工程师', start:'2022.06', end:'至今', desc:'负责 B 端工作台与低代码表单引擎；落地组件库 30+ 组件，团队复用率超 70%；首屏加载优化 42%，错误率下降 25%。' },
+        { org:'某创业公司', role:'前端开发', start:'2021.07', end:'2022.05', desc:'从 0 搭建管理后台与 H5 活动页框架；推动 TypeScript 收敛与 CI 门禁，线上白屏问题减少 60%。' }
+      ],
+      projects:[{ name:'企业低代码表单平台', role:'前端负责人', tech:'React + TypeScript + Vite', start:'2023.04', end:'2024.08', goal:'让运营同学可配置审批/采集表单，缩短业务上线周期。', actions:'设计 schema 驱动渲染；实现条件联动、校验与版本回滚；建设可视化搭建与权限体系。', results:'单表单搭建时间从 2 天降到 2 小时；服务 12 个业务线，月活配置 300+。' }],
+      skills:{ tech:'熟练使用 React/Vue、TypeScript、Vite、Webpack；具备组件库、可视化搭建与性能优化经验；熟悉 Node.js BFF 与前端监控。', certs:'', office:'擅长需求拆解、技术方案评审与新人带教。' },
+      summary:'4 年前端经验，长期负责 B 端复杂交互与工程化；重视体验指标与可维护性，能推动跨端协作并沉淀可复用资产。' }},
+    {role:'test', tpl:{ roleId:'test', stage:'social',
+      basic:{ name:'林婉', phone:'134-0000-0000', email:'linwan@example.com', gender:'女', age:'28', politics:'群众', degree:'本科', school:'南京邮电大学', major:'软件工程', gradYear:'2020', years:'5 年经验', city:'南京', available:'两周内', github:'', blog:'', portfolio:'', photo:'' },
+      education:[{ school:'南京邮电大学', major:'软件工程', degree:'本科', start:'2016.09', end:'2020.06', rank:'', gpa:'3.2 / 4.0', courses:'', honors:'' }],
+      experiences:[
+        { org:'某金融软件公司', role:'测试开发工程师', start:'2021.05', end:'至今', desc:'负责核心支付链路质量保障；搭建接口自动化平台，回归耗时从 6h 降到 50min；推动质量门禁，严重线上缺陷同比下降 45%。' },
+        { org:'某软件公司', role:'软件测试工程师', start:'2020.07', end:'2021.04', desc:'执行功能/回归测试 2000+ 用例；独立完成 3 个版本发版验证，输出风险评估报告。' }
+      ],
+      projects:[{ name:'支付链路自动化平台', role:'测试负责人', tech:'Python + Pytest + Allure + Jenkins', start:'2023.01', end:'2024.06', goal:'覆盖收银、退款、对账等关键路径，降低人工回归成本。', actions:'设计分层用例与数据工厂；接入 CI 每日构建；建立失败归因看板。', results:'关键路径自动化覆盖率 85%+；误报率控制在 5% 以内。' }],
+      skills:{ tech:'具备测试用例设计、接口/UI 自动化、性能测试与质量度量经验；熟练 Python/Pytest、Postman、JMeter；熟悉 CI/CD 与缺陷运营。', certs:'ISTQB 基础级', office:'擅长测试计划、风险分析与跨角色协同。' },
+      summary:'5 年测试/测开经验，熟悉金融与交易类业务；能把质量策略落到自动化与流程门禁，持续降低回归成本与线上风险。' }}
+  ];
+  EXAMPLE_REFS=EXAMPLES;
+  const src = EXAMPLES[idx===undefined ? 0 : (idx<0 ? (Math.random()*EXAMPLES.length)|0 : idx)].tpl;
+  const copy = JSON.parse(JSON.stringify(src));
+  copy.id = uid();
+  copy.stage = src.stage || 'campus';
+  copy.name = copy.basic.name + ' · 示例';
+  copy.roleId = src.roleId;
+  return copy;
+}
+
+/* ---------------- 外观设置 ---------------- */
+function saveSettingsOnly(){
+  try{ localStorage.setItem('resumecraft_settings_v1', JSON.stringify(settings)); }
+  catch(e){ /* ignore quota on appearance */ }
+}
+function applyAppearance(opts){
+  opts=opts||{};
+  document.documentElement.style.setProperty('--accent', settings.accent);
+  const isDark = settings.theme==='dark';
+  const isGlass = !isDark;
+  // 切换瞬间关掉过渡，避免“糊一下”的延迟感
+  if(opts.instant){
+    document.body.classList.add('theme-switching');
+  }
+  document.body.classList.toggle('dark', isDark);
+  document.body.classList.toggle('glass', isGlass);
+  document.body.classList.toggle('wb-aurora', isDark);
+  const lp=document.getElementById('layoutPicker'); if(lp) lp.value=settings.layout;
+  const tp=document.getElementById('themePicker'); if(tp) tp.value=(settings.theme==='dark'?'dark':'glass');
+  const ap=document.getElementById('accentPicker'); if(ap) ap.value=settings.accent;
+  const ct=document.getElementById('contentTheme'); if(ct) ct.value=settings.contentTheme;
+  const sheet=document.getElementById('sheet');
+  if(sheet){
+    const fs=(settings.fontScale||100)/100;
+    sheet.style.fontSize=(13*fs)+'px';
+    sheet.classList.remove('density-tight','density-loose');
+    if(settings.density==='tight') sheet.classList.add('density-tight');
+    if(settings.density==='loose') sheet.classList.add('density-loose');
+  }
+}
+function setFontScale(v){
+  settings.fontScale=Math.max(85, Math.min(125, parseInt(v,10)||100));
+  applyAppearance(); saveState(); renderPreview(); renderPageBadge(); setSaveHint('已保存外观');
+}
+function setDensity(v){
+  settings.density=v||'normal';
+  applyAppearance(); saveState(); renderPreview(); renderPageBadge(); setSaveHint('已保存外观');
+}
+function resetAppearance(){
+  settings.accent='#3b6ef6'; settings.layout='single'; settings.theme='glass';
+  settings.contentTheme='clean'; settings.fontScale=100; settings.density='normal';
+  settings.show={courses:true,honors:true,politics:true,age:true,office:true,photoMeta:true};
+  applyAppearance(); saveState(); renderAll(); toast('已重置外观');
+}
+function toggleShow(key){
+  settings.show=settings.show||{};
+  settings.show[key]=!settings.show[key];
+  saveState(); renderPreview(); renderEditor(); renderCompleteness(); setSaveHint('已保存显示设置');
+}
+function setAccent(v){ settings.accent=v; applyAppearance({instant:true}); renderPreview(); setTimeout(saveSettingsOnly,0); setSaveHint('已保存外观'); requestAnimationFrame(()=>document.body.classList.remove('theme-switching')); }
+function setLayout(v){ settings.layout=v; applyAppearance({instant:true}); renderPreview(); setTimeout(saveSettingsOnly,0); setSaveHint('已保存外观'); requestAnimationFrame(()=>document.body.classList.remove('theme-switching')); }
+function setContentTheme(v){ settings.contentTheme=v; applyAppearance({instant:true}); renderPreview(); setTimeout(saveSettingsOnly,0); setSaveHint('已保存外观'); requestAnimationFrame(()=>document.body.classList.remove('theme-switching')); }
+function setTheme(v){
+  if(settings.theme===v) return;
+  settings.theme=v;
+  // 1) 先改 class（下一帧绘制前） 2) 再异步落盘 settings，避免 JSON 大对象卡顿
+  applyAppearance({instant:true});
+  requestAnimationFrame(()=>{
+    document.body.classList.remove('theme-switching');
+    setSaveHint('已保存外观');
+  });
+  setTimeout(()=>saveSettingsOnly(), 0);
+}
+
+/* ---------------- 备份 / 恢复 / 完成度 ---------------- */
+function backupData(){
+  const payload = { app:'resumecraft', version:1, exported:'2026-09-11', settings, state };
+  const blob = new Blob([JSON.stringify(payload,null,2)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  const d=new Date(); const ds=d.toISOString().slice(0,10);
+  a.href=url; a.download='resumecraft-backup-'+ds+'.json'; a.click();
+  URL.revokeObjectURL(url);
+  toast('已导出备份文件');
+}
+function restoreData(input){
+  const file = input && input.files && input.files[0]; if(!file){ return; }
+  const reader = new FileReader();
+  reader.onload = function(ev){
+    try{
+      const o = JSON.parse(ev.target.result);
+      if(!o || !o.state) throw new Error('格式不正确');
+      if(o.settings) settings = Object.assign({accent:'#3b6ef6',layout:'single',theme:'light',contentTheme:'clean'}, o.settings);
+      state = o.state;
+      if(!state.versions || !state.versions.length) throw new Error('无简历数据');
+      saveState(); applyAppearance(); renderApp();
+      toast('已恢复备份 ✓');
+    }catch(e){ toast('恢复失败：'+e.message); }
+    input.value='';
+  };
+  reader.readAsText(file);
+}
+function computeCompleteness(v){
+  const items=[];
+  const b=v.basic||{};
+  const stage=getStage(v);
+  if(b.name && b.phone && b.email) items.push('基本信息齐全');
+  if(v.education.some(e=>e.school&&e.major)) items.push('教育背景');
+  if(v.projects.some(p=>p.name&&p.actions)) items.push('项目经历');
+  if(v.experiences.some(e=>e.org&&e.desc)) items.push(stage==='social'?'工作经历':'实践经历');
+  if(v.skills.tech) items.push('专业技能');
+  if(v.summary) items.push('自我评价');
+  return items;
+}
