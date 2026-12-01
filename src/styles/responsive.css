@@ -7,7 +7,7 @@ html,body{ height:100%; overflow:hidden; }
 .editor{ min-width:0; min-height:0; }
 .preview-wrap{ min-width:0; min-height:0; }
 .preview-fit,.a4,.sheet{ max-width:100%; }
-.sheet,.modal,.jd-panel,.tool-panel,.liq-shell{ overflow-wrap:anywhere; word-break:break-word; }
+.sheet,.modal,.jd-panel,.liq-shell{ overflow-wrap:anywhere; word-break:break-word; }
 .sheet h3 .lbl{ overflow-wrap:anywhere; }
 .topbar{
   overflow-x:auto; overflow-y:hidden;
@@ -169,8 +169,7 @@ liq-main,.liq-main{ max-height:min(72vh, 640px); }
     backdrop-filter:saturate(140%) blur(10px);
     -webkit-backdrop-filter:saturate(140%) blur(10px);
   }
-  body.liquid-aurora::before,
-  body.wb-aurora::before{ opacity:.55; }
+    body.wb-aurora::before{ opacity:.55; }
 }
 
 /* Print / PDF always full sheet */
@@ -231,7 +230,7 @@ liq-main,.liq-main{ max-height:min(72vh, 640px); }
   .tab.active{animation:rc-pop .22s var(--ease-spring)}
 
   /* 卡片入场（已有 cardIn 的地方叠加轻微阴影过渡） */
-  .card,.list-item,.health,.tool-panel,.jd-panel{
+  .card,.list-item,.health,.jd-panel{
     transition:box-shadow var(--motion-base) var(--ease-out), border-color var(--motion-base) var(--ease-out), transform var(--motion-base) var(--ease-out)
   }
   @media (hover:hover){.card:hover{transform:translateY(-1px)}}
@@ -246,10 +245,6 @@ liq-main,.liq-main{ max-height:min(72vh, 640px); }
   .jd-fab:active{transform:translateY(0) scale(.96)}
 
   /* 工作台图标卡 */
-  .tb-card{transition:transform var(--motion-base) var(--ease-out), border-color var(--motion-base) var(--ease-out), box-shadow var(--motion-base) var(--ease-out)}
-  @media (hover:hover){.tb-card:hover{transform:translateY(-3px)}}
-  @media (hover:hover){.tb-card:hover .ic{animation:rc-wiggle .4s var(--ease-out)}}
-  .tb-card:active{transform:scale(.97)}
 
   /* 工作台 orb / 分数环 */
   .liq-orb::before{
@@ -269,9 +264,9 @@ liq-main,.liq-main{ max-height:min(72vh, 640px); }
   .toggle-chip:active{transform:scale(.95)}
 
   /* 模板卡 */
-  .tpl-card,.tpl-item{transition:transform var(--motion-base) var(--ease-out), border-color var(--motion-base) var(--ease-out), box-shadow var(--motion-base) var(--ease-out)}
-  @media (hover:hover){.tpl-card:hover,.tpl-item:hover{transform:translateY(-2px)}}
-  .tpl-card.on,.tpl-item.active{animation:rc-pop .24s var(--ease-spring)}
+  .tpl-card{transition:transform var(--motion-base) var(--ease-out), border-color var(--motion-base) var(--ease-out), box-shadow var(--motion-base) var(--ease-out)}
+  @media (hover:hover){.tpl-card:hover{transform:translateY(-2px)}}
+  .tpl-card.on{animation:rc-pop .24s var(--ease-spring)}
 
   /* Toast 弹入已有；补按压关闭感 */
   .toast.show{animation:rc-rise .25s var(--ease-out)}

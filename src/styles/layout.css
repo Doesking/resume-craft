@@ -213,7 +213,6 @@ body.dark .list-item{background:linear-gradient(180deg,#161b26,#131722)}
 @media (hover:hover){.list-item .del:hover{color:var(--danger);transform:scale(1.08);background:rgba(231,76,60,.08)}}
 .row-btn{font-size:12px;color:var(--accent);padding:7px 14px;border:1px dashed var(--line-2);border-radius:9px;background:var(--panel);margin-top:2px;transition:all var(--dur) var(--ease)}
 @media (hover:hover){.row-btn:hover{border-color:var(--accent);background:var(--accent-soft);border-style:solid}}
-.divider{height:1px;background:var(--line);margin:14px 0}
 
 /* ---------- 表单排版增强 ---------- */
 .section-label{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.4px;margin:16px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
@@ -275,7 +274,6 @@ body.dark .preview-wrap{background:#0f121a}
 .sheet .empty{color:#bbb;font-size:12px}
 .sheet.clean h2{border:none;border-bottom:2px solid var(--accent)}
 .sheet.modern h1{color:var(--accent)}
-.sheet.compact{font-size:12px}
 .sheet.density-tight h2{margin:10px 0 6px}
 .sheet.density-tight h3{margin:6px 0 2px}
 .sheet.density-tight p{margin:2px 0}
@@ -331,5 +329,4 @@ body.dark .modal{color:var(--ink)}
 body.dark .toast{background:#2a3040}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .empty{text-align:center;color:var(--muted);padding:30px 0;font-size:13px}
-.fade-swap{animation:cardIn .3s var(--ease) both}
 
