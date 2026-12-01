@@ -29,9 +29,22 @@ body.theme-switching, body.theme-switching *, body.theme-switching *::before, bo
 ::selection{background:rgba(59,110,246,.18)}
 button{font-family:inherit;cursor:pointer;border:none;background:none}
 :focus{outline:none}
-:focus-visible{outline:2px solid rgba(59,110,246,.55);outline-offset:2px;border-radius:6px}
+/* WCAG 2.4.7：只画焦点环，不改 border-radius。
+ * 早先这里带 border-radius:6px，会让任何有自身圆角的可聚焦元素（如
+ * .tpl-card 12px、.role-pill 10px、弹窗按钮）在键盘聚焦瞬间圆角跳变。 */
+:focus-visible{outline:2px solid rgba(59,110,246,.55);outline-offset:2px}
 .tab:focus-visible,.top-btn:focus-visible,.stage-btn:focus-visible{outline-offset:3px}
 a{color:inherit}
+/* 跳转链接（WCAG 2.4.1）：键盘用户第一个 Tab 就能跳过侧栏直达编辑区 */
+.skip-link{
+  position:absolute;left:8px;top:-60px;z-index:200;
+  padding:10px 16px;border-radius:10px;
+  background:var(--accent);color:#fff;font-size:13px;font-weight:600;
+  text-decoration:none;box-shadow:0 6px 20px rgba(59,110,246,.35);
+  transition:top .18s var(--ease);
+}
+.skip-link:focus{top:8px;outline:2px solid #fff;outline-offset:2px}
+@media (prefers-reduced-motion: reduce){ .skip-link{transition:none} }
 html,body{height:100%}
 body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;transition:background var(--dur) var(--ease),color var(--dur) var(--ease)}
 input,select,textarea{font-family:inherit;font-size:14px;color:var(--ink);transition:border-color var(--dur) var(--ease),box-shadow var(--dur) var(--ease),background var(--dur) var(--ease)}

@@ -434,7 +434,7 @@ function renderTplTab(){
   return `<p style="font-size:12px;color:var(--muted);margin:0 0 10px">一键套用「版式 + 布局 + 强调色 + 密度 + 模块显隐」成套方案。当前：${active?active.name:'自定义组合'}</p>
   <div class="tpl-grid">
     ${TEMPLATE_PACKS.map((t,i)=>`
-      <div class="tpl-card liq-tpl ${t.id===currentTplId()?'on':''}" onclick="applyTemplatePack('${t.id}')" style="animation-delay:${i*40}ms">
+      <button type="button" class="tpl-card liq-tpl ${t.id===currentTplId()?'on':''}" onclick="applyTemplatePack('${t.id}')" style="animation-delay:${i*40}ms" aria-pressed="${t.id===currentTplId()}">
         <div class="tpl-preview" style="--tpl-accent:${t.accent}">
           <div class="rail" style="background:${t.contentTheme==='sidebar'?'#222':'linear-gradient(180deg,'+t.accent+'33,'+t.accent+'11)'}"></div>
           <div class="main">
@@ -446,7 +446,7 @@ function renderTplTab(){
         </div>
         <div class="tpl-name">${t.name}${t.stage==='social'?' · 社招':' · 校招'}</div>
         <div class="tpl-desc">${t.desc}</div>
-      </div>`).join('')}
+      </button>`).join('')}
   </div>`;
 }
 function applyTemplatePack(id){

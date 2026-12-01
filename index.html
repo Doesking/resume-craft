@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="src/styles/responsive.css">
 </head>
 <body>
+<a class="skip-link" href="#mainEditor" data-i18n="a11y.skip">跳到主要内容</a>
 <div class="app" id="app">
   <!-- Sidebar -->
   <aside class="sidebar">
@@ -50,17 +51,17 @@
     <div class="topbar" id="topbar">
       <button class="top-btn ghost side-toggle" id="sideToggle" onclick="toggleSidebar()" title="打开侧栏" data-i18n-title="top.openSidebar" aria-label="菜单">☰</button>
       <div class="role-tag" id="roleTag" title="当前岗位与求职阶段" data-i18n-title="top.currentRole"><span class="rt-txt" data-i18n="top.noRole">未选岗位</span></div>
-      <input id="basicName" class="top-name" placeholder="姓名" data-i18n-placeholder="top.name" title="姓名（与表单同步）" data-i18n-title="top.nameSync">
+      <input id="basicName" class="top-name" placeholder="姓名" data-i18n-placeholder="top.name" title="姓名（与表单同步）" data-i18n-title="top.nameSync" aria-label="姓名">
       <span class="tb-sep"></span>
       <div class="tb-group" title="外观" data-i18n-title="top.appearance">
-        <label title="强调色" data-i18n-title="top.accent"><input type="color" id="accentPicker" oninput="setAccent(this.value)" style="width:24px;height:24px;border:none;background:none;cursor:pointer"></label>
-        <select id="layoutPicker" onchange="setLayout(this.value)" title="布局" data-i18n-title="top.layout">
+        <label title="强调色" data-i18n-title="top.accent"><input type="color" id="accentPicker" oninput="setAccent(this.value)" style="width:24px;height:24px;border:none;background:none;cursor:pointer" aria-label="强调色"></label>
+        <select id="layoutPicker" onchange="setLayout(this.value)" title="布局" data-i18n-title="top.layout" aria-label="布局">
           <option value="single" data-i18n="top.singleCol">单栏</option><option value="two" data-i18n="top.twoCol">双栏</option>
         </select>
-        <select id="themePicker" onchange="setTheme(this.value)" title="界面主题" data-i18n-title="top.theme">
+        <select id="themePicker" onchange="setTheme(this.value)" title="界面主题" data-i18n-title="top.theme" aria-label="界面主题">
           <option value="glass" data-i18n="top.themeGlass">玻璃亮色</option><option value="dark" data-i18n="top.themeDark">深色</option>
         </select>
-        <select id="contentTheme" onchange="setContentTheme(this.value)" title="版式" data-i18n-title="top.style">
+        <select id="contentTheme" onchange="setContentTheme(this.value)" title="版式" data-i18n-title="top.style" aria-label="版式">
           <option value="clean" data-i18n="style.clean">清爽</option><option value="modern" data-i18n="style.modern">现代</option>
           <option value="classic" data-i18n="style.classic">经典</option><option value="minimal" data-i18n="style.minimal">极简</option>
           <option value="sidebar" data-i18n="style.sidebar">侧栏深色</option><option value="timeline" data-i18n="style.timeline">时间线</option>
@@ -69,7 +70,7 @@
       </div>
       <span class="tb-sep"></span>
       <div class="tb-ai">
-        <input id="polishPrompt" placeholder="润色：更简洁 / 突出领导力" data-i18n-placeholder="top.polishPlaceholder">
+        <input id="polishPrompt" placeholder="润色：更简洁 / 突出领导力" data-i18n-placeholder="top.polishPlaceholder" aria-label="润色要求">
         <button class="top-btn accent" onclick="runPolish()" title="离线智能润色（Ctrl+Enter）" data-i18n-title="top.polishTitle"><span class="btn-ic" data-icon="1"></span><span data-i18n="top.polish">润色</span></button>
         <button class="top-btn ghost" onclick="toggleJdPanel()" title="JD=岗位描述（Job Description）。把招聘要求贴进来，对照简历看关键词有没有写进去"><span class="btn-ic" data-icon="1"></span><span data-i18n="top.jdMatch">JD 匹配</span></button>
         <button class="top-btn accent" onclick="openWorkbench('health')" title="体检 / 模板 / JD / 求职信 / 导出 / 投递" data-i18n-title="top.workbenchHint"><span class="btn-ic" data-icon="1"></span><span data-i18n="top.workbench">工作台</span></button>
@@ -97,7 +98,7 @@
           <button class="top-btn ghost" role="menuitem" onclick="closeMore();showShortcuts()" data-i18n="menu.shortcuts">快捷键</button>
         </div>
       </div>
-      <input type="file" id="restoreFile" accept=".json,application/json" style="display:none" onchange="restoreData(this)">
+      <input type="file" id="restoreFile" accept=".json,application/json" style="display:none" onchange="restoreData(this)" aria-label="选择备份文件（JSON）" tabindex="-1">
       <span id="saveHint" style="font-size:11px;color:var(--muted);max-width:80px;overflow:hidden;white-space:nowrap"></span>
       <button class="top-btn primary" onclick="saveNow()" title="保存到本地（Ctrl+S）" data-i18n-title="top.saveTitle"><span class="btn-ic" data-icon="1"></span><span data-i18n="top.save">保存</span></button>
       <button class="top-btn print" onclick="printResume()" title="打印 / 另存为 PDF" data-i18n-title="top.pdfTitle"><span class="btn-ic" data-icon="1"></span>PDF</button>
@@ -105,7 +106,7 @@
     </div>
 
     <div class="body">
-      <div class="editor">
+      <main class="editor" id="mainEditor" tabindex="-1">
         <div class="tabs">
           <button class="tab active" data-tab="info" onclick="switchTab('info',this)" data-i18n="tab.info">基本资料</button>
           <button class="tab" data-tab="edu" onclick="switchTab('edu',this)" data-i18n="tab.edu">教育背景</button>
@@ -126,17 +127,17 @@
             <b style="color:var(--ink)">哪些写了、哪些没写</b>，并给出命中率。
             缺的词可以一键写进润色建议，避免简历被机器初筛或 HR 快速扫时漏掉。
           </div>
-          <textarea id="jdText" placeholder="在这里粘贴招聘要求（JD）全文…&#10;&#10;示例：&#10;岗位职责：负责 Java 后端接口开发…&#10;任职要求：熟悉 Spring Boot、MySQL、Redis，了解微服务，有高并发经验优先"></textarea>
+          <textarea id="jdText" aria-label="招聘要求（JD）全文" placeholder="在这里粘贴招聘要求（JD）全文…&#10;&#10;示例：&#10;岗位职责：负责 Java 后端接口开发…&#10;任职要求：熟悉 Spring Boot、MySQL、Redis，了解微服务，有高并发经验优先"></textarea>
           <div class="knob-row">
             <button class="top-btn accent" onclick="runJdMatch()" data-i18n="jd.start">开始匹配</button>
             <button class="top-btn ghost" onclick="clearJd()" data-i18n="jd.clear">清空</button>
-            <label>侧重 <select id="jdMode"><option value="all" data-i18n="jd.all">全文</option><option value="proj" data-i18n="jd.projects">项目/经历</option><option value="skill" data-i18n="jd.skills">技能</option></select></label>
+            <label>侧重 <select id="jdMode" aria-label="匹配侧重范围"><option value="all" data-i18n="jd.all">全文</option><option value="proj" data-i18n="jd.projects">项目/经历</option><option value="skill" data-i18n="jd.skills">技能</option></select></label>
           </div>
           <div class="jd-result" id="jdResult"></div>
         </div>
         <div class="diag" id="diag" style="display:none"></div>
         <div id="editorBody"></div>
-      </div>
+      </main>
       <div class="preview-wrap">
         <div class="page-badge" id="pageBadge"></div>
         <div class="preview-fit" id="previewFit">
@@ -149,10 +150,10 @@
 </div>
 
 <!-- Import modal -->
-<div class="modal-bg" id="importModal" onclick="if(event.target===this)closeImport()">
+<div class="modal-bg" role="dialog" aria-modal="true" aria-labelledby="importModalTitle" id="importModal" onclick="if(event.target===this)closeImport()">
   <div class="modal">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
-      <h3 style="margin:0" data-i18n="menu.import">导入已有简历</h3>
+      <h3 id="importModalTitle" tabindex="-1" style="margin:0" data-i18n="menu.import">导入已有简历</h3>
       <button onclick="closeImport()" style="color:var(--muted);font-size:20px;line-height:1">×</button>
     </div>
     <p style="color:var(--muted);font-size:13px;margin:6px 0 4px">支持 <b>.docx / .pdf / .txt</b> 文件，或直接粘贴纯文本。工具会自动抽取姓名、电话、邮箱、学校等信息，其余请手动微调。</p>
@@ -160,14 +161,14 @@
     <div class="dropzone" id="dropzone" ondragover="event.preventDefault();this.classList.add('drag')" ondragleave="this.classList.remove('drag')" ondrop="handleDrop(event)">
       <div class="dz-title" data-i18n="import.drop">拖拽文件到这里，或点击选择</div>
       <p data-i18n="import.dropHint">支持 PDF / Word / 纯文本</p>
-      <input type="file" id="importFile" accept=".docx,.pdf,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" onchange="handleImportFile(this.files)">
+      <input type="file" id="importFile" accept=".docx,.pdf,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" onchange="handleImportFile(this.files)" aria-label="选择要导入的简历文件">
     </div>
 
     <div style="display:flex;align-items:center;gap:10px;margin:8px 0 6px;color:var(--muted);font-size:12px">
       <span style="flex:1;height:1px;background:var(--line)"></span>或手动粘贴<span style="flex:1;height:1px;background:var(--line)"></span>
     </div>
 
-    <textarea id="importText" placeholder="在此粘贴简历文字…" data-i18n-placeholder="import.textPlaceholder"></textarea>
+    <textarea id="importText" aria-label="粘贴简历文字" placeholder="在此粘贴简历文字…" data-i18n-placeholder="import.textPlaceholder"></textarea>
     <div style="margin-top:14px;text-align:right;display:flex;gap:8px;justify-content:flex-end">
       <button class="top-btn ghost" onclick="closeImport()" data-i18n="import.cancel">取消</button>
       <button class="top-btn primary" onclick="doImport()" data-i18n="import.start">开始导入</button>
@@ -176,13 +177,13 @@
 </div>
 
 <!-- 一站式简历工作台 -->
-<div class="modal-bg" id="workbenchModal" onclick="if(event.target===this)closeWorkbench()">
+<div class="modal-bg" role="dialog" aria-modal="true" aria-labelledby="workbenchModalTitle" id="workbenchModal" onclick="if(event.target===this)closeWorkbench()">
   <div class="liq-shell">
     <div class="liq-head">
       <div class="liq-brand">
         <div class="liq-orb"></div>
         <div>
-          <h3 data-i18n="wb.title">一站式简历工作台</h3>
+          <h3 id="workbenchModalTitle" tabindex="-1" data-i18n="wb.title">一站式简历工作台</h3>
           <p data-i18n="wb.tagline">优化 · 匹配 · 产出 · 投递，本地完成</p>
         </div>
       </div>
@@ -197,10 +198,10 @@
 </div>
 
 <!-- 自动优化报告 modal -->
-<div class="modal-bg" id="optReportModal" onclick="if(event.target===this)closeOptReport()">
+<div class="modal-bg" role="dialog" aria-modal="true" aria-labelledby="optReportModalTitle" id="optReportModal" onclick="if(event.target===this)closeOptReport()">
   <div class="modal" style="max-width:600px">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
-      <h3 style="margin:0" data-i18n="opt.title">⚡ 一键自动优化报告</h3>
+      <h3 id="optReportModalTitle" tabindex="-1" style="margin:0" data-i18n="opt.title">⚡ 一键自动优化报告</h3>
       <button onclick="closeOptReport()" style="color:var(--muted);font-size:20px;line-height:1">×</button>
     </div>
     <div id="optReportBody"></div>
@@ -208,10 +209,10 @@
 </div>
 
 <!-- 投递助手：仅为开源工具 loks666/get_jobs 生成配置片段，本仓库不包含其代码，也不调用任何在线 AI -->
-<div class="modal-bg" id="applyModal" onclick="if(event.target===this)closeApplyHelper()">
+<div class="modal-bg" role="dialog" aria-modal="true" aria-labelledby="applyModalTitle" id="applyModal" onclick="if(event.target===this)closeApplyHelper()">
   <div class="modal" style="max-width:640px">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
-      <h3 style="margin:0" data-i18n="apply.title">🚀 投递助手 · 自动投递配置</h3>
+      <h3 id="applyModalTitle" tabindex="-1" style="margin:0" data-i18n="apply.title">🚀 投递助手 · 自动投递配置</h3>
       <button onclick="closeApplyHelper()" style="color:var(--muted);font-size:20px;line-height:1">×</button>
     </div>
     <p style="color:var(--muted);font-size:13px;margin:6px 0 10px">对接说明：本功能只<b>离线生成配置文本</b>，供你自行复制到开源项目 <a href="https://github.com/loks666/get_jobs" target="_blank" rel="noopener">loks666/get_jobs</a>（工作无忧）使用。<b>ResumeCraft 本身不包含、不调用 get_jobs 代码，也不会请求任何在线 AI / 招聘平台接口。</b></p>
@@ -226,24 +227,24 @@
 
     <h4 style="margin:12px 0 6px;font-size:13px">2️⃣ 投递设置</h4>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-      <div class="field"><label>目标城市</label><input id="apCity" placeholder="如：上海"></div>
-      <div class="field"><label>期望薪资</label><input id="apSalary" placeholder="如：15-25K"></div>
+      <div class="field"><label for="apCity">目标城市</label><input id="apCity" placeholder="如：上海"></div>
+      <div class="field"><label for="apSalary">期望薪资</label><input id="apSalary" placeholder="如：15-25K"></div>
     </div>
-    <div class="field"><label>投递关键词（自动生成，可编辑；每行一个）</label>
+    <div class="field"><label for="apKeywords">投递关键词（自动生成，可编辑；每行一个）</label>
       <textarea id="apKeywords" rows="3"></textarea></div>
     <div class="knob-row" style="margin:2px 0 10px">
       <button class="mini-btn ghost" onclick="genKeywords()">🔄 根据简历重新生成关键词</button>
     </div>
 
     <h4 style="margin:10px 0 6px;font-size:13px">3️⃣ 打招呼语（get_jobs sayHi，Boss 直聘用）</h4>
-    <div class="field"><textarea id="apSayHi" rows="3"></textarea></div>
+    <div class="field"><textarea id="apSayHi" rows="3" aria-label="打招呼语"></textarea></div>
     <div class="knob-row" style="margin:2px 0 10px">
       <button class="top-btn accent" onclick="genSayHi()">✨ 根据简历生成打招呼语</button>
       <button class="mini-btn ghost" onclick="copySayHi()">复制</button>
     </div>
 
     <h4 style="margin:10px 0 6px;font-size:13px">4️⃣ 环境配置 .env（复制到 get_jobs 项目根目录）</h4>
-    <div class="field"><textarea id="apEnv" rows="4" style="font-family:ui-monospace,monospace;font-size:12px"></textarea></div>
+    <div class="field"><textarea id="apEnv" rows="4" style="font-family:ui-monospace,monospace;font-size:12px" aria-label="环境配置 .env 内容"></textarea></div>
     <div class="knob-row" style="margin:2px 0 10px">
       <button class="top-btn primary" onclick="buildEnv()">生成 .env 配置</button>
       <button class="mini-btn ghost" onclick="copyEnv()">复制 .env</button>
@@ -278,10 +279,10 @@
 <div id="printRoot" style="display:none"></div>
 
 <!-- Example picker modal -->
-<div class="modal-bg" id="exampleModal" onclick="if(event.target===this)closeExamplePicker()">
+<div class="modal-bg" role="dialog" aria-modal="true" aria-labelledby="exampleModalTitle" id="exampleModal" onclick="if(event.target===this)closeExamplePicker()">
   <div class="modal">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
-      <h3 style="margin:0" data-i18n="example.title">载入示例简历</h3>
+      <h3 id="exampleModalTitle" tabindex="-1" style="margin:0" data-i18n="example.title">载入示例简历</h3>
       <button onclick="closeExamplePicker()" style="color:var(--muted);font-size:20px;line-height:1">×</button>
     </div>
     <p style="color:var(--muted);font-size:13px;margin:6px 0 12px">选择一份与你目标接近的示例，套用后改成自己的内容。<b>会覆盖当前版本</b>，建议先「新建版本」再载入。</p>

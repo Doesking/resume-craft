@@ -152,8 +152,75 @@ window.addEventListener('resize', function(){
   const w=document.getElementById('moreWrap');
   if(w && w.classList.contains('open')) positionMoreMenu();
 });
+/* ---------------- 弹窗无障碍（WCAG 2.1.2 / 2.4.3） ----------------
+ * 5 个 modal 共用：打开时把焦点移进去（优先第一个可聚焦控件，否则标题），
+ * 关闭时还原到触发元素；Tab / Shift+Tab 在弹窗内循环，不外泄到背景。
+ * MutationObserver 监听 .show 类的增删来驱动，不用改 5 处打开/关闭函数。 */
+function getFocusables(root){
+  return [].slice.call(root.querySelectorAll(
+    'a[href],button:not([disabled]),input:not([disabled]):not([type=hidden]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])'
+  )).filter(function(el){ return el.offsetParent !== null || el.getClientRects().length; });
+}
+function trapTabIn(dialog, e){
+  var f = getFocusables(dialog);
+  if(!f.length){ e.preventDefault(); return; }
+  var first = f[0], last = f[f.length-1];
+  var active = document.activeElement;
+  if(e.shiftKey){
+    if(active === first || !dialog.contains(active)){ e.preventDefault(); last.focus(); }
+  } else {
+    if(active === last || !dialog.contains(active)){ e.preventDefault(); first.focus(); }
+  }
+}
+function initDialogA11y(){
+  var modals = [].slice.call(document.querySelectorAll('.modal-bg[role="dialog"]'));
+  modals.forEach(function(m){
+    var lastTrigger = null;
+    new MutationObserver(function(){
+      var open = m.classList.contains('show');
+      if(open){
+        lastTrigger = document.activeElement;
+        // 等样式生效后再取可见元素
+        setTimeout(function(){
+          var f = getFocusables(m);
+          if(f.length) f[0].focus();
+          else {
+            var h = m.querySelector('[id$="ModalTitle"]') || m.querySelector('h1,h2,h3');
+            if(h){ h.setAttribute('tabindex','-1'); h.focus(); }
+          }
+        }, 30);
+      } else if(lastTrigger && document.contains(lastTrigger)){
+        try{ lastTrigger.focus(); }catch(e){}
+        lastTrigger = null;
+      }
+    }).observe(m, { attributes:true, attributeFilter:['class'] });
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key !== 'Tab') return;
+    var open = document.querySelector('.modal-bg.show[role="dialog"]');
+    if(open) trapTabIn(open, e);
+  });
+}
+if(document.readyState === 'loading'){
+  document.addEventListener('DOMContentLoaded', initDialogA11y);
+} else { initDialogA11y(); }
+
 document.addEventListener('keydown', function(e){
-  if(e.key==='Escape'){ closeImport(); closeMore(); closeWorkbench(); }
+  if(e.key !== 'Escape') return;
+  /* Escape 关闭当前打开的任意弹窗（此前只覆盖 import / workbench / more 三个） */
+  var open = document.querySelector('.modal-bg.show[role="dialog"]');
+  if(open){
+    var id = open.id;
+    if(id==='importModal') closeImport();
+    else if(id==='workbenchModal') closeWorkbench();
+    else if(id==='optReportModal') closeOptReport();
+    else if(id==='applyModal') closeApplyHelper();
+    else if(id==='exampleModal') closeExamplePicker();
+    else open.classList.remove('show');
+    return;
+  }
+  closeMore();
+  closeSidebar();
 });
 
 /* i18n：语言切换后重渲染数据驱动的列表（岗位/阶段/版本/顶栏/工作台） */
