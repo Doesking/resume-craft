@@ -23,7 +23,9 @@
 @media (hover:hover){.ver-item:hover{background:#f2f5fb}}
 .ver-item.active{background:var(--accent-soft);color:var(--accent);font-weight:600}
 .ver-item .name{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ver-item .x{color:#c0c6d4;font-size:16px;line-height:1;transition:color var(--dur) var(--ease)}
+/* .x 现在带 role="button" 可被键盘聚焦，给它一个与父级 .ver-item(10px)
+ * 协调的圆角，避免键盘聚焦时焦点环出现尖锐直角。 */
+.ver-item .x{color:#c0c6d4;font-size:16px;line-height:1;border-radius:6px;transition:color var(--dur) var(--ease)}
 @media (hover:hover){.ver-item .x:hover{color:var(--danger)}}
 .ver-type{
   font-size:10px;color:var(--muted);background:#f0f2f7;padding:1px 7px;border-radius:10px;
