@@ -161,5 +161,6 @@ window.I18N_EN = {
   'common.custom': 'Custom',
   'common.example': 'Example',
   'common.openWorkbench': 'Open workbench',
-  'common.quit': 'Close'
+  'common.quit': 'Close',
+  'a11y.skip': 'Skip to main content'
 };

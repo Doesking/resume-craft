@@ -321,6 +321,9 @@ body.dark.wb-aurora .editor{background:linear-gradient(180deg,rgba(12,16,30,.2),
 .tpl-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 @media(max-width:640px){.tpl-grid{grid-template-columns:1fr}}
 .tpl-card{
+  /* 模板卡由 div 改为原生 button 以获得键盘可达性：button 的浏览器默认
+   * text-align:center 与 font-size:13.33px 会覆盖继承值，必须显式还原。 */
+  display:block;width:100%;text-align:left;font-size:13px;
   border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--panel);
   cursor:pointer;transition:all var(--dur) var(--ease);animation:cardIn .3s var(--ease) both
 }

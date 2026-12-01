@@ -10,8 +10,8 @@ function renderRoles(){
   let html = '';
   ROLE_CATALOG.forEach(r=>{
     const active = r.id===state.activeRole?' active':'';
-    html += `<div class="role-pill${active}" onclick="setRole('${r.id}')">
-      <span class="dot" style="background:${r.cls}"></span><span>${typeof t==='function'?t('role.'+r.id):r.name}</span></div>`;
+    html += `<button type="button" class="role-pill${active}" onclick="setRole('${r.id}')" aria-pressed="${r.id===state.activeRole}">
+      <span class="dot" style="background:${r.cls}"></span><span>${typeof t==='function'?t('role.'+r.id):r.name}</span></button>`;
   });
   el.innerHTML = html;
 }
@@ -86,10 +86,10 @@ function renderVersions(){
     const active = v.id===state.activeVer?' active':'';
     const role = ROLE_CATALOG.find(r=>r.id===v.roleId);
     const st = STAGE_META[getStage(v)].label;
-    html += `<div class="ver-item${active}" onclick="switchVersion('${v.id}')">
+    html += `<div class="ver-item${active}" role="button" tabindex="0" aria-pressed="${v.id===state.activeVer}" onclick="switchVersion('${v.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();switchVersion('${v.id}')}">
       <span class="name" ondblclick="renameVersion('${v.id}')">${esc(v.name)}</span>
       <span class="ver-type">${st}</span>
-      <span class="x" onclick="event.stopPropagation();deleteVersion('${v.id}')">×</span>
+      <span class="x" role="button" tabindex="0" aria-label="删除版本" onclick="event.stopPropagation();deleteVersion('${v.id}')" onkeydown="event.stopPropagation();if(event.key==='Enter'||event.key===' '){event.preventDefault();deleteVersion('${v.id}')}">×</span>
     </div>`;
   });
   html += `<button class="btn-add" onclick="createVersion()">+ 新建版本</button>`;
@@ -127,18 +127,36 @@ function renderEditor(){
   else if(currentTab==='skill') el.innerHTML = editSkill(v);
   else el.innerHTML = editSummary(v);
   try{ bindListDnD(); }catch(e){}
+  try{ bindFieldLabels(el); }catch(e){}
+}
+
+/* 无障碍（WCAG 1.3.1 / 3.3.2）：把 .field 内未绑定的 <label> 与相邻控件关联。
+ * 动态表单由模板字符串生成，逐处写 id 容易漏；这里统一后处理：
+ * 只处理既无 id 关联、又无 aria-label 的控件，已有绑定的一律跳过。 */
+function bindFieldLabels(root){
+  if(!root) return;
+  var seq = 0;
+  root.querySelectorAll('.field').forEach(function(field){
+    var lab = field.querySelector(':scope > label');
+    var ctl = field.querySelector(':scope > input, :scope > select, :scope > textarea');
+    if(!lab || !ctl) return;
+    if(ctl.id && root.querySelector('label[for="'+ctl.id+'"]')) return;
+    if(ctl.getAttribute('aria-label') || ctl.getAttribute('aria-labelledby')) return;
+    if(!ctl.id){ ctl.id = 'rc-fld-' + (++seq) + '-' + Math.random().toString(36).slice(2,7); }
+    lab.setAttribute('for', ctl.id);
+  });
 }
 function editBasic(v){
   const [b]=arrays(v.basic);
   const f=(key,lbl,ph)=>`
     <div class="field">
-      <label>${lbl}</label>
-      <input value="${esc(b[key])}" oninput="setBasic('${key}',this.value)" placeholder="${esc(ph)}">
+      <label for="ef-${key}">${lbl}</label>
+      <input id="ef-${key}" value="${esc(b[key])}" oninput="setBasic('${key}',this.value)" placeholder="${esc(ph)}">
     </div>`;
   const sel=(key,lbl,opts)=>`
     <div class="field">
-      <label>${lbl}</label>
-      <select onchange="setBasic('${key}',this.value)">
+      <label for="ef-${key}">${lbl}</label>
+      <select id="ef-${key}" onchange="setBasic('${key}',this.value)">
         ${opts.map(d=>`<option value="${esc(d)}" ${b[key]===d?'selected':''}>${d}</option>`).join('')}
       </select>
     </div>`;
@@ -147,7 +165,7 @@ function editBasic(v){
     <h2><span class="dot-accent"></span>基本资料<span class="hint">带 * 为建议填写</span></h2>
 
     <div class="photo-row">
-      <div class="photo-box" onclick="document.getElementById('photoInput').click()">
+      <div class="photo-box" aria-hidden="true" onclick="document.getElementById('photoInput').click()">
         ${b.photo?`<img src="${esc(b.photo)}" alt="证件照">`:'<span class="photo-ph">＋<small>上传照片</small></span>'}
       </div>
       <div class="photo-meta">

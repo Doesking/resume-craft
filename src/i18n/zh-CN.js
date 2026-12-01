@@ -162,5 +162,6 @@ window.I18N_ZH = {
   'common.custom': '自定义',
   'common.example': '示例',
   'common.openWorkbench': '打开工作台',
-  'common.quit': '关闭'
+  'common.quit': '关闭',
+  'a11y.skip': '跳到主要内容'
 };
