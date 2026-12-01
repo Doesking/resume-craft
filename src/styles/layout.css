@@ -1,5 +1,5 @@
 /* ---------- Sidebar ---------- */
-.sidebar{width:300px;min-width:300px;background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;overflow-y:auto;transition:background var(--dur) var(--ease)}
+.sidebar{width:300px;min-width:300px;background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;transition:background var(--dur) var(--ease)}
 .brand{padding:18px 18px 14px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:11px}
 .brand .logo{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,var(--accent),#7a5cf6);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:19px;box-shadow:0 4px 12px rgba(59,110,246,.35);transition:transform var(--dur) var(--spring)}
 @media (hover:hover){.brand .logo:hover{transform:rotate(-6deg) scale(1.05)}}
@@ -136,6 +136,7 @@ body.glass .more-menu{
 .editor{
   flex:1;min-width:0;min-height:0;
   overflow:auto;
+  overscroll-behavior:contain;
   /* 顶部 padding 收进 .tabs，否则 sticky 会钉在 padding 内侧 */
   padding:0 22px 28px;
   position:relative;
@@ -219,7 +220,8 @@ body.dark .list-item{background:linear-gradient(180deg,#161b26,#131722)}
 body.dark .photo-row{background:linear-gradient(180deg,#161b26,#131722)}
 .photo-box{width:72px;height:72px;border-radius:12px;border:1.5px dashed var(--line-2);display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;transition:border-color var(--dur) var(--ease),background var(--dur) var(--ease);flex-shrink:0}
 @media (hover:hover){.photo-box:hover{border-color:var(--accent);background:var(--accent-soft)}}
-.photo-box img{width:100%;height:100%;object-fit:cover}
+.photo-box img{width:100%;height:100%;object-fit:cover;outline:1px solid oklch(0 0 0 / 0.1);outline-offset:-1px}
+body.dark .photo-box img{outline-color:oklch(1 0 0 / 0.1)}
 .photo-ph{display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--muted);font-size:22px}
 .photo-ph small{font-size:11px}
 .photo-meta{flex:1;min-width:0}
@@ -233,7 +235,7 @@ body.dark .photo-row{background:linear-gradient(180deg,#161b26,#131722)}
 /* ---------- Preview ---------- */
 .preview-wrap{
   width:46%;min-width:360px;background:#e5e9f2;border-left:1px solid var(--line);
-  overflow:auto;padding:20px 16px;display:flex;flex-direction:column;align-items:center;
+  overflow:auto;overscroll-behavior:contain;padding:20px 16px;display:flex;flex-direction:column;align-items:center;
   transition:background var(--dur) var(--ease);
 }
 body.dark .preview-wrap{background:#0f121a}
@@ -312,7 +314,7 @@ body.dark .preview-wrap{background:#0f121a}
 /* ---------- Import modal ---------- */
 .modal-bg{position:fixed;inset:0;background:rgba(15,20,35,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;z-index:50;pointer-events:none}
 .modal-bg.show{display:flex;pointer-events:auto}
-.modal{background:var(--panel);color:var(--ink);border-radius:16px;width:620px;max-width:94vw;max-height:86vh;overflow:auto;padding:24px;box-shadow:0 24px 70px rgba(15,20,35,.35);animation:modalIn .3s var(--spring) both}
+.modal{background:var(--panel);color:var(--ink);border-radius:16px;width:620px;max-width:94vw;max-height:86vh;overflow:auto;overscroll-behavior:contain;padding:24px;box-shadow:0 24px 70px rgba(15,20,35,.35);animation:modalIn .3s var(--spring) both}
 body.dark .modal{color:var(--ink)}
 @keyframes modalIn{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
 .modal h3{margin:0 0 14px;font-size:16px}

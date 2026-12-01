@@ -251,7 +251,7 @@ body.dark.wb-aurora .editor{background:linear-gradient(180deg,rgba(12,16,30,.2),
   }
   .liq-tab .ic svg{transition:transform var(--motion-fast) var(--ease-out)}
 }
-.liq-main{padding:14px 16px 18px;overflow:auto;max-height:calc(88vh - 120px)}
+.liq-main{padding:14px 16px 18px;overflow:auto;overscroll-behavior:contain;max-height:calc(88vh - 120px)}
 .liq-card{
   border-radius:16px;padding:14px;margin-bottom:12px;
   background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);
@@ -377,7 +377,7 @@ body.dark.wb-aurora .editor{background:linear-gradient(180deg,rgba(12,16,30,.2),
 }
 
 /* 自动优化报告 */
-.opt-report{margin-top:12px;padding:12px 14px;background:var(--accent-soft);border:1px solid var(--line);border-radius:10px;font-size:13px;line-height:1.75;max-height:360px;overflow:auto;animation:cardIn .35s var(--ease) both}
+.opt-report{margin-top:12px;padding:12px 14px;background:var(--accent-soft);border:1px solid var(--line);border-radius:10px;font-size:13px;line-height:1.75;max-height:360px;overflow:auto;overscroll-behavior:contain;animation:cardIn .35s var(--ease) both}
 
 /* ---------- Print ---------- */
 @media print{
