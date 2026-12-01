@@ -155,3 +155,16 @@ window.addEventListener('resize', function(){
 document.addEventListener('keydown', function(e){
   if(e.key==='Escape'){ closeImport(); closeMore(); closeWorkbench(); }
 });
+
+/* i18n：语言切换后重渲染数据驱动的列表（岗位/阶段/版本/顶栏/工作台） */
+function rcRerenderOnLang(){
+  try{ renderRoles(); }catch(e){}
+  try{ renderStage(); }catch(e){}
+  try{ renderVersions(); }catch(e){}
+  try{ updateTop(); }catch(e){}
+  try{ renderWorkbench(); }catch(e){}
+  try{ renderEditor(); }catch(e){}
+  try{ if(window.RC_I18N) RC_I18N.refresh(); }catch(e){}
+}
+if(window.RC_I18N){ window.RC_I18N.onLangChange = rcRerenderOnLang; }
+document.addEventListener('rc:langchange', rcRerenderOnLang);

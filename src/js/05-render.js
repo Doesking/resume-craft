@@ -11,7 +11,7 @@ function renderRoles(){
   ROLE_CATALOG.forEach(r=>{
     const active = r.id===state.activeRole?' active':'';
     html += `<div class="role-pill${active}" onclick="setRole('${r.id}')">
-      <span class="dot" style="background:${r.cls}"></span><span>${r.name}</span></div>`;
+      <span class="dot" style="background:${r.cls}"></span><span>${typeof t==='function'?t('role.'+r.id):r.name}</span></div>`;
   });
   el.innerHTML = html;
 }
@@ -42,7 +42,7 @@ function renderStage(){
   const s=getStage(v);
   document.querySelectorAll('.stage-btn').forEach(b=>b.classList.toggle('active', b.dataset.stage===s));
   const hint=document.getElementById('stageHint');
-  if(hint) hint.textContent=STAGE_META[s].hint;
+  if(hint) hint.textContent=(typeof t==='function'?t('stage.hint'):STAGE_META[s].hint);
 }
 function genVerName(v){
   const role = ROLE_CATALOG.find(r=>r.id===v.roleId);
