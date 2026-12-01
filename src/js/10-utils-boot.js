@@ -76,6 +76,7 @@ setInterval(()=>{ if(_dirty){ saveState(); setSaveHint('已自动保存'); } }, 
 
 /* ---------------- 启动 ---------------- */
 loadState();
+showLoadWarnings();
 applyAppearance();
 renderApp();
 bindTopIcons();
