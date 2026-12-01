@@ -144,11 +144,12 @@ liq-main,.liq-main{ max-height:min(72vh, 640px); }
   .a4{ font-size:12px; }
 }
 
-/* Touch / coarse pointer */
+/* Touch / coarse pointer — 可点击目标放大，降低误触 */
 @media (pointer:coarse){
-  .top-btn,.tab,.stage-btn,.liq-btn,.mini-btn,.row-btn{ min-height:34px; }
-  .ver-item .x{ width:28px; height:28px; display:inline-flex; align-items:center; justify-content:center; }
-  .list-item .del{ width:28px; height:28px; align-items:center; justify-content:center; }
+  .top-btn,.tab,.stage-btn,.liq-btn,.mini-btn,.row-btn{ min-height:36px; }
+  .ver-item .x{ width:40px; height:40px; display:inline-flex; align-items:center; justify-content:center; }
+  .list-item .del{ width:40px; height:40px; align-items:center; justify-content:center; }
+  .rc-lang-switch .lang-opt{ min-height:36px; }
 }
 
 /* High zoom (>=150% effective): hide secondary chrome */
