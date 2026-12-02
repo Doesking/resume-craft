@@ -191,7 +191,7 @@ function initDialogA11y(){
           }
         }, 30);
       } else if(lastTrigger && document.contains(lastTrigger)){
-        try{ lastTrigger.focus(); }catch(e){}
+        try{ lastTrigger.focus(); }catch(e){ console.warn("[ResumeCraft] ", e); }
         lastTrigger = null;
       }
     }).observe(m, { attributes:true, attributeFilter:['class'] });
@@ -226,13 +226,13 @@ document.addEventListener('keydown', function(e){
 
 /* i18n：语言切换后重渲染数据驱动的列表（岗位/阶段/版本/顶栏/工作台） */
 function rcRerenderOnLang(){
-  try{ renderRoles(); }catch(e){}
-  try{ renderStage(); }catch(e){}
-  try{ renderVersions(); }catch(e){}
-  try{ updateTop(); }catch(e){}
-  try{ renderWorkbench(); }catch(e){}
-  try{ renderEditor(); }catch(e){}
-  try{ if(window.RC_I18N) RC_I18N.refresh(); }catch(e){}
+  try{ renderRoles(); }catch(e){ console.warn("[ResumeCraft] ", e); }
+  try{ renderStage(); }catch(e){ console.warn("[ResumeCraft] ", e); }
+  try{ renderVersions(); }catch(e){ console.warn("[ResumeCraft] ", e); }
+  try{ updateTop(); }catch(e){ console.warn("[ResumeCraft] ", e); }
+  try{ renderWorkbench(); }catch(e){ console.warn("[ResumeCraft] ", e); }
+  try{ renderEditor(); }catch(e){ console.warn("[ResumeCraft] ", e); }
+  try{ if(window.RC_I18N) RC_I18N.refresh(); }catch(e){ console.warn("[ResumeCraft] ", e); }
 }
 if(window.RC_I18N){ window.RC_I18N.onLangChange = rcRerenderOnLang; }
 document.addEventListener('rc:langchange', rcRerenderOnLang);
