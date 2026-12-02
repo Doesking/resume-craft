@@ -1,21 +1,27 @@
+/* 色值 / 圆角 / 字号全部来自 tokens.css 的 --rc-* 单一真源。
+ * 这里保留 --bg / --ink 等半语义名作为「别名层」，让 layout/themes/
+ * responsive 三个文件无需改动即可继续消费，降低本次改动风险。
+ * 注意：暗色下这些别名必须在 body.dark 重新声明（见 themes.css），
+ * 否则 var() 会在 :root 处定型而丢失暗色值。 */
 :root{
-  --bg:#eef0f6; --panel:#ffffff; --ink:#161a24; --muted:#6b7280;
+  --bg:var(--rc-bg); --panel:var(--rc-panel); --ink:var(--rc-ink); --muted:var(--rc-muted);
   /* Motion tokens — 借鉴 shadcn/AntD/Linear 的克制动效节奏 */
-  --motion-fast:.12s;
+  --motion-fast:var(--rc-dur-fast);
   --motion-base:.2s;
-  --motion-slow:.32s;
-  --ease-out:cubic-bezier(.22,1,.36,1);
-  --ease-spring:cubic-bezier(.34,1.56,.64,1);
+  --motion-slow:var(--rc-dur-slow);
+  --ease-out:var(--rc-ease-out);
+  --ease-spring:var(--rc-ease-spring);
   --ease-soft:cubic-bezier(.4,0,.2,1);
-  --line:#e6e9f0; --line-2:#dfe3ec; --accent:#3b6ef6; --accent-soft:#eaf0ff;
-  --accent-2:#16a085; --warn:#e67e22; --danger:#e74c3c;
-  --radius:14px; --radius-s:10px;
+  --line:var(--rc-line); --line-2:var(--rc-line-strong);
+  --accent:var(--rc-accent); --accent-soft:var(--rc-accent-soft);
+  --accent-2:var(--rc-accent-2); --warn:var(--rc-warn); --danger:var(--rc-danger);
+  --radius:var(--rc-radius-lg); --radius-s:var(--rc-radius-md);
   --shadow:0 1px 2px rgba(23,32,64,.05),0 8px 24px rgba(23,32,64,.07);
   --shadow-hover:0 2px 4px rgba(23,32,64,.07),0 14px 34px rgba(23,32,64,.12);
   --ring:0 0 0 3px rgba(59,110,246,.14);
-  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  --ease:cubic-bezier(.22,.61,.36,1); --spring:cubic-bezier(.34,1.56,.64,1);
-  --dur:.22s;
+  --mono:var(--rc-font-mono);
+  --ease:var(--rc-ease); --spring:var(--rc-ease-spring);
+  --dur:var(--rc-dur-base);
 }
 *{box-sizing:border-box}
 /* 切换主题时瞬时生效，随后恢复动效 */

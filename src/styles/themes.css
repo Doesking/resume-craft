@@ -466,7 +466,11 @@ body.glass .sheet{color:#222;background:#fff}
 body.glass .modal-bg{background:rgba(30,45,80,.22);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 body.glass .brand .logo{box-shadow:0 6px 18px rgba(59,110,246,.28)}
 /* ---------- Dark theme ---------- */
-body.dark{--bg:#12151d;--panel:#1b1f2b;--ink:#e6e9f2;--muted:#98a0b3;--line:#2a3142;--line-2:#333c50;--warn:#e0a14e;--accent-soft:rgba(59,110,246,.14)}
+/* 色值来自 tokens.css 的 body.dark 块，这里只是把半语义别名重新指向它。
+ * 必须在 body.dark 重新声明 `--bg:var(--rc-bg)` 等别名：
+ * 自定义属性的继承值是计算定型的，:root 上算好的 --bg 不会因后代改了
+ * --rc-bg 而回溯变化（已实测）。两处各自声明才能让暗色真正生效。 */
+body.dark{--bg:var(--rc-bg);--panel:var(--rc-panel);--ink:var(--rc-ink);--muted:var(--rc-muted);--line:var(--rc-line);--line-2:var(--rc-line-strong);--warn:var(--rc-warn);--accent-soft:var(--rc-accent-soft)}
 body.dark .sheet{color:#222;background:#fff}
 @media (hover:hover){body.dark .role-pill:hover,.dark .ver-item:hover{background:#232a3a}}
 body.dark .list-item{background:#161b26}
