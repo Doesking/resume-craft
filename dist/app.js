@@ -1463,6 +1463,13 @@ function buildExample(idx){
       projects:[{ name:'在线考试系统（测试模块）', role:'测试负责人', tech:'Java + MySQL + Selenium', start:'2025.03', end:'2025.06', goal:'保障在线考试系统核心功能质量，覆盖注册、登录、组卷、交卷评分等流程。', actions:'设计等价类、边界值测试用例 60+ 条；使用 Selenium 编写自动化冒烟脚本；搭建缺陷跟踪表，统计缺陷分布与修复状态。', results:'核心功能测试通过率提升至 95% 以上，回归测试耗时由 2 小时压缩至 30 分钟。' }],
       skills:{ tech:'掌握软件测试流程与用例设计方法（等价类、边界值）；能使用 Postman 做接口测试、Selenium 做 Web 自动化；熟悉 MySQL 基本查询与缺陷管理流程。', certs:'计算机二级、英语四级', office:'熟练使用 Excel 进行测试数据整理与报告输出。' },
       summary:'软件工程专业，具备测试实习与项目测试经验，熟悉测试用例设计与执行、缺陷跟踪与回归流程；做事严谨细致，有较强的质量意识与文档能力。' }},
+    {role:'embedded', tpl:{ roleId:'embedded',
+      basic:{ name:'赵明轩', phone:'133-0000-0000', email:'zhaomingxuan@example.com', gender:'男', age:'23', politics:'共青团员', degree:'本科', school:'西安电子科技大学', major:'电子信息工程', gradYear:'2026', github:'https://github.com/zhaomingxuan', blog:'', portfolio:'', photo:'' },
+      education:[{ school:'西安电子科技大学', major:'电子信息工程', degree:'本科', start:'2022.09', end:'2026.06', rank:'专业前 20%', gpa:'3.5 / 4.0', courses:'C 语言程序设计、单片机原理与应用、嵌入式系统设计、操作系统、数字电路、信号与系统', honors:'校级二等奖学金、全国大学生电子设计竞赛省二等奖' }],
+      experiences:[{ org:'某汽车电子公司（研发实习）', role:'嵌入式软件开发实习生', start:'2025.07', end:'2025.10', desc:'参与车载仪表盘固件开发，基于 STM32 完成 CAN 通信模块的收发与过滤配置；负责 3 个仪表指示灯驱动，定位并修复 2 个中断优先级冲突导致的偶发丢帧问题。' }],
+      projects:[{ name:'基于 STM32 的环境数据采集系统', role:'独立开发', tech:'STM32F103 + FreeRTOS + I2C/SPI + UART', start:'2025.03', end:'2025.06', goal:'设计一套多传感器环境数据采集与上报系统，实现温湿度、光照等数据的周期采集与串口上报。', actions:'基于 FreeRTOS 划分采集、处理、通信三个任务并配置优先级；通过 I2C 驱动温湿度传感器、SPI 驱动 Flash 存储；设计环形缓冲区与 CRC 校验保证串口传输可靠性。', results:'系统连续运行 72 小时无死机，数据采集误差控制在 ±2% 以内；完成中断、DMA 与低功耗模式的综合调试。' }],
+      skills:{ tech:'熟练使用 C 语言进行嵌入式开发，掌握 STM32 外设（GPIO/UART/I2C/SPI/CAN/定时器）配置与寄存器级调试；了解 FreeRTOS 任务调度与中断管理；会使用 Keil MDK、STM32CubeMX、J-Link；了解 Linux 基础与 Makefile。', certs:'英语四级、CET-6', office:'熟练使用 Word、Excel，能编写模块设计文档与调试记录。' },
+      summary:'电子信息工程专业，具备嵌入式开发实习与完整项目经验，熟悉 STM32 外设驱动、FreeRTOS 任务设计与常用通信协议；动手能力强，做事细致，能独立完成从原理图理解到固件调试的闭环。' }},
     {role:'backend', tpl:{ roleId:'backend', stage:'social',
       basic:{ name:'张浩', phone:'136-0000-0000', email:'zhanghao@example.com', gender:'男', age:'27', politics:'群众', degree:'本科', school:'杭州电子科技大学', major:'计算机科学与技术', gradYear:'2021', years:'3 年经验', city:'杭州', available:'一个月内', github:'https://github.com/zhanghao-dev', blog:'', portfolio:'', photo:'' },
       education:[{ school:'杭州电子科技大学', major:'计算机科学与技术', degree:'本科', start:'2017.09', end:'2021.06', rank:'', gpa:'3.4 / 4.0', courses:'', honors:'' }],
@@ -2505,10 +2512,13 @@ function exampleLabel(tpl){
 }
 function openExamplePicker(){
   const list=document.getElementById('exampleList'); if(!list) return;
-  // 与 buildExample 内部 EXAMPLES 保持一致：重建一份索引映射
-  const items=EXAMPLE_REFS.map((tpl,i)=>`
-    <button class="top-btn ghost" style="justify-content:flex-start;height:auto;padding:10px 12px;white-space:normal;text-align:left"
-      onclick="loadExampleByIndex(${i})">${esc(exampleLabel(tpl))}</button>`).join('');
+  // EXAMPLE_REFS[i] = {role, tpl}：exampleLabel 需要的是 tpl（含 basic/roleId/stage）。
+  // 此前直接把外层对象当 tpl 传入，导致所有示例标签显示成「示例 ·  · 校招」。
+  const items=EXAMPLE_REFS.map((e,i)=>{
+    const tpl=e.tpl||e;
+    return `<button class="top-btn ghost" style="justify-content:flex-start;height:auto;padding:10px 12px;white-space:normal;text-align:left"
+      onclick="loadExampleByIndex(${i})">${esc(exampleLabel(tpl))}</button>`;
+  }).join('');
   list.innerHTML=items;
   document.getElementById('exampleModal').classList.add('show');
 }
