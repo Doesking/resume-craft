@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main, master]
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: 测试与构建
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      # 安装 Chrome：测试脚本用 Chrome headless 跑 DOM 断言
+      - uses: browser-actions/setup-chrome@v1
+        id: chrome
+        with:
+          chrome-version: stable
+
+      - name: 语法检查（所有源 JS）
+        run: |
+          fail=0
+          for f in $(find src -name '*.js'); do
+            node --check "$f" || fail=1
+          done
+          node --check scripts/build.js || fail=1
+          exit $fail
+
+      - name: 构建 bundle
+        run: node scripts/build.js
+
+      # 确认 dist 是最新的（改了 src/ 忘了 rebuild 会在这里失败）
+      - name: 校验 dist 与源一致
+        run: |
+          git diff --exit-code dist/ || {
+            echo "::error::dist/ 与源文件不一致——改了 src/ 后请运行 node scripts/build.js 并提交产物"
+            exit 1
+          }
+
+      - name: 冒烟测试（5 项核心用例）
+        run: node tests/smoke.js
+        env:
+          CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}
+
+      - name: i18n 污染检测（中英混杂回归）
+        run: node tests/i18n-contamination.js
+        env:
+          CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}
