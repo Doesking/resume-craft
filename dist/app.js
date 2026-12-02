@@ -1,7 +1,6 @@
 /*! ResumeCraft bundle — 由 scripts/build.js 生成，勿手改。
- *  源文件：14 个，按依赖顺序串联。
+ *  源文件：14 个 JS，按依赖顺序串联。
  *  重新生成：node scripts/build.js */
-
 /* ===== src/i18n/zh-CN.js ===== */
 /* ResumeCraft i18n — 简体中文（源语言）
  * 挂载为全局变量，避免 file:// 下 fetch JSON 的 CORS 限制。
