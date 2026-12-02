@@ -270,14 +270,20 @@ function setTheme(v){
 
 /* ---------------- 备份 / 恢复 / 完成度 ---------------- */
 function backupData(){
-  const payload = { app:'resumecraft', version:1, exported:'2026-09-11', settings, state };
-  const blob = new Blob([JSON.stringify(payload,null,2)], {type:'application/json'});
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  const d=new Date(); const ds=d.toISOString().slice(0,10);
-  a.href=url; a.download='resumecraft-backup-'+ds+'.json'; a.click();
-  URL.revokeObjectURL(url);
-  toast('已导出备份文件');
+  try{
+    const payload = { app:'resumecraft', version:1, exported:'2026-09-11', settings, state };
+    const json = JSON.stringify(payload,null,2);   // 循环引用会在此抛 TypeError
+    const blob = new Blob([json], {type:'application/json'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    const d=new Date(); const ds=d.toISOString().slice(0,10);
+    a.href=url; a.download='resumecraft-backup-'+ds+'.json'; a.click();
+    URL.revokeObjectURL(url);
+    toast('已导出备份文件');
+  }catch(err){
+    console.error('[ResumeCraft] 备份失败：', err);
+    toast('备份失败：'+(err&&err.message?err.message:'未知错误')+'，请重试');
+  }
 }
 function restoreData(input){
   const file = input && input.files && input.files[0]; if(!file){ return; }
