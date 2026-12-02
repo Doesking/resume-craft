@@ -83,8 +83,6 @@ body.dark .kw.miss{color:#ff7b72}
 .drag-handle:active{cursor:grabbing;background:var(--accent-soft)}
 .list-item.dragging{opacity:.45;border-style:dashed}
 .list-item.drag-over{border-color:var(--accent);box-shadow:var(--ring)}
-.star-btn{font-size:11px;color:var(--accent);margin-left:6px;padding:2px 8px;border-radius:8px;border:1px dashed var(--line-2)}
-@media (hover:hover){.star-btn:hover{background:var(--accent-soft);border-color:var(--accent)}}
 .score-ring{
   width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;
   font-weight:800;font-size:14px;color:#fff;flex-shrink:0;
@@ -297,9 +295,6 @@ body.dark.wb-aurora .editor{background:linear-gradient(180deg,rgba(12,16,30,.2),
 .liq-score span{font-size:10px;color:rgba(232,236,255,.55)}
 .liq-bar{height:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin:8px 0}
 .liq-bar>i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#7c5cff,#22d3ee,#34d399);transition:width .4s var(--ease)}
-.liq-kw{display:inline-block;margin:3px 4px 0 0;padding:3px 8px;border-radius:8px;font-size:11px}
-.liq-kw.hit{background:rgba(52,211,153,.16);color:#6ee7b7;border:1px solid rgba(52,211,153,.28)}
-.liq-kw.miss{background:rgba(248,113,113,.14);color:#fca5a5;border:1px solid rgba(248,113,113,.25)}
 .liq-item{
   display:flex;gap:8px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed rgba(255,255,255,.08);
   font-size:12px;color:rgba(232,236,255,.78)
@@ -313,11 +308,6 @@ body.dark.wb-aurora .editor{background:linear-gradient(180deg,rgba(12,16,30,.2),
 #workbenchModal .modal{display:none}
 #workbenchModal.show{background:rgba(4,8,18,.72);backdrop-filter:blur(10px)}
 #workbenchModal.show .liq-shell{display:block;width:min(960px,94vw);max-height:90vh;animation:modalIn .28s var(--spring) both}
-/* ---------- 一键工作台（旧样式保留兼容） ---------- */
-.wb-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}
-.wb-tab{padding:7px 12px;border-radius:9px;font-size:12px;font-weight:600;color:var(--muted);background:#f0f2f7;border:1px solid transparent;transition:all var(--dur) var(--ease)}
-@media (hover:hover){.wb-tab:hover{color:var(--ink);transform:translateY(-1px)}}
-.wb-tab.active{background:linear-gradient(135deg,#4f7cff,var(--accent));color:#fff;box-shadow:0 4px 12px rgba(79,124,255,.28)}
 .tpl-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 @media(max-width:640px){.tpl-grid{grid-template-columns:1fr}}
 .tpl-card{
@@ -423,7 +413,6 @@ body.glass .card,
 body.glass .completeness,
 body.glass .modal,
 body.glass .more-menu,
-body.glass .tool-panel,
 body.glass .diag,
 body.glass .list-item,
 body.glass .export-card{
