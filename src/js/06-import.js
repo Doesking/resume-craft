@@ -5,10 +5,13 @@ function exampleLabel(tpl){
 }
 function openExamplePicker(){
   const list=document.getElementById('exampleList'); if(!list) return;
-  // 与 buildExample 内部 EXAMPLES 保持一致：重建一份索引映射
-  const items=EXAMPLE_REFS.map((tpl,i)=>`
-    <button class="top-btn ghost" style="justify-content:flex-start;height:auto;padding:10px 12px;white-space:normal;text-align:left"
-      onclick="loadExampleByIndex(${i})">${esc(exampleLabel(tpl))}</button>`).join('');
+  // EXAMPLE_REFS[i] = {role, tpl}：exampleLabel 需要的是 tpl（含 basic/roleId/stage）。
+  // 此前直接把外层对象当 tpl 传入，导致所有示例标签显示成「示例 ·  · 校招」。
+  const items=EXAMPLE_REFS.map((e,i)=>{
+    const tpl=e.tpl||e;
+    return `<button class="top-btn ghost" style="justify-content:flex-start;height:auto;padding:10px 12px;white-space:normal;text-align:left"
+      onclick="loadExampleByIndex(${i})">${esc(exampleLabel(tpl))}</button>`;
+  }).join('');
   list.innerHTML=items;
   document.getElementById('exampleModal').classList.add('show');
 }
