@@ -1,4 +1,6 @@
-/* ---------- Responsive / Zoom / Viewport ---------- */
+/* ---------- Responsive / Zoom / Viewport ----------
+ * 原则（better-layout）：断点由内容决定；粘性头部下方滚动避让；
+ * 移动端输入 16px 防 iOS 缩放；100dvh 跟随工具栏。 */
 html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; }
 html,body{ height:100%; overflow:hidden; }
 .app{ min-height:0; }
@@ -9,22 +11,25 @@ html,body{ height:100%; overflow:hidden; }
 .preview-fit,.a4,.sheet{ max-width:100%; }
 .sheet,.modal,.jd-panel,.liq-shell{ overflow-wrap:anywhere; word-break:break-word; }
 .sheet h3 .lbl{ overflow-wrap:anywhere; }
+
+/* 粘性页签下方滚动避让：锚点/键盘聚焦不落在页签底下 */
+.editor{ scroll-padding-block-start:56px; }
+
 .topbar{
   overflow-x:auto; overflow-y:hidden;
   overscroll-behavior-x:contain;
-  scrollbar-width:thin;
+  scrollbar-width:none;
   -webkit-overflow-scrolling:touch;
 }
-.topbar::-webkit-scrollbar{ height:6px; }
-.topbar::-webkit-scrollbar-thumb{ background:rgba(0,0,0,.15); border-radius:6px; }
+.topbar::-webkit-scrollbar{ display:none; }
 .topbar > *{ flex-shrink:0; }
-.side-toggle{ display:none; width:32px; padding:0; justify-content:center; }
+.side-toggle{ display:none; width:34px; padding:0; justify-content:center; }
 @media (max-width:720px){
   .side-toggle{ display:inline-flex !important; }
 }
 .topbar .spacer{ flex:1 1 8px; min-width:4px; }
 .topbar .tb-ai input{ min-width:72px; }
-.jd-fab{ right:12px; bottom:12px; }
+.jd-fab{ right:14px; bottom:14px; }
 .modal,.liq-shell{ max-width:min(960px, 96vw); }
 .modal-bg .modal{ max-height:min(88vh, 900px); }
 liq-main,.liq-main{ max-height:min(72vh, 640px); }
@@ -44,7 +49,7 @@ liq-main,.liq-main{ max-height:min(72vh, 640px); }
 /* Large desktop / low zoom: keep readable density */
 @media (min-width:1600px){
   .preview-wrap{ width:48%; }
-  .editor{ padding:22px 32px 32px; }
+  .editor{ padding:24px 32px 36px; }
   .a4{ max-width:230mm; }
 }
 @media (min-width:1920px){
@@ -54,9 +59,8 @@ liq-main,.liq-main{ max-height:min(72vh, 640px); }
 
 /* Medium */
 @media (max-width:1400px){
-  .topbar{ gap:6px; padding:8px 12px; }
   .topbar .tb-ai input{ width:130px; }
-  .editor{ padding:0 18px 24px; }
+  .editor{ padding:0 18px 26px; }
   .tabs{ margin:0 -18px 14px; padding:12px 18px 10px; }
   .preview-wrap{ width:44%; min-width:320px; padding:18px 14px; }
   .g4{ grid-template-columns:repeat(2,minmax(0,1fr)); }
@@ -67,7 +71,7 @@ liq-main,.liq-main{ max-height:min(72vh, 640px); }
   .sidebar{ width:260px; min-width:260px; }
   .preview-wrap{ width:40%; min-width:300px; }
   .topbar .tb-ai input{ width:110px; }
-  .topbar select{ max-width:72px; font-size:11px; }
+  .topbar select{ max-width:76px; font-size:11.5px; }
   .tb-sep{ display:none; }
   .tpl-grid{ grid-template-columns:repeat(2,1fr); }
 }
@@ -77,23 +81,20 @@ liq-main,.liq-main{ max-height:min(72vh, 640px); }
   .preview-wrap{ display:none; }
   .editor{ width:100%; }
   .body{ overflow:hidden; }
-  .jd-fab{ right:14px; bottom:14px; }
 }
 
 /* Tablet / zoom 150% */
 @media (max-width:900px){
-  .sidebar{
-    width:220px; min-width:220px;
-  }
+  .sidebar{ width:232px; min-width:232px; }
   .brand p{ display:none; }
   .brand h1{ font-size:14px; }
   .topbar .tb-ai input{ display:none; }
   .topbar .tb-group label{ display:none; }
-  .topbar select{ max-width:64px; }
+  .topbar select{ max-width:66px; }
   .role-tag{ max-width:110px; font-size:11px; }
   .top-name{ width:64px !important; }
   .editor{ padding:12px 14px 20px; }
-  .card{ padding:14px 14px; }
+  .card{ padding:16px; }
   .g3,.g4{ grid-template-columns:repeat(2,minmax(0,1fr)); }
   .liq-body{ grid-template-columns:1fr; }
   .liq-nav{ flex-direction:row; flex-wrap:wrap; border-right:none; border-bottom:1px solid rgba(255,255,255,.06); }
@@ -105,42 +106,44 @@ liq-main,.liq-main{ max-height:min(72vh, 640px); }
 
 /* Mobile / very high zoom */
 @media (max-width:720px){
+  .app{ height:100dvh; }
   .sidebar{
     position:fixed; left:0; top:0; bottom:0; z-index:20;
     width:min(78vw,280px); min-width:0;
     transform:translateX(-105%);
-    transition:transform .25s var(--ease);
+    transition:transform .22s var(--ease);
     box-shadow:8px 0 30px rgba(0,0,0,.18);
   }
   body.side-open .sidebar{ transform:translateX(0); }
   body.side-open::after{
     content:''; position:fixed; inset:0; z-index:15; background:rgba(10,14,28,.4);
   }
-  .topbar{ padding:8px 10px; min-height:48px; }
+  .topbar{ padding:0 10px; min-height:50px; }
   .g2,.g3,.g4{ grid-template-columns:1fr !important; }
   .tabs{ gap:4px; }
-  .tab{ padding:7px 10px; font-size:12px; }
+  .tab{ padding:7px 11px; font-size:12px; }
   .photo-row{ gap:12px; }
   .photo-box{ width:64px; height:64px; }
   .jd-panel textarea{ min-height:72px; }
   .liq-metric{ min-width:58px; padding:6px 8px; }
   .liq-score{ width:72px; height:72px; }
   .tpl-grid{ grid-template-columns:1fr 1fr; }
-  .modal{ padding:16px; border-radius:14px; }
+  .modal{ padding:18px; border-radius:14px; }
   #workbenchModal.show .liq-shell{ width:min(96vw,960px); max-height:92vh; }
-  .jd-fab{ height:38px; padding:0 12px; font-size:12px; }
-  .completeness{ padding:8px 10px; }
+  .jd-fab{ height:38px; padding:0 13px; font-size:12px; }
   .health-head{ gap:8px; }
   .sidebar-foot{ font-size:10px; }
+  /* iOS Safari：输入小于 16px 聚焦时整页缩放 */
+  input,select,textarea{ font-size:16px !important; }
 }
 @media (max-width:480px){
   .sidebar{ width:86vw; }
   .role-tag{ max-width:92px; }
-  .top-btn{ padding:0 8px; height:30px; font-size:11px; }
+  .top-btn{ padding:0 9px; height:32px; font-size:12px; }
   .topbar select{ max-width:58px; font-size:11px; padding:0 4px; }
-  .editor{ padding:10px 10px 18px; }
-  .card{ padding:12px; margin-bottom:10px; border-radius:12px; }
-  .list-item{ padding-left:30px; }
+  .editor{ padding:10px 10px 18px !important; }
+  .card{ padding:14px; margin-bottom:12px; }
+  .list-item{ padding-left:32px; }
   .preview-wrap{ display:none !important; }
   .a4{ font-size:12px; }
 }
@@ -169,7 +172,7 @@ liq-main,.liq-main{ max-height:min(72vh, 640px); }
     backdrop-filter:saturate(140%) blur(10px);
     -webkit-backdrop-filter:saturate(140%) blur(10px);
   }
-    body.wb-aurora::before{ opacity:.55; }
+  body.wb-aurora::before{ opacity:.55; }
 }
 
 /* Print / PDF always full sheet */
@@ -180,112 +183,7 @@ liq-main,.liq-main{ max-height:min(72vh, 640px); }
   .a4{ width:auto !important; max-width:none !important; min-height:0 !important; box-shadow:none !important; padding:0 !important; }
 }
 
-/* ---------- Signature motion / icon micro-interactions ----------
-   参考：shadcn 按压反馈、Ant Design motion-duration、Linear/Vercel 微交互
-   原则：短、准、一次一处强调，支持 prefers-reduced-motion
------------------------------------------------------------------- */
-@keyframes rc-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
-@keyframes rc-orb{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
-@keyframes rc-rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-@keyframes rc-pop{0%{transform:scale(.92);opacity:.6}100%{transform:scale(1);opacity:1}}
-@keyframes rc-pulse-ring{0%{box-shadow:0 0 0 0 rgba(59,110,246,.35)}70%{box-shadow:0 0 0 8px rgba(59,110,246,0)}100%{box-shadow:0 0 0 0 rgba(59,110,246,0)}}
-@keyframes rc-check{to{stroke-dashoffset:0}}
-@keyframes rc-sheen{0%{transform:translateX(-120%)}100%{transform:translateX(220%)}}
-@keyframes rc-wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
-@keyframes rc-float-y{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
-
-@media (prefers-reduced-motion: no-preference){
-  /* Logo：轻微浮动 */
-  .brand .logo{animation:rc-float-y 3.2s var(--ease-soft) infinite}
-  @media (hover:hover){.brand .logo:hover{transform:rotate(-8deg) scale(1.08)}}
-
-  /* 按钮：按压 + 光泽扫过（仅 primary/accent/print） */
-  .top-btn{transition:transform var(--motion-fast) var(--ease-out), box-shadow var(--motion-base) var(--ease-out), background var(--motion-base) var(--ease-out)}
-  .top-btn:active{transform:translateY(1px) scale(.97)}
-  .top-btn.primary,.top-btn.accent,.top-btn.print{position:relative;overflow:hidden}
-  .top-btn.primary::after,.top-btn.accent::after,.top-btn.print::after{
-    content:'';position:absolute;top:0;bottom:0;width:40%;
-    background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);
-    transform:translateX(-120%);pointer-events:none;
-  }
-  @media (hover:hover){.top-btn.primary:hover::after,.top-btn.accent:hover::after,.top-btn.print:hover::after{
-    animation:rc-sheen .7s var(--ease-out)
-  }}
-
-  /* 岗位胶囊：圆点呼吸 + 选中弹入 */
-  .role-pill{transition:background var(--motion-base) var(--ease-out), transform var(--motion-base) var(--ease-out), color var(--motion-base) var(--ease-out)}
-  .role-pill .dot{transition:transform var(--motion-base) var(--ease-spring), box-shadow var(--motion-base) var(--ease-out)}
-  @media (hover:hover){.role-pill:hover .dot{transform:scale(1.35)}}
-  .role-pill.active{animation:rc-pop .28s var(--ease-spring)}
-  .role-pill.active .dot{box-shadow:0 0 0 4px rgba(255,255,255,.25);animation:rc-breathe 2s var(--ease-soft) infinite}
-
-  /* 阶段切换按钮 */
-  .stage-btn{transition:all var(--motion-base) var(--ease-out)}
-  .stage-btn:active{transform:scale(.96)}
-  .stage-btn.active{animation:rc-pop .25s var(--ease-spring)}
-
-  /* Tab 指示与按压 */
-  .tab{transition:background var(--motion-fast) var(--ease-out), color var(--motion-fast) var(--ease-out), transform var(--motion-fast) var(--ease-out)}
-  .tab:active{transform:scale(.96)}
-  .tab.active{animation:rc-pop .22s var(--ease-spring)}
-
-  /* 卡片入场（已有 cardIn 的地方叠加轻微阴影过渡） */
-  .card,.list-item,.health,.jd-panel{
-    transition:box-shadow var(--motion-base) var(--ease-out), border-color var(--motion-base) var(--ease-out), transform var(--motion-base) var(--ease-out)
-  }
-  @media (hover:hover){.card:hover{transform:translateY(-1px)}}
-
-  /* 删除 / 拖拽把手 */
-  @media (hover:hover){.list-item .del:hover{animation:rc-wiggle .35s var(--ease-out)}}
-  @media (hover:hover){.drag-handle:hover{color:var(--accent);background:var(--accent-soft);transform:scale(1.08)}}
-
-  /* JD 悬浮按钮 */
-  .jd-fab{animation:fabPulse 2.8s var(--ease-soft) infinite;transition:transform var(--motion-base) var(--ease-spring)}
-  @media (hover:hover){.jd-fab:hover{transform:translateY(-3px) scale(1.04)}}
-  .jd-fab:active{transform:translateY(0) scale(.96)}
-
-  /* 工作台图标卡 */
-
-  /* 工作台 orb / 分数环 */
-  .liq-orb::before{
-    content:'';position:absolute;inset:-2px;border-radius:14px;
-    background:conic-gradient(from 0deg,transparent,rgba(255,255,255,.35),transparent 40%);
-    animation:rc-orb 4s linear infinite;
-  }
-  .liq-orb{animation:rc-breathe 2.4s var(--ease-soft) infinite}
-  .liq-score{animation:rc-pulse-ring 2.8s var(--ease-soft) infinite}
-  .liq-bar>i{transition:width .45s var(--ease-out)}
-  .liq-tab{transition:all var(--motion-fast) var(--ease-out)}
-  .liq-tab:active{transform:scale(.97)}
-
-  /* 开关 chips */
-  .toggle-chip{transition:all var(--motion-fast) var(--ease-out)}
-  .toggle-chip.on{animation:rc-pop .2s var(--ease-spring)}
-  .toggle-chip:active{transform:scale(.95)}
-
-  /* 模板卡 */
-  .tpl-card{transition:transform var(--motion-base) var(--ease-out), border-color var(--motion-base) var(--ease-out), box-shadow var(--motion-base) var(--ease-out)}
-  @media (hover:hover){.tpl-card:hover{transform:translateY(-2px)}}
-  .tpl-card.on{animation:rc-pop .24s var(--ease-spring)}
-
-  /* Toast 弹入已有；补按压关闭感 */
-  .toast.show{animation:rc-rise .25s var(--ease-out)}
-
-  /* 版本条目 */
-  .ver-item{transition:background var(--motion-fast) var(--ease-out), transform var(--motion-fast) var(--ease-out)}
-  .ver-item:active{transform:scale(.98)}
-  .ver-item.active{animation:rc-pop .2s var(--ease-spring)}
-
-  /* 侧栏菜单按钮 */
-  .side-toggle{transition:all var(--motion-fast) var(--ease-out)}
-  .side-toggle:active{transform:scale(.92)}
-
-  /* 预览纸张轻微浮起 */
-  .a4{transition:box-shadow var(--motion-slow) var(--ease-out)}
-  @media (hover:hover){.preview-wrap:hover .a4{box-shadow:0 16px 48px rgba(20,30,60,.2)}}
-}
-
-/* 主题相关玻璃面性能：小屏降低 blur */
+/* ---------- 主题相关玻璃面性能：小屏降低 blur ---------- */
 @media (max-width:900px){
   body.glass .tab:not(.active),
   body.glass .card,
@@ -305,6 +203,7 @@ liq-main,.liq-main{ max-height:min(72vh, 640px); }
 @media (max-width:720px){
   .q-item{margin-bottom:6px}
 }
+
 /* ---------- Responsive overrides (final, high priority) ---------- */
 @media (max-width:1280px){
   .sidebar{ width:260px !important; min-width:260px !important; }
@@ -318,7 +217,7 @@ liq-main,.liq-main{ max-height:min(72vh, 640px); }
   .body{ overflow:hidden; }
 }
 @media (max-width:900px){
-  .sidebar{ width:220px !important; min-width:220px !important; }
+  .sidebar{ width:232px !important; min-width:232px !important; }
   .brand p{ display:none; }
   .topbar .tb-ai input{ display:none !important; }
   .topbar .tb-group label{ display:none !important; }
@@ -345,7 +244,7 @@ liq-main,.liq-main{ max-height:min(72vh, 640px); }
     content:''; position:fixed; inset:0; z-index:35;
     background:rgba(8,12,24,.45);
   }
-  .topbar{ padding:8px 10px !important; min-height:46px !important; }
+  .topbar{ padding:0 96px 0 10px !important; min-height:50px !important; }
   .g2,.g3,.g4{ grid-template-columns:1fr !important; }
   .tabs{ gap:4px; margin:0 -12px 12px !important; padding:12px 12px 8px !important; }
   .tab{ padding:7px 10px; font-size:12px; }
@@ -364,8 +263,8 @@ liq-main,.liq-main{ max-height:min(72vh, 640px); }
 @media (max-width:480px){
   .sidebar{ width:min(86vw,280px) !important; max-width:280px; }
   .role-tag{ max-width:96px; font-size:11px; }
-  .top-btn{ padding:0 8px; height:30px; font-size:11px; }
+  .top-btn{ padding:0 9px; height:32px; font-size:12px; }
   .editor{ padding:10px 10px 18px !important; }
-  .card{ padding:12px; margin-bottom:10px; }
-  .list-item{ padding-left:30px; }
+  .card{ padding:14px; margin-bottom:12px; }
+  .list-item{ padding-left:32px; }
 }

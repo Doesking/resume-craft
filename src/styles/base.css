@@ -1,27 +1,34 @@
-/* 色值 / 圆角 / 字号全部来自 tokens.css 的 --rc-* 单一真源。
+/* 色值 / 圆角 / 字号 / 阴影全部来自 tokens.css 的 --rc-* 单一真源。
  * 这里保留 --bg / --ink 等半语义名作为「别名层」，让 layout/themes/
- * responsive 三个文件无需改动即可继续消费，降低本次改动风险。
+ * responsive 三个文件无需改动即可继续消费。
  * 注意：暗色下这些别名必须在 body.dark 重新声明（见 themes.css），
  * 否则 var() 会在 :root 处定型而丢失暗色值。 */
 :root{
-  --bg:var(--rc-bg); --panel:var(--rc-panel); --ink:var(--rc-ink); --muted:var(--rc-muted);
-  /* Motion tokens — 借鉴 shadcn/AntD/Linear 的克制动效节奏 */
+  --bg:var(--rc-bg); --bg-deep:var(--rc-bg-deep);
+  --panel:var(--rc-panel); --panel-alt:var(--rc-panel-alt);
+  --ink:var(--rc-ink); --ink-2:var(--rc-ink-2); --muted:var(--rc-muted);
+  --line:var(--rc-line); --line-2:var(--rc-line-strong);
+  --accent:var(--rc-accent); --accent-hover:var(--rc-accent-hover); --accent-soft:var(--rc-accent-soft);
+  --accent-solid:var(--rc-accent-solid);
+  --accent-text:var(--accent); /* UI 文字强调；暗色在 themes.css 提亮 */
+  --accent-2:var(--rc-accent-2); --warn:var(--rc-warn); --danger:var(--rc-danger);
+  --success:var(--rc-success);
+  --radius:var(--rc-radius-lg); --radius-s:var(--rc-radius-sm);
+  --shadow-xs:var(--rc-shadow-xs);
+  --shadow:var(--rc-shadow-sm);
+  --shadow-hover:var(--rc-shadow-md);
+  --shadow-lg:var(--rc-shadow-lg);
+  --shadow-xl:var(--rc-shadow-xl);
+  --ring:var(--rc-ring);
+  --mono:var(--rc-font-mono);
+  --ease:var(--rc-ease); --spring:var(--rc-ease-spring);
+  --dur:var(--rc-dur-base);
   --motion-fast:var(--rc-dur-fast);
-  --motion-base:.2s;
+  --motion-base:var(--rc-dur-base);
   --motion-slow:var(--rc-dur-slow);
   --ease-out:var(--rc-ease-out);
   --ease-spring:var(--rc-ease-spring);
   --ease-soft:cubic-bezier(.4,0,.2,1);
-  --line:var(--rc-line); --line-2:var(--rc-line-strong);
-  --accent:var(--rc-accent); --accent-soft:var(--rc-accent-soft);
-  --accent-2:var(--rc-accent-2); --warn:var(--rc-warn); --danger:var(--rc-danger);
-  --radius:var(--rc-radius-lg); --radius-s:var(--rc-radius-md);
-  --shadow:0 1px 2px rgba(23,32,64,.05),0 8px 24px rgba(23,32,64,.07);
-  --shadow-hover:0 2px 4px rgba(23,32,64,.07),0 14px 34px rgba(23,32,64,.12);
-  --ring:0 0 0 3px rgba(59,110,246,.14);
-  --mono:var(--rc-font-mono);
-  --ease:var(--rc-ease); --spring:var(--rc-ease-spring);
-  --dur:var(--rc-dur-base);
 }
 *{box-sizing:border-box}
 /* 切换主题时瞬时生效，随后恢复动效 */
@@ -32,30 +39,34 @@ body.theme-switching, body.theme-switching *, body.theme-switching *::before, bo
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{ animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; scroll-behavior:auto !important; }
 }
-::selection{background:rgba(59,110,246,.18)}
+::selection{background:rgba(59,110,246,.16)}
 button{font-family:inherit;cursor:pointer;border:none;background:none}
 :focus{outline:none}
-/* WCAG 2.4.7：只画焦点环，不改 border-radius。
- * 早先这里带 border-radius:6px，会让任何有自身圆角的可聚焦元素（如
- * .tpl-card 12px、.role-pill 10px、弹窗按钮）在键盘聚焦瞬间圆角跳变。 */
+/* WCAG 2.4.7：只画焦点环，不改 border-radius。 */
 :focus-visible{outline:2px solid rgba(59,110,246,.55);outline-offset:2px}
 .tab:focus-visible,.top-btn:focus-visible,.stage-btn:focus-visible{outline-offset:3px}
 a{color:inherit}
-/* 跳转链接（WCAG 2.4.1）：键盘用户第一个 Tab 就能跳过侧栏直达编辑区 */
+/* 跳转链接（WCAG 2.4.1） */
 .skip-link{
   position:absolute;left:8px;top:-60px;z-index:200;
   padding:10px 16px;border-radius:10px;
   background:var(--accent);color:#fff;font-size:13px;font-weight:600;
-  text-decoration:none;box-shadow:0 6px 20px rgba(59,110,246,.35);
+  text-decoration:none;box-shadow:var(--shadow-md);
   transition:top .18s var(--ease);
 }
 .skip-link:focus{top:8px;outline:2px solid #fff;outline-offset:2px}
 @media (prefers-reduced-motion: reduce){ .skip-link{transition:none} }
 html,body{height:100%}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;transition:background var(--dur) var(--ease),color var(--dur) var(--ease)}
+body{
+  margin:0;font-family:var(--rc-font-sans);background:var(--bg);color:var(--ink);
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  transition:background var(--dur) var(--ease),color var(--dur) var(--ease);
+}
 input,select,textarea{font-family:inherit;font-size:14px;color:var(--ink);transition:border-color var(--dur) var(--ease),box-shadow var(--dur) var(--ease),background var(--dur) var(--ease)}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:.72}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)!important;box-shadow:var(--ring)}
 ::-webkit-scrollbar{width:10px;height:10px}
-::-webkit-scrollbar-thumb{background:#cdd3e0;border-radius:8px;border:3px solid transparent;background-clip:content-box}
-@media (hover:hover){::-webkit-scrollbar-thumb:hover{background:#aab2c5;background-clip:content-box;border:3px solid transparent}}
-.app{display:flex;height:100vh;overflow:hidden}
+::-webkit-scrollbar-thumb{background:#c6cddc;border-radius:8px;border:3px solid transparent;background-clip:content-box}
+@media (hover:hover){::-webkit-scrollbar-thumb:hover{background:#aab3c7;background-clip:content-box;border:3px solid transparent}}
+body.dark ::-webkit-scrollbar-thumb{background:#39415a;border-radius:8px;border:3px solid transparent;background-clip:content-box}
+.app{display:flex;height:100vh;height:100dvh;overflow:hidden}
