@@ -1,0 +1,211 @@
+/* ============================================================
+   ResumeCraft · Apple-minimal 设计重构（覆盖层）
+   - 纯 CSS 覆盖，加载于 themes/responsive 之后以胜级联
+   - 用 !important 压制主题类作用域（body.glass/.dark/.clean 等）
+     的高特异性组件规则——本文件定位是「设计系统覆盖层」，
+     目标就是无条件呈现 Apple 极简外观
+   - 白底 / #1d1d1f 文字 / #0071e3 唯一蓝 accent
+   - 8px 圆角、底线输入框、极简阴影、紧排距、topbar 玻璃
+   - 暗色映射 Apple 暗色（#000 底 / #1d1d1f 面 / #2997ff）
+   - 零功能改动，可逆；回退只需移除本文件 link
+   ============================================================ */
+
+/* ---- 1. 语义 token 覆盖为 Apple 调色板 ---- */
+:root{
+  --bg:#f5f5f7 !important;              /* Apple 浅灰页面底 */
+  --panel:#ffffff !important;           /* 面板/卡片纯白 */
+  --ink:#1d1d1f !important;             /* Apple 近黑文字 */
+  --muted:rgba(0,0,0,.56) !important;   /* Apple 次级文字 */
+  --line:#d2d2d7 !important;            /* Apple 发丝灰分隔线 */
+  --line-2:#d2d2d7 !important;
+  --accent:#0071e3 !important;          /* Apple Blue——唯一彩色 accent */
+  --accent-soft:#e8f1fd !important;     /* Apple 蓝浅底 */
+  --accent-2:#0071e3 !important;        /* 原 teal 第二色 → 蓝 */
+  --radius:8px !important;              /* Apple 标准圆角 */
+  --radius-s:6px !important;            /* Apple 按钮圆角 */
+  --shadow:none !important;             /* Apple：无阴影 */
+  --shadow-hover:none !important;
+  --ring:0 0 0 3px rgba(0,113,227,.14) !important;
+}
+
+/* ---- 2. 全局字体：Apple 紧排距 ---- */
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  letter-spacing:-.02em !important;
+  background:var(--bg) !important;
+  color:var(--ink) !important;
+}
+h1,h2,h3,.card h2,.nav-sec,.brand h1{
+  letter-spacing:-.03em !important;
+  line-height:1.2 !important;
+}
+
+/* ---- 3. 侧栏：Apple 白色面板，去掉右边线 ---- */
+.sidebar,
+body.glass .sidebar,
+body.dark .sidebar{
+  background:var(--panel) !important;
+  border-right:1px solid transparent !important;
+  box-shadow:inset -1px 0 0 rgba(0,0,0,.05) !important;
+}
+.brand{padding:20px 20px 16px;border-bottom:1px solid var(--line) !important}
+.brand .logo{
+  background:#0071e3 !important;        /* Apple 蓝，无渐变 */
+  border-radius:8px !important;
+  box-shadow:none !important;
+}
+.brand h1{font-size:16px;font-weight:600;letter-spacing:-.03em !important}
+.brand p{color:var(--muted) !important;font-size:11px;letter-spacing:0 !important}
+
+/* ---- 4. topbar：Apple 玻璃（浅色）+ 发丝底 ---- */
+.topbar,
+body.glass .topbar,
+body.dark .topbar{
+  background:rgba(255,255,255,.82) !important;
+  backdrop-filter:saturate(180%) blur(20px);
+  -webkit-backdrop-filter:saturate(180%) blur(20px);
+  border-bottom:1px solid var(--line) !important;
+}
+body.dark .topbar{
+  background:rgba(22,22,23,.82) !important;
+}
+
+/* ---- 5. 卡片：无边框、8px 圆角、无阴影 ---- */
+.card,
+body.glass .card,
+body.dark .card{
+  background:var(--panel) !important;
+  border-radius:var(--radius) !important;
+  border:1px solid transparent !important;
+  box-shadow:none !important;
+}
+@media (hover:hover){
+  .card:hover,
+  body.glass .card:hover,
+  body.dark .card:hover{
+    box-shadow:none !important;
+    transform:none !important;
+    border-color:transparent !important;
+  }
+}
+.card h2{font-size:15px;font-weight:600;letter-spacing:-.02em !important}
+.card h2 .dot-accent{background:var(--accent) !important;border-radius:2px !important}
+
+/* ---- 6. 输入框：Apple 底线风格（用户偏好）---- */
+.field input,
+.field select,
+.field textarea,
+.topbar .tb-ai input,
+.topbar select,
+body.glass .field input,
+body.glass .field select,
+body.glass .field textarea{
+  width:100% !important;
+  border:none !important;
+  border-bottom:1px solid var(--line) !important;
+  border-radius:0 !important;
+  padding:8px 0 !important;
+  background:transparent !important;
+  color:var(--ink) !important;
+  box-shadow:none !important;
+  transition:border-color var(--dur) var(--ease);
+}
+.field input:focus,
+.field select:focus,
+.field textarea:focus,
+.topbar .tb-ai input:focus,
+.topbar select:focus,
+body.glass .field input:focus,
+body.glass .field select:focus,
+body.glass .field textarea:focus{
+  border-bottom-color:var(--accent) !important;
+  box-shadow:none !important;
+  outline:none !important;
+}
+.field label{font-size:12px;color:var(--muted) !important;letter-spacing:0 !important;font-weight:500 !important}
+
+/* ---- 7. 按钮：Apple 蓝主按钮、8px 圆角、无厚重阴影 ---- */
+.top-btn,
+body.glass .top-btn{
+  border-radius:var(--radius-s) !important;
+  letter-spacing:-.01em !important;
+}
+.top-btn.primary,
+body.glass .top-btn.primary{
+  background:var(--accent) !important;
+  color:#fff !important;
+  border-radius:var(--radius-s) !important;
+  box-shadow:none !important;
+}
+@media (hover:hover){
+  .top-btn.primary:hover,
+  body.glass .top-btn.primary:hover{
+    box-shadow:none !important;
+    transform:none !important;
+    background:#0077ed !important;
+  }
+}
+.top-btn.ghost,
+body.glass .top-btn.ghost{
+  border:1px solid var(--line) !important;
+  color:var(--ink) !important;
+  background:transparent !important;
+  border-radius:var(--radius-s) !important;
+  box-shadow:none !important;
+}
+@media (hover:hover){
+  .top-btn.ghost:hover,
+  body.glass .top-btn.ghost:hover{
+    border-color:var(--accent) !important;
+    color:var(--accent) !important;
+    box-shadow:none !important;
+  }
+}
+.top-btn.print,
+body.glass .top-btn.print{
+  background:var(--accent) !important;
+  color:#fff !important;
+  border-radius:var(--radius-s) !important;
+  box-shadow:none !important;
+}
+.btn-add,
+body.glass .btn-add{
+  border:1.5px solid var(--line) !important;
+  border-radius:var(--radius-s) !important;
+  color:var(--accent) !important;
+  background:transparent !important;
+}
+@media (hover:hover){
+  .btn-add:hover,
+  body.glass .btn-add:hover{
+    background:var(--accent-soft) !important;
+    border-color:var(--accent) !important;
+  }
+}
+.skip-link{background:var(--accent) !important;border-radius:var(--radius-s) !important;box-shadow:none !important}
+::selection{background:rgba(0,113,227,.16) !important}
+
+/* ---- 8. 焦点环：Apple 蓝（保持无障碍）---- */
+:focus-visible{outline:2px solid rgba(0,113,227,.6) !important;outline-offset:2px !important}
+
+/* ---- 9. 暗色：Apple 暗色映射 ---- */
+body.dark,
+[data-theme="dark"]{
+  --bg:#000000 !important;              /* Apple 纯黑 */
+  --panel:#1d1d1f !important;           /* Apple 近黑面板 */
+  --ink:#f5f5f7 !important;             /* Apple 白字 */
+  --muted:rgba(255,255,255,.56) !important;
+  --line:#3a3a3c !important;            /* Apple 暗发丝 */
+  --line-2:#3a3a3c !important;
+  --accent:#2997ff !important;          /* Apple 暗底亮蓝 */
+  --accent-soft:rgba(41,151,255,.16) !important;
+  --ring:0 0 0 3px rgba(41,151,255,.22) !important;
+}
+body.dark .card,
+[data-theme="dark"] .card{
+  background:var(--panel) !important;
+}
+body.dark .brand .logo,
+[data-theme="dark"] .brand .logo{
+  background:#2997ff !important;
+}
