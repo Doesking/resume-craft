@@ -5,51 +5,49 @@
  * 半语义名隔离，避免两套变量互相覆盖。
  *
  * 【加载顺序】本文件必须在 base.css **之前** 引入。
- * base.css 与 themes.css 中的 `--bg` 等变量改为 `var(--rc-bg)`，
- * 消费本文件的色值。
- *
- * 【为什么可以跨文件引用】
- * CSS 自定义属性的 `var()` 在 computed-value 阶段解析，依赖的是
- * 同一元素上的最终层叠结果，而非声明顺序。因此
- * ：root 在 tokens.css 声明 `--rc-bg`、
- * :root 在 base.css 声明 `--bg:var(--rc-bg)`，
- * 两者合并到同一个 :root 元素后仍能正确求出值。
  *
  * 【暗色为什么要在 body.dark 重新声明 --bg 等别名】
  * 自定义属性的继承值是**已计算定型的**：如果把 `--bg:var(--rc-bg)` 只写在
  * :root，后代 body.dark 再改 `--rc-bg` 不会回溯影响 :root 已算出的 `--bg`，
  * 暗色会静默失效（已用 Chrome 实测确认）。
- * 因此 base.css 的 :root 与 themes.css 的 body.dark 都各自声明
- * `--bg:var(--rc-bg)`，让两个作用域分别求值。
  * ============================================================= */
 
 :root {
   /* ---- 表面色 Surface ---- */
-  --rc-bg: #eef0f6;          /* 页面底色 */
+  --rc-bg: #f3f5f9;          /* 页面底色：冷灰，衬托白色面板 */
+  --rc-bg-deep: #eaedf4;     /* 预览区 / 更深一档的底色 */
   --rc-panel: #ffffff;       /* 卡片 / 弹窗底色 */
-  --rc-panel-alt: #f7f8fa;   /* 次级面板底色 */
+  --rc-panel-alt: #f8fafc;   /* 次级面板底色（输入框、列表项） */
 
   /* ---- 文字色 Text ---- */
-  --rc-ink: #161a24;         /* 主文字 */
-  --rc-muted: #6b7280;       /* 次要文字 */
+  --rc-ink: #101828;         /* 主文字：蓝调近黑 */
+  --rc-ink-2: #344054;       /* 次级文字 */
+  --rc-muted: #667085;       /* 辅助文字 */
 
   /* ---- 描边 Border ---- */
-  --rc-line: #e6e9f0;        /* 常规描边 */
-  --rc-line-strong: #dfe3ec; /* 加重描边 */
+  --rc-line: #e4e7ee;        /* 常规描边 */
+  --rc-line-strong: #d0d5e0; /* 输入框 / 加重描边 */
 
   /* ---- 品牌与状态 Brand & Status ----
-   * 取项目真实在用值，与 favicon / meta[theme-color] 的 #3b6ef6 一致。
-   * 不用另立一套色板，否则接入时全站主色会静默偏移。 */
-  --rc-accent: #3b6ef6;
-  --rc-accent-soft: #eaf0ff;
-  --rc-accent-2: #16a085;
-  --rc-warn: #e67e22;
-  --rc-danger: #e74c3c;
+   * --rc-accent 同时是简历内容默认强调色（accentPicker 可改）。
+   * 色阶取自同一蓝色 ramp：#2f5edb 作交互色时白字 5.61:1、
+   * 在 soft 底上 5.05:1，均过 WCAG AA；品牌曝光位（favicon/theme-color）
+   * 保留更亮的 #3b6ef6。 */
+  --rc-accent: #2f5edb;
+  --rc-accent-hover: #2853c4;
+  --rc-accent-solid: #2f5edb;   /* 实心按钮底（白字），与 accent 分离以便暗色单独调 */
+  --rc-accent-soft: #eef3ff;
+  --rc-accent-2: #0f8268;       /* 青绿：白字 4.76:1 */
+  --rc-warn: #b45309;           /* 白字 5.02:1 */
+  --rc-danger: #b91c1c;         /* 白字 6.47:1 */
+  --rc-success: #0e7a63;        /* 作文字 5.28:1 */
 
-  /* ---- 圆角 Radius（对齐项目既有视觉） ---- */
-  --rc-radius-sm: 6px;       /* 内联按钮 / 小控件 */
-  --rc-radius-md: 10px;      /* 常用控件 / 列表项 */
+  /* ---- 圆角 Radius ---- */
+  --rc-radius-xs: 7px;       /* 小控件：chip / 微按钮 */
+  --rc-radius-sm: 9px;       /* 按钮 / 输入框 */
+  --rc-radius-md: 11px;      /* 列表项 / 分组容器 */
   --rc-radius-lg: 14px;      /* 卡片 / 面板 */
+  --rc-radius-xl: 18px;      /* 弹窗 */
   --rc-radius-pill: 999px;   /* 胶囊标签 */
 
   /* ---- 间距 Spacing（4 的倍数） ---- */
@@ -61,36 +59,52 @@
   --rc-space-6: 32px;
 
   /* ---- 字号 Typography ---- */
-  --rc-text-xs: 12px;
-  --rc-text-sm: 13px;        /* 项目正文实际用 13px */
-  --rc-text-md: 14px;        /* 表单控件默认 */
-  --rc-text-lg: 16px;
-  --rc-text-xl: 20px;
+  --rc-text-xs: 11px;
+  --rc-text-sm: 12px;
+  --rc-text-md: 13px;        /* 正文基准 */
+  --rc-text-lg: 15px;        /* 卡片标题 */
+  --rc-text-xl: 17px;
   --rc-font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI",
                   "PingFang SC", "Microsoft YaHei", sans-serif;
   --rc-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  /* ---- 动效 Motion（派生自 base.css 既有节奏） ---- */
+  /* ---- 阴影 Elevation（五档，低饱和蓝灰） ---- */
+  --rc-shadow-xs: 0 1px 2px rgba(16, 24, 40, .05);
+  --rc-shadow-sm: 0 1px 3px rgba(16, 24, 40, .08), 0 1px 2px rgba(16, 24, 40, .04);
+  --rc-shadow-md: 0 4px 8px -2px rgba(16, 24, 40, .08), 0 2px 4px -2px rgba(16, 24, 40, .04);
+  --rc-shadow-lg: 0 12px 16px -4px rgba(16, 24, 40, .08), 0 4px 6px -2px rgba(16, 24, 40, .03);
+  --rc-shadow-xl: 0 24px 48px -12px rgba(16, 24, 40, .18);
+  --rc-ring: 0 0 0 3px rgba(59, 110, 246, .14);
+
+  /* ---- 动效 Motion ---- */
   --rc-dur-fast: 0.12s;
-  --rc-dur-base: 0.22s;
+  --rc-dur-base: 0.2s;
   --rc-dur-slow: 0.32s;
   --rc-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
   --rc-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --rc-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-/* ---- 暗色：只覆盖真正变化的值，其余继承 :root ----
- * accent / accent-2 / danger 在项目现有暗色主题里没有被覆盖，
- * 这里保持一致，不做"顺手改进"，避免非预期视觉漂移。 */
+/* ---- 暗色：只覆盖真正变化的值，其余继承 :root ---- */
 body.dark,
 [data-theme="dark"] {
-  --rc-bg: #12151d;
-  --rc-panel: #1b1f2b;
-  --rc-panel-alt: #161b26;
-  --rc-ink: #e6e9f2;
-  --rc-muted: #98a0b3;
-  --rc-line: #2a3142;
-  --rc-line-strong: #333c50;
+  --rc-bg: #0f1218;
+  --rc-bg-deep: #0b0e14;
+  --rc-panel: #171b24;
+  --rc-panel-alt: #1d222e;
+  --rc-ink: #e8ebf3;
+  --rc-ink-2: #c6cbd8;
+  --rc-muted: #8b93a7;
+  --rc-line: #262c3a;
+  --rc-line-strong: #333b4d;
   --rc-warn: #e0a14e;
-  --rc-accent-soft: rgba(59, 110, 246, 0.14);
+  --rc-danger: #f05248;
+  --rc-accent: #7fa8ff;         /* 暗底文字/图标强调：on panel 6.45:1 */
+  --rc-accent-solid: #2f5edb;   /* 实心按钮仍用深蓝白字：5.61:1 */
+  --rc-accent-soft: rgba(59, 110, 246, 0.16);
+  --rc-shadow-xs: 0 1px 2px rgba(0, 0, 0, .3);
+  --rc-shadow-sm: 0 1px 3px rgba(0, 0, 0, .35), 0 1px 2px rgba(0, 0, 0, .25);
+  --rc-shadow-md: 0 4px 8px -2px rgba(0, 0, 0, .35), 0 2px 4px -2px rgba(0, 0, 0, .25);
+  --rc-shadow-lg: 0 12px 16px -4px rgba(0, 0, 0, .4), 0 4px 6px -2px rgba(0, 0, 0, .25);
+  --rc-shadow-xl: 0 24px 48px -12px rgba(0, 0, 0, .55);
 }
