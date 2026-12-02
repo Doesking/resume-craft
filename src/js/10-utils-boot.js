@@ -45,6 +45,8 @@ function unmountMoreMenu(){
     menu.style.left=menu.style.top=menu.style.right='';
   }
   if(w) w.classList.remove('open');
+  const btn=document.getElementById('moreBtn');
+  if(btn) btn.setAttribute('aria-expanded','false');
 }
 function toggleMore(ev){
   if(ev){ ev.preventDefault(); ev.stopPropagation(); }
@@ -66,6 +68,8 @@ function toggleMore(ev){
   menu.style.zIndex='200';
   positionMoreMenu();
   requestAnimationFrame(positionMoreMenu);
+  const btn=document.getElementById('moreBtn');
+  if(btn) btn.setAttribute('aria-expanded','true');
 }
 function closeMore(){
   unmountMoreMenu();

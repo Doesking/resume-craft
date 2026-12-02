@@ -1,6 +1,6 @@
 /* ---------------- 存储 ---------------- */
 let settings = {
-  accent:'#3b6ef6', layout:'single', theme:'glass', contentTheme:'clean',
+  accent:'#2f5edb', layout:'single', theme:'glass', contentTheme:'clean',
   fontScale:100, density:'normal', zoom:100, jdHighlight:false,
   sectionOrder:null, sectionOrderAuto:true,
   show:{ courses:true, honors:true, politics:true, age:true, office:true, photoMeta:true }
@@ -204,6 +204,7 @@ function saveSettingsOnly(){
 function applyAppearance(opts){
   opts=opts||{};
   document.documentElement.style.setProperty('--accent', settings.accent);
+  document.documentElement.style.setProperty('--accent-solid', settings.accent);
   const isDark = settings.theme==='dark';
   const isGlass = !isDark;
   // 切换瞬间关掉过渡，避免“糊一下”的延迟感
@@ -235,7 +236,7 @@ function setDensity(v){
   applyAppearance(); saveState(); renderPreview(); renderPageBadge(); setSaveHint('已保存外观');
 }
 function resetAppearance(){
-  settings.accent='#3b6ef6'; settings.layout='single'; settings.theme='glass';
+  settings.accent='#2f5edb'; settings.layout='single'; settings.theme='glass';
   settings.contentTheme='clean'; settings.fontScale=100; settings.density='normal';
   settings.show={courses:true,honors:true,politics:true,age:true,office:true,photoMeta:true};
   applyAppearance(); saveState(); renderAll(); toast('已重置外观');
@@ -278,7 +279,7 @@ function restoreData(input){
     try{
       const o = JSON.parse(ev.target.result);
       if(!o || !o.state) throw new Error('格式不正确');
-      if(o.settings) settings = Object.assign({accent:'#3b6ef6',layout:'single',theme:'light',contentTheme:'clean'}, o.settings);
+      if(o.settings) settings = Object.assign({accent:'#2f5edb',layout:'single',theme:'light',contentTheme:'clean'}, o.settings);
       state = o.state;
       if(!state.versions || !state.versions.length) throw new Error('无简历数据');
       saveState(); applyAppearance(); renderApp();

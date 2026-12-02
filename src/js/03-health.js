@@ -48,7 +48,7 @@ function renderCompleteness(){
   const el = document.getElementById('completeness'); if(!el) return;
   const v = getActiveVer(); if(!v){ el.style.display='none'; return; }
   const {overall, dims, tips} = computeHealth(v);
-  const tone = overall>=80?'#16a085' : overall>=55?'#e67e22' : '#e74c3c';
+  const tone = overall>=80?'#0f8268' : overall>=55?'#b45309' : '#b91c1c';
   const stageLabelTxt = STAGE_META[getStage(v)].label;
   const comment = overall>=85?'状态很好，接近可投递水平':overall>=65?'主干已成型，按下方提示继续打磨':overall>=45?'已有骨架，重点补量化与弱动词':'还需补全核心内容，先从完整性和量化入手';
   el.style.display='block';
