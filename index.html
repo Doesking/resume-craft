@@ -42,8 +42,8 @@
     <div class="side-section" id="versionList" style="padding:0 12px 12px"></div>
 
     <div class="sidebar-foot">
-      全部数据仅保存在本机浏览器中。<br>
-      建议定期导出 Word / 打印保存 PDF 备份。
+      <span data-i18n="sidebar.privacy1">全部数据仅保存在本机浏览器中。</span><br>
+      <span data-i18n="sidebar.privacy2">建议定期导出 Word / 打印保存 PDF 备份。</span>
     </div>
   </aside>
 
@@ -118,21 +118,19 @@
         </div>
         <div class="completeness" id="completeness"></div>
         <div class="jd-panel" id="jdPanel" style="display:none">
-          <h3><span class="dot-accent"></span>JD 关键词匹配 <span class="hint" style="font-weight:400;color:var(--muted);font-size:11px">JD = 岗位描述（Job Description）</span>
-            <button class="mini-btn" style="margin-left:auto" onclick="toggleJdPanel()">收起</button>
+          <h3><span class="dot-accent"></span><span data-i18n="jd.title">JD 关键词匹配</span> <span class="hint" style="font-weight:400;color:var(--muted);font-size:11px" data-i18n="jd.fullName">JD = 岗位描述（Job Description）</span>
+            <button class="mini-btn" style="margin-left:auto" onclick="toggleJdPanel()" data-i18n="jd.collapse">收起</button>
           </h3>
           <div class="jd-explain" style="font-size:12px;color:var(--muted);line-height:1.65;margin:0 0 10px;padding:10px 12px;border-radius:10px;background:var(--accent-soft);border:1px solid rgba(59,110,246,.12)">
             <b style="color:var(--ink)" data-i18n="jd.explainTitle">这是做什么的？</b>
-            把招聘网站上的「岗位要求 / 任职资格」（也就是 JD）整段复制粘贴到下面，
-            系统会自动抽出关键词（如 Java、MySQL、微服务），再对照你当前简历看：
-            <b style="color:var(--ink)">哪些写了、哪些没写</b>，并给出命中率。
-            缺的词可以一键写进润色建议，避免简历被机器初筛或 HR 快速扫时漏掉。
+            <span data-i18n="jd.explain1">把招聘网站上的「岗位要求 / 任职资格」（也就是 JD）整段复制粘贴到下面，系统会自动抽出关键词（如 Java、MySQL、微服务），再对照你当前简历看：</span>
+            <b style="color:var(--ink)" data-i18n="jd.explain2">哪些写了、哪些没写</b><span data-i18n="jd.explain3">，并给出命中率。缺的词可以一键写进润色建议，避免简历被机器初筛或 HR 快速扫时漏掉。</span>
           </div>
           <textarea id="jdText" aria-label="招聘要求（JD）全文" placeholder="在这里粘贴招聘要求（JD）全文…&#10;&#10;示例：&#10;岗位职责：负责 Java 后端接口开发…&#10;任职要求：熟悉 Spring Boot、MySQL、Redis，了解微服务，有高并发经验优先"></textarea>
           <div class="knob-row">
             <button class="top-btn accent" onclick="runJdMatch()" data-i18n="jd.start">开始匹配</button>
             <button class="top-btn ghost" onclick="clearJd()" data-i18n="jd.clear">清空</button>
-            <label>侧重 <select id="jdMode" aria-label="匹配侧重范围"><option value="all" data-i18n="jd.all">全文</option><option value="proj" data-i18n="jd.projects">项目/经历</option><option value="skill" data-i18n="jd.skills">技能</option></select></label>
+            <label><span data-i18n="jd.focus">侧重</span> <select id="jdMode" aria-label="匹配侧重范围"><option value="all" data-i18n="jd.all">全文</option><option value="proj" data-i18n="jd.projects">项目/经历</option><option value="skill" data-i18n="jd.skills">技能</option></select></label>
           </div>
           <div class="jd-result" id="jdResult"></div>
         </div>
@@ -166,7 +164,7 @@
     </div>
 
     <div style="display:flex;align-items:center;gap:10px;margin:8px 0 6px;color:var(--muted);font-size:12px">
-      <span style="flex:1;height:1px;background:var(--line)"></span>或手动粘贴<span style="flex:1;height:1px;background:var(--line)"></span>
+      <span style="flex:1;height:1px;background:var(--line)"></span><span data-i18n="import.or">或手动粘贴</span><span style="flex:1;height:1px;background:var(--line)"></span>
     </div>
 
     <textarea id="importText" aria-label="粘贴简历文字" placeholder="在此粘贴简历文字…" data-i18n-placeholder="import.textPlaceholder"></textarea>
@@ -216,60 +214,60 @@
       <h3 id="applyModalTitle" tabindex="-1" style="margin:0" data-i18n="apply.title">🚀 投递助手 · 自动投递配置</h3>
       <button onclick="closeApplyHelper()" style="color:var(--muted);font-size:20px;line-height:1">×</button>
     </div>
-    <p style="color:var(--muted);font-size:13px;margin:6px 0 10px">对接说明：本功能只<b>离线生成配置文本</b>，供你自行复制到开源项目 <a href="https://github.com/loks666/get_jobs" target="_blank" rel="noopener">loks666/get_jobs</a>（工作无忧）使用。<b>ResumeCraft 本身不包含、不调用 get_jobs 代码，也不会请求任何在线 AI / 招聘平台接口。</b></p>
+    <p style="color:var(--muted);font-size:13px;margin:6px 0 10px"><span data-i18n="apply.note1">对接说明：本功能只</span><b data-i18n="apply.note2">离线生成配置文本</b><span data-i18n="apply.note3">，供你自行复制到开源项目</span> <a href="https://github.com/loks666/get_jobs" target="_blank" rel="noopener">loks666/get_jobs</a><span data-i18n="apply.note4">（工作无忧）使用。</span><b data-i18n="apply.note5">ResumeCraft 本身不包含、不调用 get_jobs 代码，也不会请求任何在线 AI / 招聘平台接口。</b></p>
 
-    <h4 style="margin:10px 0 6px;font-size:13px">1️⃣ 选择投递平台</h4>
+    <h4 style="margin:10px 0 6px;font-size:13px" data-i18n="apply.step1">1️⃣ 选择投递平台</h4>
     <div class="ai-quick" style="display:flex;flex-wrap:wrap;gap:6px">
-      <label class="toggle-chip" style="cursor:pointer"><input type="checkbox" id="pBoss" checked style="accent-color:var(--accent);margin-right:4px">Boss直聘 ⭐推荐</label>
-      <label class="toggle-chip" style="cursor:pointer"><input type="checkbox" id="pLiepin" checked style="accent-color:var(--accent);margin-right:4px">猎聘 ⭐推荐</label>
+      <label class="toggle-chip" style="cursor:pointer"><input type="checkbox" id="pBoss" checked style="accent-color:var(--accent);margin-right:4px"><span data-i18n="apply.platform.boss">Boss直聘 ⭐推荐</span></label>
+      <label class="toggle-chip" style="cursor:pointer"><input type="checkbox" id="pLiepin" checked style="accent-color:var(--accent);margin-right:4px"><span data-i18n="apply.platform.liepin">猎聘 ⭐推荐</span></label>
       <label class="toggle-chip" style="cursor:pointer"><input type="checkbox" id="p51" style="accent-color:var(--accent);margin-right:4px">51job</label>
-      <label class="toggle-chip" style="cursor:pointer"><input type="checkbox" id="pZhilian" style="accent-color:var(--accent);margin-right:4px">智联招聘</label>
+      <label class="toggle-chip" style="cursor:pointer"><input type="checkbox" id="pZhilian" style="accent-color:var(--accent);margin-right:4px"><span data-i18n="apply.platform.zhilian">智联招聘</span></label>
     </div>
 
-    <h4 style="margin:12px 0 6px;font-size:13px">2️⃣ 投递设置</h4>
+    <h4 style="margin:12px 0 6px;font-size:13px" data-i18n="apply.step2">2️⃣ 投递设置</h4>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-      <div class="field"><label for="apCity">目标城市</label><input id="apCity" placeholder="如：上海"></div>
-      <div class="field"><label for="apSalary">期望薪资</label><input id="apSalary" placeholder="如：15-25K"></div>
+      <div class="field"><label for="apCity" data-i18n="apply.city">目标城市</label><input id="apCity" placeholder="如：上海" data-i18n-placeholder="apply.cityPlaceholder"></div>
+      <div class="field"><label for="apSalary" data-i18n="apply.salary">期望薪资</label><input id="apSalary" placeholder="如：15-25K" data-i18n-placeholder="apply.salaryPlaceholder"></div>
     </div>
-    <div class="field"><label for="apKeywords">投递关键词（自动生成，可编辑；每行一个）</label>
+    <div class="field"><label for="apKeywords" data-i18n="apply.keywords">投递关键词（自动生成，可编辑；每行一个）</label>
       <textarea id="apKeywords" rows="3"></textarea></div>
     <div class="knob-row" style="margin:2px 0 10px">
-      <button class="mini-btn ghost" onclick="genKeywords()">🔄 根据简历重新生成关键词</button>
+      <button class="mini-btn ghost" onclick="genKeywords()" data-i18n="apply.genKeywords">🔄 根据简历重新生成关键词</button>
     </div>
 
-    <h4 style="margin:10px 0 6px;font-size:13px">3️⃣ 打招呼语（get_jobs sayHi，Boss 直聘用）</h4>
+    <h4 style="margin:10px 0 6px;font-size:13px" data-i18n="apply.step3">3️⃣ 打招呼语（get_jobs sayHi，Boss 直聘用）</h4>
     <div class="field"><textarea id="apSayHi" rows="3" aria-label="打招呼语"></textarea></div>
     <div class="knob-row" style="margin:2px 0 10px">
-      <button class="top-btn accent" onclick="genSayHi()">✨ 根据简历生成打招呼语</button>
-      <button class="mini-btn ghost" onclick="copySayHi()">复制</button>
+      <button class="top-btn accent" onclick="genSayHi()" data-i18n="apply.genSayHi">✨ 根据简历生成打招呼语</button>
+      <button class="mini-btn ghost" onclick="copySayHi()" data-i18n="common.copy">复制</button>
     </div>
 
-    <h4 style="margin:10px 0 6px;font-size:13px">4️⃣ 环境配置 .env（复制到 get_jobs 项目根目录）</h4>
+    <h4 style="margin:10px 0 6px;font-size:13px" data-i18n="apply.step4">4️⃣ 环境配置 .env（复制到 get_jobs 项目根目录）</h4>
     <div class="field"><textarea id="apEnv" rows="4" style="font-family:ui-monospace,monospace;font-size:12px" aria-label="环境配置 .env 内容"></textarea></div>
     <div class="knob-row" style="margin:2px 0 10px">
-      <button class="top-btn primary" onclick="buildEnv()">生成 .env 配置</button>
-      <button class="mini-btn ghost" onclick="copyEnv()">复制 .env</button>
-      <button class="mini-btn ghost" onclick="downloadEnv()">下载 .env</button>
+      <button class="top-btn primary" onclick="buildEnv()" data-i18n="apply.buildEnv">生成 .env 配置</button>
+      <button class="mini-btn ghost" onclick="copyEnv()" data-i18n="apply.copyEnv">复制 .env</button>
+      <button class="mini-btn ghost" onclick="downloadEnv()" data-i18n="apply.downloadEnv">下载 .env</button>
     </div>
 
-    <details style="margin-top:6px"><summary style="cursor:pointer;font-size:13px;font-weight:600;color:var(--accent)">📖 接入步骤与平台注意事项（点击展开）</summary>
+    <details style="margin-top:6px"><summary style="cursor:pointer;font-size:13px;font-weight:600;color:var(--accent)" data-i18n="apply.stepsToggle">📖 接入步骤与平台注意事项（点击展开）</summary>
       <div class="opt-report" style="margin-top:8px;max-height:280px">
-        <b>接入步骤（来自 get_jobs 官方 README）</b>
+        <b data-i18n="apply.stepsTitle">接入步骤（来自 get_jobs 官方 README）</b>
         <ol style="padding-left:18px;margin:6px 0">
-          <li><code>git clone https://github.com/loks666/get_jobs.git</code>（国内可用 Gitee 镜像）</li>
-          <li>配置环境：JDK 21 + Gradle（程序自动下载对应 chromedriver）</li>
-          <li>把本页生成的 <b>.env</b> 复制到项目根目录；启动 GetJobsApplication</li>
-          <li>打开网页端 <code>http://localhost:8888</code>，把本页生成的<b>城市 / 关键词 / 薪资 / 打招呼语</b>填入并保存</li>
-          <li>各平台扫码登录（Cookie 持久，约每周扫码一次），开始自动投递；结束后自动更新企业黑名单 + 企业微信推送</li>
+          <li><code>git clone https://github.com/loks666/get_jobs.git</code><span data-i18n="apply.step1note">（国内可用 Gitee 镜像）</span></li>
+          <li data-i18n="apply.step2note">配置环境：JDK 21 + Gradle（程序自动下载对应 chromedriver）</li>
+          <li><span data-i18n="apply.step3a">把本页生成的</span> <b>.env</b> <span data-i18n="apply.step3b">复制到项目根目录；启动 GetJobsApplication</span></li>
+          <li><span data-i18n="apply.step4a">打开网页端</span> <code>http://localhost:8888</code><span data-i18n="apply.step4b">，把本页生成的</span><b data-i18n="apply.step4c">城市 / 关键词 / 薪资 / 打招呼语</b><span data-i18n="apply.step4d">填入并保存</span></li>
+          <li data-i18n="apply.step5note">各平台扫码登录（Cookie 持久，约每周扫码一次），开始自动投递；结束后自动更新企业黑名单 + 企业微信推送</li>
         </ol>
-        <b>平台注意事项</b>
+        <b data-i18n="apply.notesTitle">平台注意事项</b>
         <ul style="padding-left:18px;margin:6px 0">
-          <li><b>Boss直聘</b>：打招呼上限每日 150 次；投递结束自动拉黑不合适公司</li>
-          <li><b>猎聘</b>：需在<b>猎聘手机 App 最新版</b>设置打招呼语（默认或自定义均可）；微信扫码登录</li>
-          <li><b>智联招聘</b>：需先在平台指定默认投递简历（在线简历或附件简历），否则投递失败</li>
-          <li><b>51job / 智联</b>：平台现状一般，投递有上限，优先 Boss + 猎聘</li>
-          <li><b>图片简历</b>：把 PDF 转为 resume.jpg 放入 resources 目录，配置 sendImgResume=true 可自动发送，提高回复率</li>
-          <li><b>网络</b>：需关闭代理（针对国内平台）；AI 配置按 get_jobs 最新 README（.env 中 BASE_URL / API_KEY / MODEL）</li>
+          <li><b>Boss直聘</b><span data-i18n="apply.noteBoss">：打招呼上限每日 150 次；投递结束自动拉黑不合适公司</span></li>
+          <li><b data-i18n="apply.liepinName">猎聘</b><span data-i18n="apply.noteLiepin1">：需在</span><b data-i18n="apply.liepinApp">猎聘手机 App 最新版</b><span data-i18n="apply.noteLiepin2">设置打招呼语（默认或自定义均可）；微信扫码登录</span></li>
+          <li><b data-i18n="apply.zhilianName">智联招聘</b><span data-i18n="apply.noteZhilian">：需先在平台指定默认投递简历（在线简历或附件简历），否则投递失败</span></li>
+          <li><b>51job / 智联</b><span data-i18n="apply.note51">：平台现状一般，投递有上限，优先 Boss + 猎聘</span></li>
+          <li><b data-i18n="apply.imgResumeName">图片简历</b><span data-i18n="apply.noteImg">：把 PDF 转为 resume.jpg 放入 resources 目录，配置 sendImgResume=true 可自动发送，提高回复率</span></li>
+          <li><b data-i18n="apply.networkName">网络</b><span data-i18n="apply.noteNetwork">：需关闭代理（针对国内平台）；AI 配置按 get_jobs 最新 README（.env 中 BASE_URL / API_KEY / MODEL）</span></li>
         </ul>
       </div>
     </details>
@@ -286,7 +284,7 @@
       <h3 id="exampleModalTitle" tabindex="-1" style="margin:0" data-i18n="example.title">载入示例简历</h3>
       <button onclick="closeExamplePicker()" style="color:var(--muted);font-size:20px;line-height:1">×</button>
     </div>
-    <p style="color:var(--muted);font-size:13px;margin:6px 0 12px">选择一份与你目标接近的示例，套用后改成自己的内容。<b>会覆盖当前版本</b>，建议先「新建版本」再载入。</p>
+    <p style="color:var(--muted);font-size:13px;margin:6px 0 12px" data-i18n="example.desc">选择一份与你目标接近的示例，套用后改成自己的内容。会覆盖当前版本，建议先「新建版本」再载入。</p>
     <div id="exampleList" style="display:grid;grid-template-columns:1fr 1fr;gap:8px"></div>
   </div>
 </div>

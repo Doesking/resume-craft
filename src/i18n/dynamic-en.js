@@ -238,5 +238,57 @@ window.I18N_DYNAMIC_EN = {
   '办公能力': 'Office skills',
   '例如：熟练使用 Word / Excel / PPT，擅长数据整理统计': 'e.g. Proficient in Word / Excel / PPT, skilled at data organization',
   '当前': 'Current',
-  '校招应届': 'Campus'
+  '校招应届': 'Campus',
+
+  /* ===== 第 2 轮补录：动态拼接句 / 被内联标签切碎的片段 =====
+   * 这些整句或片段在上一轮遗漏。全部采用「整串精确」或「整串通配模板」，
+   * 绝不走子串替换，污染保持 0。 */
+
+  /* 被 <b> 等内联标签切开的静态片段 */
+  '支持': 'Supports',
+  '文件，或直接粘贴纯文本。工具会自动抽取姓名、电话、邮箱、学校等信息，其余请手动微调。':
+    'files, or paste plain text directly. The tool auto-extracts name, phone, email, school, etc.; fine-tune the rest manually.',
+  'Boss直聘': 'Boss Zhipin',
+  '51job / 智联': '51job / Zhaopin',
+  '更多 ▾': 'More ▾',
+
+  /* 完整短句（原为动态拼接或独立文本节点） */
+  '基本资料': 'Basic info',
+  '预计': 'Estimated',
+  '页 ✓': 'page ✓',
+  '页 （校招/社招通常建议 1 页）': 'page (campus/social usually 1 page)',
+  '项目成果含具体数字，请确保面试时可解释来源（尤其课程项目）。':
+    'Project results include specific numbers; be ready to explain their source in interviews (especially course projects).',
+  '（GitHub、博客等能加分，技术岗强烈建议填写）':
+    '(GitHub/blogs are a plus; strongly recommended for tech roles)',
+  '（当前：校招应届）': '(Current: Campus)',
+
+  /* 通配模板 {0}/{1}：整句锚定，动态数字/名称原样带回译文 */
+  '简历体检 · {0}': 'Resume checkup · {0}',
+  '岗位适配提示（{0} / {1}）：{2}': 'Role fit tips ({0} / {1}): {2}',
+  '检测到 {0} 处弱动词（负责/参与/协助…），改用“主导 / 搭建 / 治理 / 交付”等强动词，或点每条描述下的「⚡ 优化本条」':
+    'Detected {0} weak verbs (responsible for / participated in / assisted with…). Use stronger verbs like "led / built / governed / delivered", or click "⚡ Improve this" under each bullet',
+  '当前：{0}': 'Current: {0}',
+  '字号 {0}% · {1}': 'Font {0}% · {1}',
+  '{0} · 示例': '{0} · Example',
+
+  /* 嵌套岗位提示句：作为模板分组递归回译时使用 */
+  '后端岗：{0}': 'Backend role: {0}',
+  '前端岗：{0}': 'Frontend role: {0}',
+  '测试岗：{0}': 'QA role: {0}',
+  '运维岗：{0}': 'DevOps role: {0}',
+  '算法岗：{0}': 'Algorithm role: {0}',
+  '嵌入式岗：{0}': 'Embedded role: {0}',
+  '非技术岗：{0}': 'Non-tech role: {0}',
+  '行政岗：{0}': 'Admin role: {0}',
+
+  /* 岗位名（ROLE_CATALOG name，模板分组里被回译） */
+  '后端开发': 'Backend Developer',
+  '前端开发': 'Frontend Developer',
+  '软件测试': 'Software QA',
+  '运维 / 后端运维': 'DevOps / Backend Ops',
+  '算法 / 数据': 'Algorithm / Data',
+  '嵌入式 / 硬件': 'Embedded / Hardware',
+  '产品 / 非技术': 'Product / Non-tech',
+  '行政 / 人力 / 财务': 'Admin / HR / Finance'
 };

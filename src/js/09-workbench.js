@@ -94,12 +94,13 @@ function liqMetrics(){
   const m=document.getElementById('liqMetrics');
   if(!m) return;
   const tone=(n,good,bad)=> n>=good?'good':(n>=bad?'warn':'bad');
+  const T=(k,fb)=>(window.t?t(k):fb);
   m.innerHTML=`
-    <div class="liq-metric ${tone(completeScore,80,50)}"><b>${completeScore}%</b><span>完成度</span></div>
-    <div class="liq-metric ${tone(score,80,60)}"><b>${score}</b><span>体检分</span></div>
-    <div class="liq-metric ${pages<=1?'good':'warn'}"><b>${pages}</b><span>页数</span></div>
-    <div class="liq-metric"><b>${apps.length}</b><span>投递</span></div>
-    <div class="liq-metric"><b>${(state.versions||[]).length}</b><span>版本</span></div>
+    <div class="liq-metric ${tone(completeScore,80,50)}"><b>${completeScore}%</b><span>${T('wb.metric.complete','完成度')}</span></div>
+    <div class="liq-metric ${tone(score,80,60)}"><b>${score}</b><span>${T('wb.metric.score','体检分')}</span></div>
+    <div class="liq-metric ${pages<=1?'good':'warn'}"><b>${pages}</b><span>${T('wb.metric.pages','页数')}</span></div>
+    <div class="liq-metric"><b>${apps.length}</b><span>${T('wb.metric.apps','投递')}</span></div>
+    <div class="liq-metric"><b>${(state.versions||[]).length}</b><span>${T('wb.metric.versions','版本')}</span></div>
   `;
 }
 
@@ -107,16 +108,18 @@ function renderWorkbench(){
   const tabsEl=document.getElementById('wbTabs');
   const body=document.getElementById('wbBody');
   if(!tabsEl||!body) return;
+  // 标签文案走 t() 点分键，切换语言时重渲染即可生效（勿写死中文）
+  const T = (k, fb) => (window.t ? t(k) : fb);
   const tabs=[
-    ['health', rcIcon('health'), '智能体检'],
-    ['templates', rcIcon('grid'), '模板库'],
-    ['phrases', rcIcon('pen'), '例句助手'],
-    ['jd', rcIcon('target'), 'JD 匹配'],
-    ['cover', rcIcon('mail'), '求职信'],
-    ['interview', rcIcon('check'), '面试清单'],
-    ['export', rcIcon('download'), '导出产出'],
-    ['modules', rcIcon('layers'), '模块编排'],
-    ['track', rcIcon('send'), '投递记录']
+    ['health', rcIcon('health'), T('wb.tab.health','智能体检')],
+    ['templates', rcIcon('grid'), T('wb.tab.templates','模板库')],
+    ['phrases', rcIcon('pen'), T('wb.tab.phrases','例句助手')],
+    ['jd', rcIcon('target'), T('wb.tab.jd','JD 匹配')],
+    ['cover', rcIcon('mail'), T('wb.tab.cover','求职信')],
+    ['interview', rcIcon('check'), T('wb.tab.interview','面试清单')],
+    ['export', rcIcon('download'), T('wb.tab.export','导出产出')],
+    ['modules', rcIcon('layers'), T('wb.tab.modules','模块编排')],
+    ['track', rcIcon('send'), T('wb.tab.track','投递记录')]
   ];
   tabsEl.innerHTML = tabs.map(([k,ic,l])=>`<button class="liq-tab ${wbTab===k?'active':''}" onclick="setWbTab('${k}')"><span class="ic" aria-hidden="true">${ic}</span><span>${l}</span></button>`).join('');
   liqMetrics();
@@ -431,7 +434,15 @@ function currentTplId(){
 }
 function renderTplTab(){
   const active=TEMPLATE_PACKS.find(t=>t.id===currentTplId());
-  return `<p style="font-size:12px;color:var(--muted);margin:0 0 10px">一键套用「版式 + 布局 + 强调色 + 密度 + 模块显隐」成套方案。当前：${active?active.name:'自定义组合'}</p>
+  const T=(k,fb,rep)=>{
+    let s = window.t ? t(k) : fb;
+    if(rep) Object.keys(rep).forEach(kk=>{ s = s.split('{'+kk+'}').join(rep[kk]); });
+    return s;
+  };
+  // 模板名与描述走点分键，避免写死中文（切英文时重渲染即生效）
+  const keyOf = id => id.replace(/-([a-z])/g, (m,c)=>c.toUpperCase());
+  const introName = active ? T('tpl.'+keyOf(active.id)+'.name', active.name) : T('common.custom','自定义');
+  return `<p style="font-size:12px;color:var(--muted);margin:0 0 10px">${T('tpl.intro','一键套用「版式 + 布局 + 强调色 + 密度 + 模块显隐」成套方案。当前：{name}',{name:introName})}</p>
   <div class="tpl-grid">
     ${TEMPLATE_PACKS.map((t,i)=>`
       <button type="button" class="tpl-card liq-tpl ${t.id===currentTplId()?'on':''}" onclick="applyTemplatePack('${t.id}')" style="animation-delay:${i*40}ms" aria-pressed="${t.id===currentTplId()}">
@@ -444,8 +455,8 @@ function renderTplTab(){
             <div class="ln" style="width:60%"></div>
           </div>
         </div>
-        <div class="tpl-name">${t.name}${t.stage==='social'?' · 社招':' · 校招'}</div>
-        <div class="tpl-desc">${t.desc}</div>
+        <div class="tpl-name">${T('tpl.'+keyOf(t.id)+'.name', t.name)} · ${t.stage==='social'?T('tpl.stage.social','社招'):T('tpl.stage.campus','校招')}</div>
+        <div class="tpl-desc">${T('tpl.'+keyOf(t.id)+'.desc', t.desc)}</div>
       </button>`).join('')}
   </div>`;
 }
