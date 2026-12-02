@@ -2746,7 +2746,9 @@ function pushPdf(arr,s){
 /* ===== src/js/07-export.js ===== */
 /* ---------------- Word 导出（自带 OOXML 生成） ---------------- */
 function exportWord(){
+  try{
   const v=getActiveVer(); const role=getActiveRole();
+  if(!v||!v.basic){ toast('没有可导出的简历内容，请先填写基本信息'); return; }
   const b=v.basic;
   // 构造简单段落数组
   const paras=[];
@@ -2807,6 +2809,10 @@ function exportWord(){
   a.href=url; a.download=exportFileName('docx'); a.click();
   URL.revokeObjectURL(url);
   toast('已导出 Word（.docx）');
+  }catch(err){
+    console.error('[ResumeCraft] Word 导出失败：', err);
+    toast('导出失败：'+(err&&err.message?err.message:'未知错误')+'，请重试或改用「打印 → 存为 PDF」');
+  }
 }
 
 function escText(s){ return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
