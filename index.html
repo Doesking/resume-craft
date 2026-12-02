@@ -75,8 +75,8 @@
       </div>
       <div class="spacer"></div>
       <div class="more-wrap" id="moreWrap">
-        <button class="top-btn ghost" onclick="toggleMore(event)">更多 ▾</button>
-        <div class="more-menu" role="menu">
+        <button class="top-btn ghost" id="moreBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="moreMenu" onclick="toggleMore(event)" data-i18n="menu.more">更多 ▾</button>
+        <div class="more-menu" id="moreMenu" role="menu" aria-labelledby="moreBtn">
           <div class="more-group" data-i18n="menu.group.content">内容</div>
           <button class="top-btn ghost" role="menuitem" onclick="closeMore();openImport()"><span class="btn-ic"></span><span data-i18n="menu.import">导入已有简历</span></button>
           <button class="top-btn ghost" role="menuitem" onclick="closeMore();openExamplePicker()" data-i18n="menu.loadExample">载入示例</button>
@@ -271,7 +271,7 @@
   </div>
 </div>
 
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 <div id="printRoot" style="display:none"></div>
 
 <!-- Example picker modal -->

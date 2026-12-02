@@ -53,6 +53,7 @@ window.I18N_ZH = {
   'top.wordTitle': '导出 .docx',
 
   /* 更多菜单 */
+  'menu.more': '更多 ▾',
   'menu.group.content': '内容',
   'menu.import': '导入已有简历',
   'menu.loadExample': '载入示例',
