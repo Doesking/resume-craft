@@ -16,7 +16,7 @@ function renderRoles(){
   el.innerHTML = html;
 }
 function setRole(id){
-  try{ closeSidebar(); }catch(e){}
+  try{ closeSidebar(); }catch(e){ console.warn("[ResumeCraft] ", e); }
   state.activeRole = id;
   // 同步当前版本的角色
   const v = getActiveVer();
@@ -26,7 +26,7 @@ function setRole(id){
   toast('已切换岗位：' + (ROLE_CATALOG.find(r=>r.id===id).name));
 }
 function setStage(stage){
-  try{ closeSidebar(); }catch(e){}
+  try{ closeSidebar(); }catch(e){ console.warn("[ResumeCraft] ", e); }
   if(stage!=='campus' && stage!=='social') return;
   const v=getActiveVer(); if(!v) return;
   v.stage=stage;
@@ -60,7 +60,7 @@ function createVersion(){
   saveState(); renderApp(); toast('已创建新版本');
 }
 function switchVersion(id){
-  try{ closeSidebar(); }catch(e){}
+  try{ closeSidebar(); }catch(e){ console.warn("[ResumeCraft] ", e); }
   if(!id){ id = (getActiveVer()||{}).id; }
   state.activeVer = id;
   const v = getActiveVer();
@@ -126,8 +126,8 @@ function renderEditor(){
   else if(currentTab==='proj') el.innerHTML = editProj(v);
   else if(currentTab==='skill') el.innerHTML = editSkill(v);
   else el.innerHTML = editSummary(v);
-  try{ bindListDnD(); }catch(e){}
-  try{ bindFieldLabels(el); }catch(e){}
+  try{ bindListDnD(); }catch(e){ console.warn("[ResumeCraft] ", e); }
+  try{ bindFieldLabels(el); }catch(e){ console.warn("[ResumeCraft] ", e); }
 }
 
 /* 无障碍（WCAG 1.3.1 / 3.3.2）：把 .field 内未绑定的 <label> 与相邻控件关联。

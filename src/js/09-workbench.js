@@ -355,10 +355,10 @@ function interviewItems(){
 function renderInterviewTab(){
   const v=getActiveVer()||{};
   const items=interviewItems();
-  let saved={}; try{ saved=JSON.parse(localStorage.getItem(ivKey())||'{}'); }catch(e){}
+  let saved={}; try{ saved=JSON.parse(localStorage.getItem(ivKey())||'{}'); }catch(e){ console.warn("[ResumeCraft] ", e); }
   const qKey=roleQKey(v.roleId||'backend');
   const qs=INTERVIEW_QA[qKey]||INTERVIEW_QA.hr;
-  let ans={}; try{ ans=JSON.parse(localStorage.getItem('resumecraft_qa_'+(v.roleId||'all'))||'{}'); }catch(e){}
+  let ans={}; try{ ans=JSON.parse(localStorage.getItem('resumecraft_qa_'+(v.roleId||'all'))||'{}'); }catch(e){ console.warn("[ResumeCraft] ", e); }
   return `
   <div class="liq-card">
     <h4>投递 / 面试自检清单 <span class="liq-pill">可勾选</span></h4>
@@ -398,13 +398,13 @@ function renderInterviewTab(){
 }
 function saveQa(i,val){
   const v=getActiveVer()||{}; const k='resumecraft_qa_'+(v.roleId||'all');
-  let ans={}; try{ ans=JSON.parse(localStorage.getItem(k)||'{}'); }catch(e){}
+  let ans={}; try{ ans=JSON.parse(localStorage.getItem(k)||'{}'); }catch(e){ console.warn("[ResumeCraft] ", e); }
   ans[i]=val; localStorage.setItem(k, JSON.stringify(ans));
 }
 function qaStorageKey(){ return 'resumecraft_qa_'+(((getActiveVer()||{}).roleId)||'all'); }
 function ivKey(){ return 'resumecraft_iv_'+getStage(getActiveVer())+'_'+((getActiveVer()||{}).roleId||'all'); }
 function ivCheck(i,checked){
-  let obj={}; try{ obj=JSON.parse(localStorage.getItem(ivKey())||'{}'); }catch(e){}
+  let obj={}; try{ obj=JSON.parse(localStorage.getItem(ivKey())||'{}'); }catch(e){ console.warn("[ResumeCraft] ", e); }
   obj[i]=checked; localStorage.setItem(ivKey(), JSON.stringify(obj));
 }
 function ivReset(){ localStorage.removeItem(ivKey()); renderWorkbench(); toast('清单已重置'); }

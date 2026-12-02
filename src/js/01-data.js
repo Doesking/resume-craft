@@ -69,7 +69,7 @@ const QUANT_TEMPLATES = [
 function weakVerbCount(text){
   let n=0;
   WEAK_VERBS.forEach(w=>{
-    try{ const re=new RegExp('(^|[。；;\n，,])\\s*'+w.w,'g'); const m=(text||'').match(re); if(m) n+=m.length; }catch(e){}
+    try{ const re=new RegExp('(^|[。；;\n，,])\\s*'+w.w,'g'); const m=(text||'').match(re); if(m) n+=m.length; }catch(e){ console.warn("[ResumeCraft] ", e); }
   });
   return n;
 }
