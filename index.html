@@ -289,20 +289,8 @@
   </div>
 </div>
 
-<!-- i18n：字典 + 核心引擎（t() 必须先于业务脚本可用） -->
-<script src="src/i18n/zh-CN.js"></script>
-<script src="src/i18n/en-US.js"></script>
-<script src="src/i18n/dynamic-en.js"></script>
-<script src="src/i18n/i18n.js"></script>
-<script src="src/js/01-data.js"></script>
-<script src="src/js/02-storage.js"></script>
-<script src="src/js/03-health.js"></script>
-<script src="src/js/04-polish.js"></script>
-<script src="src/js/05-render.js"></script>
-<script src="src/js/06-import.js"></script>
-<script src="src/js/07-export.js"></script>
-<script src="src/js/08-jd.js"></script>
-<script src="src/js/09-workbench.js"></script>
-<script src="src/js/10-utils-boot.js"></script>
+<!-- 全部脚本已由 scripts/build.js 串联为 dist/app.js（源文件在 src/，改后需重新构建）。
+     defer：HTML 解析完成后按序执行，等价于原 body 末尾位置，但可并行下载。 -->
+<script src="dist/app.js" defer></script>
 </body>
 </html>
