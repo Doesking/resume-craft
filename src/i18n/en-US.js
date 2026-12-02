@@ -52,6 +52,7 @@ window.I18N_EN = {
   'top.wordTitle': 'Export .docx',
 
   /* More menu */
+  'menu.more': 'More ▾',
   'menu.group.content': 'CONTENT',
   'menu.import': 'Import existing resume',
   'menu.loadExample': 'Load example',

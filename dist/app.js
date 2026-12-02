@@ -57,6 +57,7 @@ window.I18N_ZH = {
   'top.wordTitle': '导出 .docx',
 
   /* 更多菜单 */
+  'menu.more': '更多 ▾',
   'menu.group.content': '内容',
   'menu.import': '导入已有简历',
   'menu.loadExample': '载入示例',
@@ -302,6 +303,7 @@ window.I18N_EN = {
   'top.wordTitle': 'Export .docx',
 
   /* More menu */
+  'menu.more': 'More ▾',
   'menu.group.content': 'CONTENT',
   'menu.import': 'Import existing resume',
   'menu.loadExample': 'Load example',
@@ -4004,6 +4006,8 @@ function unmountMoreMenu(){
     menu.style.left=menu.style.top=menu.style.right='';
   }
   if(w) w.classList.remove('open');
+  const btn=document.getElementById('moreBtn');
+  if(btn) btn.setAttribute('aria-expanded','false');
 }
 function toggleMore(ev){
   if(ev){ ev.preventDefault(); ev.stopPropagation(); }
@@ -4025,6 +4029,8 @@ function toggleMore(ev){
   menu.style.zIndex='200';
   positionMoreMenu();
   requestAnimationFrame(positionMoreMenu);
+  const btn=document.getElementById('moreBtn');
+  if(btn) btn.setAttribute('aria-expanded','true');
 }
 function closeMore(){
   unmountMoreMenu();
