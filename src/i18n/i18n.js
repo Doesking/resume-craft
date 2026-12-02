@@ -30,33 +30,134 @@
     return key;
   }
 
-  /* ---- 动态文案兜底映射 ---- */
+  /* ---- 动态文案兜底映射 ----
+   *
+   * ⚠️ 历史教训（不要改回去）：
+   * 早期版本把「点分键的中文值」也塞进这张表，并做【全文子串替换】——
+   * 也就是遍历所有词条，只要在句子里出现就替换掉。这带来了严重的污染：
+   *   「大留白极简，压缩课程/政治面貌，突出一页」
+   *    → 「大留白极简，压缩课程/Political affiliation，突出一页」
+   *   「设置打招呼语（默认或自定义均可）」
+   *    → 「设置打招呼语（默认或Custom均可）」
+   * 原因是「政治面貌」「自定义」「校招」这类 2~4 字的 UI 标签词，
+   * 在正常中文长句里也会高频出现，逐字替换必然把句子切碎，
+   * 产出中英混杂、读不通的残缺句。这比「没翻译」严重得多。
+   *
+   * 所以现在的策略是【结构上不可能产生污染】：
+   *   只有当整段文本（允许剥离装饰符号与包裹括号后）命中词条时，
+   *   才做一次性替换；任何「部分命中」都保持原文不动。
+   * 代价是覆盖率低于子串替换，换来的是每一句译文都完整可信。
+   * 提高覆盖率的正道是给静态 HTML 补 data-i18n 绑定、给动态文案补整句词条，
+   * 而不是重新打开子串替换。
+   */
   var dynExact = new Map();
-  var dynSubstr = [];
   function addDyn(zh, en) {
     if (!zh || !en || zh === en) return;
     dynExact.set(zh, en);
-    if (zh.length >= 3) dynSubstr.push([zh, en]);
   }
   Object.keys(DYN).forEach(function (k) { addDyn(k, DYN[k]); });
-  // 点分字典的中文值也纳入动态映射：动态渲染的中文原文可被兜底翻译
-  Object.keys(ZH).forEach(function (k) {
-    if (EN[k] !== undefined) addDyn(ZH[k], EN[k]);
-  });
-  dynSubstr.sort(function (a, b) { return b[0].length - a[0].length; });
+
+  /* ---- 带变量的整句模板 ----
+   * 有些文案是「检测到 3 处弱动词…」这类前缀固定、中间夹数字/名称的句子。
+   * 子串替换能覆盖它们，但代价就是污染。折中方案是【全串锚定通配】：
+   * 把中文句里的变量位当成占位符，编译成 ^...(.+?)...$ 的整串正则，
+   * 只有整句从头到尾完全吻合才替换，中间的数字/名称原样带进译文。
+   * 这样既支持动态数据，又不可能命中句子的某个片段，污染仍为 0。
+   * 模板用 {0} {1} … 标记变量位，值由匹配到的分组回填。
+   */
+  var dynPatterns = [];
+  function addPattern(zh, en) {
+    if (!zh || !en || zh.indexOf('{') < 0) return;
+    var parts = zh.split(/\{\d+\}/);
+    if (parts.length < 2) return;
+    var src = parts.map(function (p) {
+      return p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }).join('([\\s\\S]+?)');
+    dynPatterns.push({ re: new RegExp('^' + src + '$'), en: en });
+  }
+  Object.keys(DYN).forEach(function (k) { addPattern(k, DYN[k]); });
+  // 长的模板优先，避免短模板抢先匹配
+  dynPatterns.sort(function (a, b) { return b.re.source.length - a.re.source.length; });
+
+  /* 占位符回填。分组里是动态值（数字、岗位名、阶段名、嵌套提示句），
+   * 需要递归回译：岗位名/阶段名走精确表，嵌套的「后端岗：突出…」句
+   * 走通配模板。递归入口复用 dynTranslate，它纯函数、未命中原样返回，
+   * 且分组严格短于整句，必然终止。 */
+  function fillTemplate(en, groups) {
+    return en.replace(/\{(\d+)\}/g, function (m, i) {
+      var v = groups[+i];
+      if (v === undefined) return m;
+      var g = String(v).trim();
+      if (dynExact.has(g)) return dynExact.get(g);
+      var gs = stripDecor(g);
+      if (gs && dynExact.has(gs)) return dynExact.get(gs);
+      var gt = dynTranslate(g);          // 递归：嵌套模板/精确
+      return gt !== g ? gt : v;
+    });
+  }
+
+  // 装饰符号：复选框、加号、箭头、项目符号等，剥离后再查表
+  var DECOR_LEAD = /^[\s+•·✓✔☑✅⚡★☆※→\-—_*#>|]+/;
+  var DECOR_TAIL = /[\s+•·✓✔☑✅⚡★☆※→\-—_*#>|]+$/;
+  // 成对包裹符：剥掉外层，命中后按原样包回去
+  var WRAPS = [['（', '）'], ['(', ')'], ['【', '】'], ['[', ']'],
+               ['「', '」'], ['『', '』'], ['“', '”'], ['《', '》']];
+
+  function stripDecor(s) { return s.replace(DECOR_LEAD, '').replace(DECOR_TAIL, ''); }
+
+  /* 在整串层面查表。命中返回 {core, wrap}，wrap 为需要还原的外层符号对。
+   * 不做任何「句中词条替换」——这是零污染的硬约束。 */
+  function lookupWhole(s) {
+    if (dynExact.has(s)) return { core: s, wrap: null };
+    var stripped = stripDecor(s);
+    if (stripped && dynExact.has(stripped)) return { core: stripped, wrap: null };
+    // 括号包裹：如「（实时作用于预览）」「[示例]」
+    for (var i = 0; i < WRAPS.length; i++) {
+      var L = WRAPS[i][0], R = WRAPS[i][1];
+      if (s.length > 2 && s.charAt(0) === L && s.charAt(s.length - 1) === R) {
+        var inner = s.slice(1, -1).trim();
+        if (dynExact.has(inner)) return { core: inner, wrap: WRAPS[i] };
+        var inner2 = stripDecor(inner);
+        if (inner2 && dynExact.has(inner2)) return { core: inner2, wrap: WRAPS[i] };
+      }
+    }
+    return null;
+  }
 
   function dynTranslate(text) {
     if (lang === 'zh-CN') return text;
     var trimmed = text.trim();
     if (!trimmed) return text;
-    if (dynExact.has(trimmed)) return text.replace(trimmed, dynExact.get(trimmed));
-    var out = text;
-    for (var i = 0; i < dynSubstr.length; i++) {
-      if (out.indexOf(dynSubstr[i][0]) >= 0) {
-        out = out.split(dynSubstr[i][0]).join(dynSubstr[i][1]);
+
+    var head = text.slice(0, text.indexOf(trimmed));
+    var tail = text.slice(text.indexOf(trimmed) + trimmed.length);
+
+    var hit = lookupWhole(trimmed);
+    if (hit) {
+      var en = dynExact.get(hit.core);
+      var body = hit.wrap ? hit.wrap[0] + en + hit.wrap[1] : en;
+      return head + body + tail;
+    }
+    // 整句模板：仅在通配正则「从头到尾」完全吻合时才替换
+    for (var i = 0; i < dynPatterns.length; i++) {
+      var m = trimmed.match(dynPatterns[i].re);
+      if (m) return head + fillTemplate(dynPatterns[i].en, m.slice(1)) + tail;
+    }
+    // 整句模板 + 外层括号：如「（当前：校招应届）」
+    for (var j = 0; j < WRAPS.length; j++) {
+      var L = WRAPS[j][0], R = WRAPS[j][1];
+      if (trimmed.length > 2 && trimmed.charAt(0) === L && trimmed.charAt(trimmed.length - 1) === R) {
+        var inner = trimmed.slice(1, -1).trim();
+        for (var k = 0; k < dynPatterns.length; k++) {
+          var mm = inner.match(dynPatterns[k].re);
+          if (mm) {
+            var body = fillTemplate(dynPatterns[k].en, mm.slice(1));
+            return head + L + body + R + tail;
+          }
+        }
       }
     }
-    return out;
+    return text;                        // 未命中 → 原样保留，绝不部分替换
   }
 
   var origText = new Map();
