@@ -114,6 +114,13 @@ gh api repos/$(gh api user -q .login)/resume-craft/pages -X POST -f build_type=w
 ```
 resume-craft/
 ├── index.html           # 单文件应用（核心）
+├── scripts/build.js     # 构建脚本：串联 JS 为 dist/app.js
+├── dist/app.js          # 构建产物（改 src/ 后需 node scripts/build.js 重新生成）
+├── src/
+│   ├── i18n/            # 中英文字典与 i18n 引擎
+│   ├── js/              # 业务模块（数据/存储/渲染/导出…）
+│   └── styles/          # 设计令牌与样式
+├── tests/               # 冒烟测试与 i18n 回归测试
 ├── README.md            # 本文件
 ├── CREDITS.md           # 版权 / 借鉴 / 依赖声明
 ├── CONTRIBUTING.md      # 贡献指南
@@ -125,7 +132,8 @@ resume-craft/
 ## 在线访问与部署
 
 - **在线版（永久地址）**：<https://doesking.github.io/resume-craft/>
-- 推送 `main` 后由 [`.github/workflows/pages.yml`](./.github/workflows/pages.yml) 自动发布，无需手动构建
+- 推送 `main` 后由 [`.github/workflows/pages.yml`](./.github/workflows/pages.yml) 自动发布
+- **改了 `src/` 下的 JS 后**，需重新构建：`node scripts/build.js`（把 14 个脚本串联为 `dist/app.js`，把 14 次请求合并为 1 次）；只改样式或 HTML 无需构建
 - 想自建一份：Fork 本仓库 → **Settings → Pages → Source 选 `GitHub Actions`** → 等一次 Actions 跑完即可
 - 也可以完全不部署：直接下载 `index.html` 双击打开，功能一致
 
