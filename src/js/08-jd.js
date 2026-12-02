@@ -222,7 +222,7 @@ function bindListDnD(){
     item.addEventListener('dragstart', ev=>{
       item.classList.add('dragging');
       ev.dataTransfer.effectAllowed='move';
-      try{ ev.dataTransfer.setData('text/plain', item.dataset.idx||''); }catch(e){}
+      try{ ev.dataTransfer.setData('text/plain', item.dataset.idx||''); }catch(e){ console.warn("[ResumeCraft] ", e); }
     });
     item.addEventListener('dragend', ()=>{
       item.classList.remove('dragging');

@@ -66,7 +66,18 @@ input,select,textarea{font-family:inherit;font-size:14px;color:var(--ink);transi
 input::placeholder,textarea::placeholder{color:var(--muted);opacity:.72}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)!important;box-shadow:var(--ring)}
 ::-webkit-scrollbar{width:10px;height:10px}
-::-webkit-scrollbar-thumb{background:#c6cddc;border-radius:8px;border:3px solid transparent;background-clip:content-box}
-@media (hover:hover){::-webkit-scrollbar-thumb:hover{background:#aab3c7;background-clip:content-box;border:3px solid transparent}}
+::-webkit-scrollbar-thumb{background:#cdd3e0;border-radius:8px;border:3px solid transparent;background-clip:content-box}
+@media (hover:hover){::-webkit-scrollbar-thumb:hover{background:#aab2c5;background-clip:content-box;border:3px solid transparent}}
 body.dark ::-webkit-scrollbar-thumb{background:#39415a;border-radius:8px;border:3px solid transparent;background-clip:content-box}
 .app{display:flex;height:100vh;height:100dvh;overflow:hidden}
+
+/* 启动期数据损坏告警（boot-banner）：持久可见、可关闭、role=alert */
+.boot-banner{position:fixed;top:0;left:0;right:0;z-index:9999;background:var(--panel);border-bottom:1px solid var(--line);box-shadow:0 2px 14px rgba(0,0,0,.08);animation:bootIn .25s var(--ease)}
+@keyframes bootIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.boot-banner-in{max-width:980px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-left:4px solid var(--warn)}
+.boot-banner-in b{color:var(--ink);font-size:14px}
+.boot-list{display:flex;flex-direction:column;gap:2px;flex:1;min-width:200px}
+.boot-list span{color:var(--ink);font-size:13px;line-height:1.5}
+.boot-hint{color:var(--muted);font-size:12px}
+.boot-acts{display:flex;align-items:center;gap:10px;margin-left:auto}
+@media (max-width:640px){.boot-banner-in{padding:8px 10px}.boot-hint{display:none}}

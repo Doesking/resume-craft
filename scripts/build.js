@@ -32,13 +32,16 @@ const JS_SOURCES = [
   'src/js/10-utils-boot.js',
 ];
 
-/* ---- CSS：按层叠顺序。tokens 定义变量最先，responsive 媒体查询最后 ---- */
+/* ---- CSS：按层叠顺序。tokens 定义变量最先，responsive 媒体查询其后，
+ *       apple.css（#10 Apple-minimal 设计覆盖层，用 !important 压制主题）
+ *       按其注释要求加载于所有样式之后以胜级联 ---- */
 const CSS_SOURCES = [
   'src/styles/tokens.css',
   'src/styles/base.css',
   'src/styles/layout.css',
   'src/styles/themes.css',
   'src/styles/responsive.css',
+  'src/styles/apple.css',
 ];
 
 function concat(sources, outName, headerNote) {

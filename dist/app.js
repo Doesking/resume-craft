@@ -1209,7 +1209,7 @@ const QUANT_TEMPLATES = [
 function weakVerbCount(text){
   let n=0;
   WEAK_VERBS.forEach(w=>{
-    try{ const re=new RegExp('(^|[。；;\n，,])\\s*'+w.w,'g'); const m=(text||'').match(re); if(m) n+=m.length; }catch(e){}
+    try{ const re=new RegExp('(^|[。；;\n，,])\\s*'+w.w,'g'); const m=(text||'').match(re); if(m) n+=m.length; }catch(e){ console.warn("[ResumeCraft] ", e); }
   });
   return n;
 }
@@ -1315,25 +1315,75 @@ let settings = {
 };
 let state = { versions:[], activeRole:'', activeVer:'', applications:[] };
 const LS_KEY = 'resumecraft_state_v1';
+const LS_SETTINGS_KEY = 'resumecraft_settings_v1';
+/* 启动期数据加载告警（损坏备份 / 解析失败），由 showLoadWarnings() 展示到界面 */
+let loadWarnings = [];
+
+/* 安全解析：永不抛错，也绝不明文吞掉错误（红线：禁止空 catch） */
+function safeParseJSON(raw, fallback){
+  if(raw==null || raw==='') return fallback;
+  try{ return JSON.parse(raw); }
+  catch(e){ console.warn('[ResumeCraft] 本地数据解析失败，已降级处理：', e && e.message); return fallback; }
+}
+/* 损坏数据先备份再降级，保证用户有机会找回 */
+function backupCorrupt(key, raw){
+  try{
+    const bak = key + '_corrupt_' + Date.now();
+    localStorage.setItem(bak, raw);
+    return bak;
+  }catch(e){ console.warn('[ResumeCraft] 备份损坏数据失败：', e && e.message); return null; }
+}
+/* 恢复默认设置并补齐缺字段 */
+function normalizeSettings(saved){
+  const s = Object.assign({accent:'#3b6ef6',layout:'single',theme:'glass',contentTheme:'clean',fontScale:100,density:'normal',
+    sectionOrder:null, sectionOrderAuto:true, show:{courses:true,honors:true,politics:true,age:true,office:true,photoMeta:true}}, saved);
+  if(s.theme==='light') s.theme='glass';
+  if(s.sectionOrderAuto===false && !Array.isArray(s.sectionOrder)) s.sectionOrderAuto=true;
+  if(!s.show || typeof s.show!=='object') s.show={courses:true,honors:true,politics:true,age:true,office:true,photoMeta:true};
+  s.show=Object.assign({courses:true,honors:true,politics:true,age:true,office:true,photoMeta:true}, s.show);
+  if(!Array.isArray(s.sectionOrder)||!s.sectionOrder.length) s.sectionOrder=['exp','proj','edu','skill','summary'];
+  if(!Array.isArray(s.customModules)) s.customModules=[];
+  return s;
+}
+/* 本地状态结构是否可用：至少要有一个版本对象 */
+function isValidState(st){
+  return !!(st && typeof st==='object' && !Array.isArray(st) && Array.isArray(st.versions) && st.versions.length
+    && st.versions.every(v=>v && typeof v==='object'));
+}
 
 function loadState(){
-  try{
-    const sr = localStorage.getItem('resumecraft_settings_v1');
-    if(sr){
-      const saved=JSON.parse(sr);
-      settings = Object.assign({accent:'#2f5edb',layout:'single',theme:'glass',contentTheme:'clean',fontScale:100,density:'normal',
-        sectionOrder:null, sectionOrderAuto:true,
-        show:{courses:true,honors:true,politics:true,age:true,office:true,photoMeta:true}}, saved);
-      if(settings.theme==='light') settings.theme='glass';
-      if(settings.sectionOrderAuto===false && !Array.isArray(settings.sectionOrder)) settings.sectionOrderAuto=true;
-      if(!settings.show) settings.show={courses:true,honors:true,politics:true,age:true,office:true,photoMeta:true};
-      settings.show=Object.assign({courses:true,honors:true,politics:true,age:true,office:true,photoMeta:true}, settings.show);
-      if(!Array.isArray(settings.sectionOrder)||!settings.sectionOrder.length) settings.sectionOrder=['exp','proj','edu','skill','summary'];
-      if(!Array.isArray(settings.customModules)) settings.customModules=[];
+  /* 设置：解析失败则退回默认，不留空 catch */
+  const sr = localStorage.getItem(LS_SETTINGS_KEY);
+  if(sr!=null && sr!==''){
+    const saved = safeParseJSON(sr, null);
+    if(saved && typeof saved==='object' && !Array.isArray(saved)){
+      settings = normalizeSettings(saved);
+    }else{
+      const bak = backupCorrupt(LS_SETTINGS_KEY, sr);
+      loadWarnings.push('界面设置数据已损坏' + (bak?'，已备份到 '+bak:'') + '，本次使用默认设置');
     }
-    const raw = localStorage.getItem(LS_KEY); if(raw) state = JSON.parse(raw);
-    if(state && !Array.isArray(state.applications)) state.applications=[];
-  }catch(e){}
+  }
+  /* 简历主数据：结构不合法时备份原文 + 明确告警，而不是静默换成示例 */
+  const raw = localStorage.getItem(LS_KEY);
+  if(raw!=null && raw!==''){
+    const parsed = safeParseJSON(raw, null);
+    const shapeOk = parsed!=null && typeof parsed==='object' && !Array.isArray(parsed) && Array.isArray(parsed.versions);
+    if(shapeOk && !isValidState(parsed) && parsed.versions.length){
+      /* 有版本但内容不是对象：真损坏，备份并告警 */
+      const bak = backupCorrupt(LS_KEY, raw);
+      loadWarnings.push('简历数据已损坏' + (bak?'，已备份到 '+bak:'') + '，已载入示例数据');
+      console.warn('[ResumeCraft] 本地简历数据不可用，已备份原文：', bak);
+    }else if(shapeOk){
+      /* 结构合法（含「合法但还没有任何版本」），直接使用；空版本会在下方载入示例 */
+      state = parsed;
+      if(!Array.isArray(state.applications)) state.applications=[];
+    }else{
+      /* JSON 都解析不出来，或根本不是带 versions 的对象 */
+      const bak = backupCorrupt(LS_KEY, raw);
+      loadWarnings.push('简历数据已损坏' + (bak?'，已备份到 '+bak:'') + '，已载入示例数据');
+      console.warn('[ResumeCraft] 本地简历数据不可用，已备份原文：', bak);
+    }
+  }
   if(!state.versions || !state.versions.length){
     // 内置示例
     const ex = buildExample();
@@ -1342,6 +1392,21 @@ function loadState(){
     state.activeVer = ex.id;
   }
 }
+/* 把启动告警展示到界面上（错误态），并允许用户关闭 */
+function showLoadWarnings(){
+  if(!loadWarnings.length) return;
+  const old = document.getElementById('bootBanner'); if(old) old.remove();
+  const box = document.createElement('div');
+  box.id = 'bootBanner';
+  box.className = 'boot-banner';
+  box.setAttribute('role','alert');
+  box.innerHTML = '<div class="boot-banner-in"><b>⚠️ 本地数据加载提示</b><div class="boot-list">'
+    + loadWarnings.map(w=>'<span>• '+w+'</span>').join('')
+    + '</div><div class="boot-acts"><span class="boot-hint">建议：到「更多 → 全量备份」导出 JSON 留底，或重新导入备份</span>'
+    + '<button type="button" class="top-btn ghost" onclick="dismissBootBanner()">知道了</button></div></div>';
+  (document.body||document.documentElement).appendChild(box);
+}
+function dismissBootBanner(){ const el=document.getElementById('bootBanner'); if(el) el.remove(); }
 let _dirty=false, _saveTimer=null;
 function saveState(){
   try{
@@ -1945,7 +2010,7 @@ function renderRoles(){
   el.innerHTML = html;
 }
 function setRole(id){
-  try{ closeSidebar(); }catch(e){}
+  try{ closeSidebar(); }catch(e){ console.warn("[ResumeCraft] ", e); }
   state.activeRole = id;
   // 同步当前版本的角色
   const v = getActiveVer();
@@ -1955,7 +2020,7 @@ function setRole(id){
   toast('已切换岗位：' + (ROLE_CATALOG.find(r=>r.id===id).name));
 }
 function setStage(stage){
-  try{ closeSidebar(); }catch(e){}
+  try{ closeSidebar(); }catch(e){ console.warn("[ResumeCraft] ", e); }
   if(stage!=='campus' && stage!=='social') return;
   const v=getActiveVer(); if(!v) return;
   v.stage=stage;
@@ -1989,7 +2054,7 @@ function createVersion(){
   saveState(); renderApp(); toast('已创建新版本');
 }
 function switchVersion(id){
-  try{ closeSidebar(); }catch(e){}
+  try{ closeSidebar(); }catch(e){ console.warn("[ResumeCraft] ", e); }
   if(!id){ id = (getActiveVer()||{}).id; }
   state.activeVer = id;
   const v = getActiveVer();
@@ -2055,8 +2120,8 @@ function renderEditor(){
   else if(currentTab==='proj') el.innerHTML = editProj(v);
   else if(currentTab==='skill') el.innerHTML = editSkill(v);
   else el.innerHTML = editSummary(v);
-  try{ bindListDnD(); }catch(e){}
-  try{ bindFieldLabels(el); }catch(e){}
+  try{ bindListDnD(); }catch(e){ console.warn("[ResumeCraft] ", e); }
+  try{ bindFieldLabels(el); }catch(e){ console.warn("[ResumeCraft] ", e); }
 }
 
 /* 无障碍（WCAG 1.3.1 / 3.3.2）：把 .field 内未绑定的 <label> 与相邻控件关联。
@@ -3046,7 +3111,7 @@ function bindListDnD(){
     item.addEventListener('dragstart', ev=>{
       item.classList.add('dragging');
       ev.dataTransfer.effectAllowed='move';
-      try{ ev.dataTransfer.setData('text/plain', item.dataset.idx||''); }catch(e){}
+      try{ ev.dataTransfer.setData('text/plain', item.dataset.idx||''); }catch(e){ console.warn("[ResumeCraft] ", e); }
     });
     item.addEventListener('dragend', ()=>{
       item.classList.remove('dragging');
@@ -3448,10 +3513,10 @@ function interviewItems(){
 function renderInterviewTab(){
   const v=getActiveVer()||{};
   const items=interviewItems();
-  let saved={}; try{ saved=JSON.parse(localStorage.getItem(ivKey())||'{}'); }catch(e){}
+  let saved={}; try{ saved=JSON.parse(localStorage.getItem(ivKey())||'{}'); }catch(e){ console.warn("[ResumeCraft] ", e); }
   const qKey=roleQKey(v.roleId||'backend');
   const qs=INTERVIEW_QA[qKey]||INTERVIEW_QA.hr;
-  let ans={}; try{ ans=JSON.parse(localStorage.getItem('resumecraft_qa_'+(v.roleId||'all'))||'{}'); }catch(e){}
+  let ans={}; try{ ans=JSON.parse(localStorage.getItem('resumecraft_qa_'+(v.roleId||'all'))||'{}'); }catch(e){ console.warn("[ResumeCraft] ", e); }
   return `
   <div class="liq-card">
     <h4>投递 / 面试自检清单 <span class="liq-pill">可勾选</span></h4>
@@ -3491,13 +3556,13 @@ function renderInterviewTab(){
 }
 function saveQa(i,val){
   const v=getActiveVer()||{}; const k='resumecraft_qa_'+(v.roleId||'all');
-  let ans={}; try{ ans=JSON.parse(localStorage.getItem(k)||'{}'); }catch(e){}
+  let ans={}; try{ ans=JSON.parse(localStorage.getItem(k)||'{}'); }catch(e){ console.warn("[ResumeCraft] ", e); }
   ans[i]=val; localStorage.setItem(k, JSON.stringify(ans));
 }
 function qaStorageKey(){ return 'resumecraft_qa_'+(((getActiveVer()||{}).roleId)||'all'); }
 function ivKey(){ return 'resumecraft_iv_'+getStage(getActiveVer())+'_'+((getActiveVer()||{}).roleId||'all'); }
 function ivCheck(i,checked){
-  let obj={}; try{ obj=JSON.parse(localStorage.getItem(ivKey())||'{}'); }catch(e){}
+  let obj={}; try{ obj=JSON.parse(localStorage.getItem(ivKey())||'{}'); }catch(e){ console.warn("[ResumeCraft] ", e); }
   obj[i]=checked; localStorage.setItem(ivKey(), JSON.stringify(obj));
 }
 function ivReset(){ localStorage.removeItem(ivKey()); renderWorkbench(); toast('清单已重置'); }
@@ -4041,6 +4106,7 @@ setInterval(()=>{ if(_dirty){ saveState(); setSaveHint('已自动保存'); } }, 
 
 /* ---------------- 启动 ---------------- */
 loadState();
+showLoadWarnings();
 applyAppearance();
 renderApp();
 bindTopIcons();
@@ -4155,7 +4221,7 @@ function initDialogA11y(){
           }
         }, 30);
       } else if(lastTrigger && document.contains(lastTrigger)){
-        try{ lastTrigger.focus(); }catch(e){}
+        try{ lastTrigger.focus(); }catch(e){ console.warn("[ResumeCraft] ", e); }
         lastTrigger = null;
       }
     }).observe(m, { attributes:true, attributeFilter:['class'] });
@@ -4190,13 +4256,13 @@ document.addEventListener('keydown', function(e){
 
 /* i18n：语言切换后重渲染数据驱动的列表（岗位/阶段/版本/顶栏/工作台） */
 function rcRerenderOnLang(){
-  try{ renderRoles(); }catch(e){}
-  try{ renderStage(); }catch(e){}
-  try{ renderVersions(); }catch(e){}
-  try{ updateTop(); }catch(e){}
-  try{ renderWorkbench(); }catch(e){}
-  try{ renderEditor(); }catch(e){}
-  try{ if(window.RC_I18N) RC_I18N.refresh(); }catch(e){}
+  try{ renderRoles(); }catch(e){ console.warn("[ResumeCraft] ", e); }
+  try{ renderStage(); }catch(e){ console.warn("[ResumeCraft] ", e); }
+  try{ renderVersions(); }catch(e){ console.warn("[ResumeCraft] ", e); }
+  try{ updateTop(); }catch(e){ console.warn("[ResumeCraft] ", e); }
+  try{ renderWorkbench(); }catch(e){ console.warn("[ResumeCraft] ", e); }
+  try{ renderEditor(); }catch(e){ console.warn("[ResumeCraft] ", e); }
+  try{ if(window.RC_I18N) RC_I18N.refresh(); }catch(e){ console.warn("[ResumeCraft] ", e); }
 }
 if(window.RC_I18N){ window.RC_I18N.onLangChange = rcRerenderOnLang; }
 document.addEventListener('rc:langchange', rcRerenderOnLang);
