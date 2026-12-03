@@ -695,6 +695,13 @@ body.dark .toast{background:#2a3040}
 .sheet.nyt h1{font-family:Georgia,serif;font-size:28px;font-weight:800;text-align:left;border-bottom:2px solid #111;padding-bottom:8px}
 .sheet.nyt h2{font-size:13px;letter-spacing:1px;text-transform:uppercase;color:#c00;border:none}
 .sheet.nyt .time{color:#999;font-style:italic}
+/* 9 招聘平台 recruiter：单栏模块化，对标 Boss 直聘/猎聘审美，HR 易扫、关键词前置 */
+.sheet.recruiter h1{font-size:24px;font-weight:800;letter-spacing:.5px;margin-bottom:2px}
+.sheet.recruiter .contact{background:#f2f5f9;padding:6px 10px;border-radius:4px;font-size:10.5px;line-height:1.6;color:#3a4453}
+.sheet.recruiter h2{background:var(--accent-soft);border-left:4px solid var(--accent);color:var(--accent);padding:5px 10px;font-size:13px;font-weight:700;letter-spacing:.5px;margin-top:18px;border-radius:0 3px 3px 0}
+.sheet.recruiter h3{font-weight:700;color:#1a1f2b}
+.sheet.recruiter .time{color:#7a8494;font-weight:600;font-variant-numeric:tabular-nums}
+.sheet.recruiter .badge{background:var(--accent);font-weight:600}
 
 /* ---------- 页码徽章 ---------- */
 .page-badge{

@@ -38,6 +38,7 @@ window.I18N_ZH = {
   'style.timeline': '时间线',
   'style.magazine': '杂志',
   'style.nyt': '头条分栏',
+  'style.recruiter': '招聘平台',
   'top.polishPlaceholder': '润色：更简洁 / 突出领导力',
   'top.polish': '润色',
   'top.polishTitle': '离线智能润色（Ctrl+Enter）',
