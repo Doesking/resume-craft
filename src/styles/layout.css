@@ -78,18 +78,28 @@
 .main{flex:1;display:flex;flex-direction:column;min-width:0}
 
 /* ---------- Topbar：56px，控件 34px，靠间距分组 ----------
- * padding-right 预留右上角悬浮语言切换器的位置，避免遮挡 PDF/Word */
+ * 双区布局：topbar 本身不滚动，拆为 .tb-left（可横向滚动）+ .tb-right（固定钉右）。
+ * 右侧组是 topbar 的直接 flex 子元素、不参与滚动，窄屏下左侧按钮滚走时它始终钉在右缘，
+ * 从根上消除「更多」与相邻按钮的重叠（v1 把 absolute 放进滚动容器，会被一起滚走故失效）。 */
 .topbar{
   background:var(--panel);
   border-bottom:1px solid var(--line);
   display:flex;align-items:center;gap:8px;
-  padding:0 104px 0 14px;min-height:56px;
+  padding:0 6px 0 14px;min-height:56px;
   position:relative;z-index:5;
   flex-wrap:nowrap;
-  overflow-x:auto;overflow-y:visible;
+  overflow:visible;
   transition:background var(--dur) var(--ease);
 }
 body.dark .topbar{background:var(--panel)}
+/* 左区：占满剩余宽度、自身横向滚动；min-width:0 是 flex 子项允许收缩到溢出的关键 */
+.tb-left{
+  flex:1 1 auto;min-width:0;
+  display:flex;align-items:center;gap:8px;
+  overflow-x:auto;overflow-y:visible;
+  scrollbar-width:none;
+}
+.tb-left::-webkit-scrollbar{display:none}
 .topbar .role-tag{
   background:var(--accent-soft);color:var(--accent-text);
   font-size:12px;font-weight:600;padding:0 11px;height:34px;
@@ -146,18 +156,14 @@ body.dark .top-btn.accent:hover{background:#fff}
 body.dark .top-btn.ghost{background:var(--panel-alt);color:var(--ink);border-color:var(--line-strong)}
 
 /* ---------- 顶栏右侧固定组 ----------
- * 把「更多」与 保存/PDF/Word 包进 .tb-right，用 position:absolute;right:0
- * 彻底脱离 flex 流、钉在工具栏右缘：无论左侧行多宽横向溢出，右侧组始终固定可见，
- * 从根上消除窄屏下「更多」与相邻按钮的重叠（原它们都在 overflow-x 流里被压盖）。
- * topbar 预留等宽右 padding，防左侧内容钻到按钮下方。glass 主题补不透明底。 */
+ * 作为 topbar 的直接 flex 子元素、flex:0 0 auto 不收缩，恒钉在工具栏右缘；
+ * 溢出压力全交给 .tb-left 吸收（它自己横向滚动），右侧组永不参与滚动也不被压盖。
+ * v1 用 position:absolute 但放在 overflow-x 滚动容器里会被一起滚走，故改为常规 flex 流。 */
 .tb-right{
-  position:absolute;right:0;top:0;bottom:0;z-index:6;
+  flex:0 0 auto;
   display:flex;align-items:center;gap:8px;
-  padding:0 12px 0 10px;
-  background:var(--panel);
+  padding:0 8px 0 10px;
 }
-body.glass .tb-right{background:var(--panel)}
-body.glass.dark .tb-right{background:var(--panel)}
 
 /* ---------- 更多菜单 ---------- */
 .more-wrap{position:relative;flex-shrink:0}
