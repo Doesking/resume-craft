@@ -103,6 +103,15 @@ window.I18N_ZH = {
   'jd.projects': '项目/经历',
   'jd.skills': '技能',
   'jd.fab': 'JD 匹配',
+  'jd.res.hitCount': '关键词命中',
+  'jd.res.hit': '已命中',
+  'jd.res.miss': '未覆盖',
+  'jd.res.extra': '额外优势',
+  'jd.res.extraHint': '额外优势 = 你具备、但该 JD 未要求的技能，投递其他岗位时可作为差异化亮点保留。',
+  'jd.res.none': '无',
+  'jd.res.none2': '无，很棒',
+  'jd.res.none3': '暂未识别到额外技能',
+  'jd.res.fixBtn': '一键把缺词写入润色建议',
 
   /* 导入弹窗 */
   'import.title': '导入已有简历',
@@ -360,6 +369,15 @@ window.I18N_EN = {
   'jd.projects': 'Projects/Experience',
   'jd.skills': 'Skills',
   'jd.fab': 'JD Match',
+  'jd.res.hitCount': 'Keyword match',
+  'jd.res.hit': 'Covered',
+  'jd.res.miss': 'Missing',
+  'jd.res.extra': 'Extra strengths',
+  'jd.res.extraHint': 'Extra strengths = skills you have that this JD did not ask for. Keep them as differentiators when applying to other roles.',
+  'jd.res.none': 'None',
+  'jd.res.none2': 'None, great',
+  'jd.res.none3': 'No extra skills detected',
+  'jd.res.fixBtn': 'Add missing keywords to polish suggestions',
 
   /* Import modal */
   'import.title': 'Import existing resume',
@@ -3011,28 +3029,29 @@ function rels(){ return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 /* ===== src/js/08-jd.js ===== */
 /* ---------------- JD 关键词匹配（对标求职社区高频需求） ---------------- */
 const JD_STOP = new Set(['的','了','和','与','或','等','及','有','对','在','中','为','并','可','能','会','要','需','熟悉','了解','掌握','优先','具备','经验','能力','相关','岗位','职责','要求','负责','工作','公司','团队','项目','开发','使用','以及','进行','完成','支持','参与','以上','学历','本科','硕士','应届','生','工作','描述','任职','条件','加分','项','良好','优秀','强','以上','年']);
+/* 技能词典：JD 抽词与「简历额外技能」识别共用（借 Reactive Resume ATS 三栏思路） */
+const JD_TECH_DICT=[
+  'Java','Spring','Spring Boot','Spring Cloud','MyBatis','MyBatis-Plus','Hibernate',
+  'MySQL','PostgreSQL','Oracle','MongoDB','Redis','Elasticsearch','ClickHouse',
+  'Kafka','RabbitMQ','RocketMQ','消息队列','Nacos','Zookeeper',
+  'Docker','Kubernetes','K8s','Jenkins','CI/CD','Git','GitLab','Linux','Nginx',
+  'Python','Go','Golang','C++','C#','Rust','PHP','Node.js','NestJS',
+  'JavaScript','TypeScript','Vue','React','Angular','Next.js','Vite','Webpack','Tailwind',
+  'HTML','CSS','小程序','UniApp','Flutter','Swift','Kotlin',
+  '微服务','分布式','高并发','高可用','性能优化','缓存','分库分表','负载均衡',
+  '接口开发','RESTful','RPC','gRPC','GraphQL','设计模式','数据结构','算法',
+  '单元测试','集成测试','自动化测试','接口测试','性能测试','测试用例','Selenium','JMeter','pytest','Postman',
+  '数据分析','机器学习','深度学习','NLP','推荐系统','特征工程','SQL','Hadoop','Spark','Flink',
+  '需求分析','PRD','项目管理','敏捷','Scrum','Axure','Figma','原型',
+  '产品运营','用户增长','数据分析','竞品分析','AB测试',
+  'HR','招聘','绩效','劳动法','Excel','财务分析','报销','审计'
+];
 function extractJdKeywords(text, limit){
   limit=limit||32;
   const raw=(text||'').replace(/\s+/g,' ');
   const rawL=raw.toLowerCase();
   const out=new Set();
-  const DICT=[
-    'Java','Spring','Spring Boot','Spring Cloud','MyBatis','MyBatis-Plus','Hibernate',
-    'MySQL','PostgreSQL','Oracle','MongoDB','Redis','Elasticsearch','ClickHouse',
-    'Kafka','RabbitMQ','RocketMQ','消息队列','Nacos','Zookeeper',
-    'Docker','Kubernetes','K8s','Jenkins','CI/CD','Git','GitLab','Linux','Nginx',
-    'Python','Go','Golang','C++','C#','Rust','PHP','Node.js','NestJS',
-    'JavaScript','TypeScript','Vue','React','Angular','Next.js','Vite','Webpack','Tailwind',
-    'HTML','CSS','小程序','UniApp','Flutter','Swift','Kotlin',
-    '微服务','分布式','高并发','高可用','性能优化','缓存','分库分表','负载均衡',
-    '接口开发','RESTful','RPC','gRPC','GraphQL','设计模式','数据结构','算法',
-    '单元测试','集成测试','自动化测试','接口测试','性能测试','测试用例','Selenium','JMeter','pytest','Postman',
-    '数据分析','机器学习','深度学习','NLP','推荐系统','特征工程','SQL','Hadoop','Spark','Flink',
-    '需求分析','PRD','项目管理','敏捷','Scrum','Axure','Figma','原型',
-    '产品运营','用户增长','数据分析','竞品分析','AB测试',
-    'HR','招聘','绩效','劳动法','Excel','财务分析','报销','审计'
-  ];
-  DICT.forEach(k=>{ if(rawL.includes(k.toLowerCase())) out.add(k); });
+  JD_TECH_DICT.forEach(k=>{ if(rawL.includes(k.toLowerCase())) out.add(k); });
   // English identifiers
   (raw.match(/[A-Za-z][A-Za-z0-9+.#/-]{2,24}/g)||[]).forEach(w=>{
     const k=w.replace(/^[./-]+|[./-]+$/g,'');
@@ -3079,6 +3098,21 @@ function resumeTextBlob(v, mode){
   }
   return parts.filter(Boolean).join(' ');
 }
+/* 从简历文本识别「技能词」（词典命中 + 英文标识符），用于第三栏「额外优势」。
+ * 只取结构化技能词，避免把普通叙述词当技能。 */
+function extractResumeSkills(blob){
+  const raw=(blob||'');
+  const rawL=raw.toLowerCase();
+  const out=new Set();
+  JD_TECH_DICT.forEach(k=>{ if(rawL.includes(k.toLowerCase())) out.add(k); });
+  (raw.match(/[A-Za-z][A-Za-z0-9+.#/-]{2,24}/g)||[]).forEach(w=>{
+    const k=w.replace(/^[./-]+|[./-]+$/g,'');
+    if(k.length<2||k.length>24) return;
+    if(/^(the|and|for|with|our|you|your|are|will|has|have|this|that|from|work|team|job|role|years|plus|etc)$/i.test(k)) return;
+    out.add(k);
+  });
+  return out;
+}
 function toggleJdPanel(force){
   const el=document.getElementById('jdPanel'); if(!el) return;
   const open = force===undefined ? el.style.display==='none' : !!force;
@@ -3117,20 +3151,41 @@ function runJdMatch(fromWorkbench){
   const total=kws.length||1;
   const score=Math.round(hits.length/total*100);
   const tone=score>=70?'#16a085':score>=45?'#e67e22':'#e74c3c';
+  // 第三栏「额外优势」：简历有、JD 未提的可迁移技能（借 Reactive Resume ATS）
+  const t=window.t||function(k,fb){return fb;};
+  const jdSet=new Set(kws.map(k=>k.toLowerCase()));
+  const extras=Array.from(extractResumeSkills(blob))
+    .filter(k=>!jdSet.has(k.toLowerCase()))
+    .sort((a,b)=>b.length-a.length).slice(0,18);
   const el=document.getElementById('jdResult');
   if(!el) return;
+  // 先拼好各栏 HTML，避免模板字面量深层嵌套（build 拼接后在部分引擎下解析异常）
+  const hitHtml = hits.length
+    ? hits.map(k=>'<span class="kw hit">'+esc(k)+'</span>').join('')
+    : '<span style="color:var(--muted)">'+t('jd.res.none','无')+'</span>';
+  const missHtml = misses.length
+    ? misses.map(k=>'<span class="kw miss">'+esc(k)+'</span>').join('')
+    : '<span style="color:var(--muted)">'+t('jd.res.none2','无，很棒')+'</span>';
+  const extraHtml = extras.length
+    ? extras.map(k=>'<span class="kw extra">'+esc(k)+'</span>').join('')
+    : '<span style="color:var(--muted)">'+t('jd.res.none3','暂未识别到额外技能')+'</span>';
+  const fixBtnHtml = misses.length
+    ? '<div style="margin-top:8px"><button class="row-btn" onclick="suggestJdFix()">'+t('jd.res.fixBtn','一键把缺词写入润色建议')+'</button></div>'
+    : '';
   el.innerHTML=`
     <div style="display:flex;align-items:center;gap:10px">
       <div class="score-ring" style="background:${tone}">${score}</div>
       <div style="flex:1;min-width:0">
-        <b>关键词命中 ${hits.length}/${kws.length}</b>
+        <b>${t('jd.res.hitCount','关键词命中')} ${hits.length}/${kws.length}</b>
         <div class="bar"><i style="width:${score}%"></i></div>
         <span style="color:var(--muted)">${score>=70?'匹配度较好，可再补强弱项':score>=45?'建议把缺词自然写进项目/技能':'缺词较多，重点补技能栈与项目描述'}</span>
       </div>
     </div>
-    <div style="margin-top:8px"><b>已命中：</b>${hits.length?hits.map(k=>`<span class="kw hit">${esc(k)}</span>`).join(''):'<span style="color:var(--muted)">无</span>'}</div>
-    <div style="margin-top:6px"><b>未覆盖：</b>${misses.length?misses.map(k=>`<span class="kw miss">${esc(k)}</span>`).join(''):'<span style="color:var(--muted)">无，很棒</span>'}</div>
-    ${misses.length?`<div style="margin-top:8px"><button class="row-btn" onclick="suggestJdFix()">一键把缺词写入润色建议</button></div>`:''}
+    <div style="margin-top:8px"><b>${t('jd.res.hit','已命中')}：</b>${hitHtml}</div>
+    <div style="margin-top:6px"><b>${t('jd.res.miss','未覆盖')}：</b>${missHtml}</div>
+    <div style="margin-top:6px"><b>${t('jd.res.extra','额外优势')}：</b>${extraHtml}</div>
+    <div style="margin-top:4px;font-size:11px;color:var(--muted)">${t('jd.res.extraHint','额外优势 = 你具备、但该 JD 未要求的技能，投递其他岗位时可作为差异化亮点保留。')}</div>
+    ${fixBtnHtml}
   `;
   const liqRes=document.getElementById('liqJdResult');
   if(liqRes) liqRes.innerHTML=el.innerHTML;

@@ -99,6 +99,15 @@ window.I18N_ZH = {
   'jd.projects': '项目/经历',
   'jd.skills': '技能',
   'jd.fab': 'JD 匹配',
+  'jd.res.hitCount': '关键词命中',
+  'jd.res.hit': '已命中',
+  'jd.res.miss': '未覆盖',
+  'jd.res.extra': '额外优势',
+  'jd.res.extraHint': '额外优势 = 你具备、但该 JD 未要求的技能，投递其他岗位时可作为差异化亮点保留。',
+  'jd.res.none': '无',
+  'jd.res.none2': '无，很棒',
+  'jd.res.none3': '暂未识别到额外技能',
+  'jd.res.fixBtn': '一键把缺词写入润色建议',
 
   /* 导入弹窗 */
   'import.title': '导入已有简历',
