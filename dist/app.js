@@ -246,6 +246,8 @@ window.I18N_ZH = {
   'tpl.productMagazine.desc': '杂志标题块，视觉冲击强，适合产品/运营',
   'tpl.anyNyt.name': '通用·头条分栏',
   'tpl.anyNyt.desc': '报纸标题风，适合需要“记忆点”的跨岗位投递',
+  'tpl.socialJobboard.name': '社招·招聘平台',
+  'tpl.socialJobboard.desc': '单栏模块化，关键词前置，HR 易扫，对标 Boss 直聘/猎聘',
   'a11y.skip': '跳到主要内容'
 };
 
@@ -493,6 +495,8 @@ window.I18N_EN = {
   'tpl.productMagazine.desc': 'Magazine-style headline block, visually strong, suits product or operations',
   'tpl.anyNyt.name': 'General · Newspaper Columns',
   'tpl.anyNyt.desc': 'Newspaper headline style, gives a memorable look across roles',
+  'tpl.socialJobboard.name': 'Job-board',
+  'tpl.socialJobboard.desc': 'Single-column modular, keywords up front, recruiter-friendly (Boss/Liepin style)',
   'a11y.skip': 'Skip to main content'
 };
 
@@ -3275,7 +3279,8 @@ const TEMPLATE_PACKS = [
   { id:'social-timeline', name:'社招·时间线', desc:'时间线节点，突出职业成长路径', stage:'social', contentTheme:'timeline', layout:'single', accent:'#e67e22', density:'normal', show:{courses:false} },
   { id:'social-sidebar', name:'社招·侧栏深色', desc:'左侧信息栏，技能突出，适合跳槽展示技术栈', stage:'social', contentTheme:'sidebar', layout:'single', accent:'#16a085', density:'normal', show:{courses:false,office:false} },
   { id:'product-magazine', name:'产品/非技术·杂志', desc:'杂志标题块，视觉冲击强，适合产品/运营', stage:'campus', contentTheme:'magazine', layout:'two', accent:'#e74c3c', density:'normal', show:{courses:true} },
-  { id:'any-nyt', name:'通用·头条分栏', desc:'报纸标题风，适合需要“记忆点”的跨岗位投递', stage:'social', contentTheme:'nyt', layout:'single', accent:'#c0392b', density:'normal', show:{courses:false} }
+  { id:'any-nyt', name:'通用·头条分栏', desc:'报纸标题风，适合需要“记忆点”的跨岗位投递', stage:'social', contentTheme:'nyt', layout:'single', accent:'#c0392b', density:'normal', show:{courses:false} },
+  { id:'social-jobboard', name:'社招·招聘平台', desc:'单栏模块化，关键词前置，HR 易扫，对标 Boss 直聘/猎聘', stage:'social', contentTheme:'recruiter', layout:'single', accent:'#0071e3', density:'normal', show:{courses:false,honors:false} }
 ];
 
 const PHRASE_BANK = [
