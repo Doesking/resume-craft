@@ -1,31 +1,29 @@
 /* ============================================================
-   ResumeCraft · Apple-minimal 设计重构（覆盖层）
-   - 纯 CSS 覆盖，加载于 themes/responsive 之后以胜级联
-   - 用 !important 压制主题类作用域（body.glass/.dark/.clean 等）
-     的高特异性组件规则——本文件定位是「设计系统覆盖层」，
-     目标就是无条件呈现 Apple 极简外观
+   ResumeCraft · Apple-minimal 设计（组件皮肤层）
+   - 本文件是「Apple 组件皮肤」，不再定义裸名变量——色值/圆角/阴影
+     全部来自 tokens.css 的 --rc-* 单一真源（2026-12-03 合并后）。
+   - 仍用 !important 压制主题类作用域（body.glass/.dark/.clean 等）
+     的高特异性组件规则，无条件呈现 Apple 极简外观
    - 白底 / #1d1d1f 文字 / #0071e3 唯一蓝 accent
    - 8px 圆角、底线输入框、极简阴影、紧排距、topbar 玻璃
    - 暗色映射 Apple 暗色（#000 底 / #1d1d1f 面 / #2997ff）
    - 零功能改动，可逆；回退只需移除本文件 link
+
+   【保留的两处变量桥接（必要，非回归）】
+   1) :root{--accent:var(--rc-accent) !important}
+      02-storage.js 的 applyAppearance() 在 <html> 上内联设置
+      --accent:settings.accent（默认 #2f5edb）。若去掉此 !important，
+      内联值会压过 base.css 的 --accent:var(--rc-accent)，主按钮将变
+      #2f5edb 而非 Apple 蓝 #0071e3（视觉回归）。用 var() 桥接让
+      --rc-accent 仍是真源：改 --rc-accent 立即反映到界面。
+   2) body.dark{--ring:var(--rc-ring) !important}
+      themes.css 的 body.dark 别名块未重声明 --ring，暗色焦点环
+      只能靠本桥接（否则继承 :root 亮值）。--rc-ring 仍是真源。
    ============================================================ */
 
-/* ---- 1. 语义 token 覆盖为 Apple 调色板 ---- */
+/* ---- 1. 桥接：--accent 真源（压过 JS 内联值） ---- */
 :root{
-  --bg:#f5f5f7 !important;              /* Apple 浅灰页面底 */
-  --panel:#ffffff !important;           /* 面板/卡片纯白 */
-  --ink:#1d1d1f !important;             /* Apple 近黑文字 */
-  --muted:rgba(0,0,0,.56) !important;   /* Apple 次级文字 */
-  --line:#d2d2d7 !important;            /* Apple 发丝灰分隔线 */
-  --line-2:#d2d2d7 !important;
-  --accent:#0071e3 !important;          /* Apple Blue——唯一彩色 accent */
-  --accent-soft:#e8f1fd !important;     /* Apple 蓝浅底 */
-  --accent-2:#0071e3 !important;        /* 原 teal 第二色 → 蓝 */
-  --radius:8px !important;              /* Apple 标准圆角 */
-  --radius-s:6px !important;            /* Apple 按钮圆角 */
-  --shadow:none !important;             /* Apple：无阴影 */
-  --shadow-hover:none !important;
-  --ring:0 0 0 3px rgba(0,113,227,.14) !important;
+  --accent:var(--rc-accent) !important;  /* 真源 tokens.css --rc-accent */
 }
 
 /* ---- 2. 全局字体：Apple 紧排距 ---- */
@@ -188,18 +186,10 @@ body.glass .btn-add{
 /* ---- 8. 焦点环：Apple 蓝（保持无障碍）---- */
 :focus-visible{outline:2px solid rgba(0,113,227,.6) !important;outline-offset:2px !important}
 
-/* ---- 9. 暗色：Apple 暗色映射 ---- */
+/* ---- 9. 暗色：仅桥接 --ring（themes.css body.dark 未重声明它） ---- */
 body.dark,
 [data-theme="dark"]{
-  --bg:#000000 !important;              /* Apple 纯黑 */
-  --panel:#1d1d1f !important;           /* Apple 近黑面板 */
-  --ink:#f5f5f7 !important;             /* Apple 白字 */
-  --muted:rgba(255,255,255,.56) !important;
-  --line:#3a3a3c !important;            /* Apple 暗发丝 */
-  --line-2:#3a3a3c !important;
-  --accent:#2997ff !important;          /* Apple 暗底亮蓝 */
-  --accent-soft:rgba(41,151,255,.16) !important;
-  --ring:0 0 0 3px rgba(41,151,255,.22) !important;
+  --ring:var(--rc-ring) !important;  /* 真源 tokens.css --rc-ring（暗色值） */
 }
 body.dark .card,
 [data-theme="dark"] .card{
