@@ -3,6 +3,8 @@
 > [English](./README_EN.md) · 简体中文
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+
+> 🎨 Design system: [DESIGN.md](./DESIGN.md)
 [![Offline](https://img.shields.io/badge/Offline-100%25-success.svg)](#隐私与安全)
 [![Zero Dependency](https://img.shields.io/badge/Dependencies-0-lightgrey.svg)](#技术说明)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](./CONTRIBUTING.md)
