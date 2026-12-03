@@ -48,6 +48,7 @@
   <div class="main">
     <div class="topbar" id="topbar">
       <button class="top-btn ghost side-toggle" id="sideToggle" onclick="toggleSidebar()" title="打开侧栏" data-i18n-title="top.openSidebar" aria-label="菜单">☰</button>
+      <div class="tb-left">
       <div class="role-tag" id="roleTag" title="当前岗位与求职阶段" data-i18n-title="top.currentRole"><span class="rt-txt" data-i18n="top.noRole">未选岗位</span></div>
       <input id="basicName" class="top-name" placeholder="姓名" data-i18n-placeholder="top.name" title="姓名（与表单同步）" data-i18n-title="top.nameSync" aria-label="姓名">
       <span class="tb-sep"></span>
@@ -75,6 +76,7 @@
         <button class="top-btn accent" onclick="openWorkbench('health')" title="体检 / 模板 / JD / 求职信 / 导出 / 投递" data-i18n-title="top.workbenchHint"><span class="btn-ic" data-icon="1"></span><span data-i18n="top.workbench">工作台</span></button>
       </div>
       <div class="spacer"></div>
+      </div>
       <div class="tb-right">
       <div class="more-wrap" id="moreWrap">
         <button class="top-btn ghost" id="moreBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="moreMenu" onclick="toggleMore(event)" data-i18n="menu.more">更多 ▾</button>
