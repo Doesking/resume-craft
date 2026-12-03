@@ -1575,7 +1575,7 @@ body.glass .top-btn.primary{
   body.glass .top-btn.primary:hover{
     box-shadow:none !important;
     transform:none !important;
-    background:#0077ed !important;
+    background:#0068cf !important; /* #0077ed 白字仅 4.32:1，低于 WCAG AA；加深为 #0068cf（5.42:1），见 DESIGN.md */
   }
 }
 .top-btn.ghost,
