@@ -58,6 +58,8 @@ window.I18N_EN = {
   'menu.import': 'Import existing resume',
   'menu.loadExample': 'Load example',
   'menu.autoOptimize': 'Auto optimize',
+  'menu.diffPolish': 'Diff polish',
+  'diff.title': '✍️ Diff Polish',
   'menu.star': 'STAR structure',
   'menu.jdKeywords': 'JD keyword match',
   'menu.group.output': 'OUTPUT',

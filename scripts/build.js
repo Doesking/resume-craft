@@ -31,6 +31,7 @@ const JS_SOURCES = [
   'src/js/09-workbench.js',
   'src/js/10-utils-boot.js',
   'src/js/11-jsonresume.js',
+  'src/js/12-diffpolish.js',
 ];
 
 /* ---- CSS：按层叠顺序。tokens 定义变量最先，responsive 媒体查询其后，

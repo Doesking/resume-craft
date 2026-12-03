@@ -85,6 +85,7 @@
           <button class="top-btn ghost" role="menuitem" onclick="closeMore();openImport()"><span class="btn-ic"></span><span data-i18n="menu.import">导入已有简历</span></button>
           <button class="top-btn ghost" role="menuitem" onclick="closeMore();openExamplePicker()" data-i18n="menu.loadExample">载入示例</button>
           <button class="top-btn accent" role="menuitem" onclick="closeMore();autoOptimizeAll()" data-i18n="menu.autoOptimize">一键自动优化</button>
+          <button class="top-btn ghost" role="menuitem" onclick="closeMore();openDiffPolish()" data-i18n="menu.diffPolish">差异式润色</button>
           <button class="top-btn ghost" role="menuitem" onclick="closeMore();applyStarToProjects()" data-i18n="menu.star">STAR 结构化</button>
           <button class="top-btn ghost" role="menuitem" onclick="closeMore();toggleJdPanel()" data-i18n="menu.jdKeywords">JD 关键词匹配</button>
           <div class="more-group" data-i18n="menu.group.output">产出</div>
@@ -207,6 +208,17 @@
       <button onclick="closeOptReport()" style="color:var(--muted);font-size:20px;line-height:1">×</button>
     </div>
     <div id="optReportBody"></div>
+  </div>
+</div>
+
+<!-- 差异式润色：逐条采纳不覆盖（借知遇 Polaris） -->
+<div class="modal-bg" role="dialog" aria-modal="true" aria-labelledby="diffPolishTitle" id="diffPolishModal" onclick="if(event.target===this)closeDiffPolish()">
+  <div class="modal" style="max-width:680px">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
+      <h3 id="diffPolishTitle" tabindex="-1" style="margin:0" data-i18n="diff.title">✍️ 差异式润色</h3>
+      <button onclick="closeDiffPolish()" style="color:var(--muted);font-size:20px;line-height:1">×</button>
+    </div>
+    <div id="diffPolishBody"></div>
   </div>
 </div>
 
