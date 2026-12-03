@@ -14,43 +14,48 @@
  * 自定义属性的继承值是**已计算定型的**：如果把 `--bg:var(--rc-bg)` 只写在
  * :root，后代 body.dark 再改 `--rc-bg` 不会回溯影响 :root 已算出的 `--bg`，
  * 暗色会静默失效（已用 Chrome 实测确认）。
+ *
+ * 【2026-12-03 合并 Apple 双层 token】原 apple.css 的裸名变量覆盖
+ * （--bg/--panel/--accent 等 94 处 !important）已并入本文件的 --rc-*，
+ * apple.css 降级为「组件皮肤层」，不再定义变量。仅两处桥接仍留在
+ * apple.css（见其注释）：--accent（JS 在 <html> 内联设置，需 !important
+ * 压过）与暗色 --ring（themes.css body.dark 未重声明）。
  * ============================================================= */
 
 :root {
   /* ---- 表面色 Surface ---- */
-  --rc-bg: #f3f5f9;          /* 页面底色：冷灰，衬托白色面板 */
+  --rc-bg: #f5f5f7;          /* Apple 浅灰页面底 */
   --rc-bg-deep: #eaedf4;     /* 预览区 / 更深一档的底色 */
-  --rc-panel: #ffffff;       /* 卡片 / 弹窗底色 */
+  --rc-panel: #ffffff;       /* 卡片 / 弹窗底色（Apple 纯白） */
   --rc-panel-alt: #f8fafc;   /* 次级面板底色（输入框、列表项） */
 
   /* ---- 文字色 Text ---- */
-  --rc-ink: #101828;         /* 主文字：蓝调近黑 */
+  --rc-ink: #1d1d1f;         /* Apple 近黑文字 */
   --rc-ink-2: #344054;       /* 次级文字 */
-  --rc-muted: #667085;       /* 辅助文字 */
+  --rc-muted: rgba(0, 0, 0, .56);   /* Apple 次级文字 */
 
   /* ---- 描边 Border ---- */
-  --rc-line: #e4e7ee;        /* 常规描边 */
-  --rc-line-strong: #d0d5e0; /* 输入框 / 加重描边 */
+  --rc-line: #d2d2d7;        /* Apple 发丝灰分隔线 */
+  --rc-line-strong: #d2d2d7; /* 输入框 / 加重描边（Apple 发丝灰，与常规同值） */
 
   /* ---- 品牌与状态 Brand & Status ----
    * --rc-accent 同时是简历内容默认强调色（accentPicker 可改）。
-   * 色阶取自同一蓝色 ramp：#2f5edb 作交互色时白字 5.61:1、
-   * 在 soft 底上 5.05:1，均过 WCAG AA；品牌曝光位（favicon/theme-color）
-   * 保留更亮的 #3b6ef6。 */
-  --rc-accent: #2f5edb;
+   * Apple Blue #0071e3：白字对比度 4.55:1，过 WCAG AA；accent-soft 底上
+   * 3.98:1（近 AA，深蓝 #0060df 可到 5.4:1）。暗底用 #2997ff（见 dark 块）。 */
+  --rc-accent: #0071e3;      /* Apple Blue——唯一彩色 accent */
   --rc-accent-hover: #2853c4;
   --rc-accent-solid: #2f5edb;   /* 实心按钮底（白字），与 accent 分离以便暗色单独调 */
-  --rc-accent-soft: #eef3ff;
-  --rc-accent-2: #0f8268;       /* 青绿：白字 4.76:1 */
+  --rc-accent-soft: #e8f1fd; /* Apple 蓝浅底 */
+  --rc-accent-2: #0071e3;    /* 原 teal 第二色 → Apple 蓝 */
   --rc-warn: #b45309;           /* 白字 5.02:1 */
   --rc-danger: #b91c1c;         /* 白字 6.47:1 */
   --rc-success: #0e7a63;        /* 作文字 5.28:1 */
 
   /* ---- 圆角 Radius ---- */
   --rc-radius-xs: 7px;       /* 小控件：chip / 微按钮 */
-  --rc-radius-sm: 9px;       /* 按钮 / 输入框 */
+  --rc-radius-sm: 6px;       /* Apple 按钮圆角 */
   --rc-radius-md: 11px;      /* 列表项 / 分组容器 */
-  --rc-radius-lg: 14px;      /* 卡片 / 面板 */
+  --rc-radius-lg: 8px;       /* Apple 标准圆角（卡片 / 面板） */
   --rc-radius-xl: 18px;      /* 弹窗 */
   --rc-radius-pill: 999px;   /* 胶囊标签 */
 
@@ -72,13 +77,13 @@
                   "PingFang SC", "Microsoft YaHei", sans-serif;
   --rc-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  /* ---- 阴影 Elevation（五档，低饱和蓝灰） ---- */
+  /* ---- 阴影 Elevation（Apple：无阴影；五档中仅保留深/极深供浮层） ---- */
   --rc-shadow-xs: 0 1px 2px rgba(16, 24, 40, .05);
-  --rc-shadow-sm: 0 1px 3px rgba(16, 24, 40, .08), 0 1px 2px rgba(16, 24, 40, .04);
-  --rc-shadow-md: 0 4px 8px -2px rgba(16, 24, 40, .08), 0 2px 4px -2px rgba(16, 24, 40, .04);
+  --rc-shadow-sm: none;      /* Apple：无阴影 */
+  --rc-shadow-md: none;      /* Apple：无阴影 */
   --rc-shadow-lg: 0 12px 16px -4px rgba(16, 24, 40, .08), 0 4px 6px -2px rgba(16, 24, 40, .03);
   --rc-shadow-xl: 0 24px 48px -12px rgba(16, 24, 40, .18);
-  --rc-ring: 0 0 0 3px rgba(59, 110, 246, .14);
+  --rc-ring: 0 0 0 3px rgba(0, 113, 227, .14);   /* Apple 蓝焦点环 */
 
   /* ---- 动效 Motion ---- */
   --rc-dur-fast: 0.12s;
@@ -92,25 +97,30 @@
 /* ---- 暗色：只覆盖真正变化的值，其余继承 :root ---- */
 body.dark,
 [data-theme="dark"] {
-  --rc-bg: #0f1218;
+  --rc-bg: #000000;              /* Apple 纯黑 */
   --rc-bg-deep: #0b0e14;
-  --rc-panel: #171b24;
+  --rc-panel: #1d1d1f;           /* Apple 近黑面板 */
   --rc-panel-alt: #1d222e;
-  --rc-ink: #e8ebf3;
+  --rc-ink: #f5f5f7;             /* Apple 白字 */
   --rc-ink-2: #c6cbd8;
-  --rc-muted: #8b93a7;
-  --rc-line: #262c3a;
-  --rc-line-strong: #333b4d;
+  --rc-muted: rgba(255, 255, 255, .56);  /* Apple 暗底次级文字 */
+  --rc-line: #3a3a3c;            /* Apple 暗发丝 */
+  --rc-line-strong: #3a3a3c;
   --rc-warn: #e0a14e;
   --rc-danger: #f05248;
-  --rc-accent: #7fa8ff;         /* 暗底文字/图标强调：on panel 6.45:1 */
-  --rc-accent-solid: #2f5edb;   /* 实心按钮仍用深蓝白字：5.61:1 */
-  --rc-accent-soft: rgba(59, 110, 246, 0.16);
+  --rc-accent: #2997ff;          /* Apple 暗底亮蓝 */
+  --rc-accent-solid: #2f5edb;    /* 实心按钮仍用深蓝白字：5.61:1 */
+  --rc-accent-soft: rgba(41, 151, 255, .16);
   --rc-shadow-xs: 0 1px 2px rgba(0, 0, 0, .3);
+  /* 暗色 --rc-shadow-sm/--rc-shadow-md 保留原值而非 none：apple.css 的
+   * :root{--shadow:none} 不作用于 body.dark——themes.css 在此重声明
+   * --shadow:var(--rc-shadow-sm)，故暗色阴影仍为下方实值。改为 none 会
+   * 改变 .tpl-card:hover 等暗色阴影（视觉变化）。 */
   --rc-shadow-sm: 0 1px 3px rgba(0, 0, 0, .35), 0 1px 2px rgba(0, 0, 0, .25);
   --rc-shadow-md: 0 4px 8px -2px rgba(0, 0, 0, .35), 0 2px 4px -2px rgba(0, 0, 0, .25);
   --rc-shadow-lg: 0 12px 16px -4px rgba(0, 0, 0, .4), 0 4px 6px -2px rgba(0, 0, 0, .25);
   --rc-shadow-xl: 0 24px 48px -12px rgba(0, 0, 0, .55);
+  --rc-ring: 0 0 0 3px rgba(41, 151, 255, .22);  /* Apple 暗底焦点环 */
 }
 
 /* ===== src/styles/base.css ===== */
@@ -1439,33 +1449,31 @@ liq-main,.liq-main{ max-height:min(72vh, 640px); }
 
 /* ===== src/styles/apple.css ===== */
 /* ============================================================
-   ResumeCraft · Apple-minimal 设计重构（覆盖层）
-   - 纯 CSS 覆盖，加载于 themes/responsive 之后以胜级联
-   - 用 !important 压制主题类作用域（body.glass/.dark/.clean 等）
-     的高特异性组件规则——本文件定位是「设计系统覆盖层」，
-     目标就是无条件呈现 Apple 极简外观
+   ResumeCraft · Apple-minimal 设计（组件皮肤层）
+   - 本文件是「Apple 组件皮肤」，不再定义裸名变量——色值/圆角/阴影
+     全部来自 tokens.css 的 --rc-* 单一真源（2026-12-03 合并后）。
+   - 仍用 !important 压制主题类作用域（body.glass/.dark/.clean 等）
+     的高特异性组件规则，无条件呈现 Apple 极简外观
    - 白底 / #1d1d1f 文字 / #0071e3 唯一蓝 accent
    - 8px 圆角、底线输入框、极简阴影、紧排距、topbar 玻璃
    - 暗色映射 Apple 暗色（#000 底 / #1d1d1f 面 / #2997ff）
    - 零功能改动，可逆；回退只需移除本文件 link
+
+   【保留的两处变量桥接（必要，非回归）】
+   1) :root{--accent:var(--rc-accent) !important}
+      02-storage.js 的 applyAppearance() 在 <html> 上内联设置
+      --accent:settings.accent（默认 #2f5edb）。若去掉此 !important，
+      内联值会压过 base.css 的 --accent:var(--rc-accent)，主按钮将变
+      #2f5edb 而非 Apple 蓝 #0071e3（视觉回归）。用 var() 桥接让
+      --rc-accent 仍是真源：改 --rc-accent 立即反映到界面。
+   2) body.dark{--ring:var(--rc-ring) !important}
+      themes.css 的 body.dark 别名块未重声明 --ring，暗色焦点环
+      只能靠本桥接（否则继承 :root 亮值）。--rc-ring 仍是真源。
    ============================================================ */
 
-/* ---- 1. 语义 token 覆盖为 Apple 调色板 ---- */
+/* ---- 1. 桥接：--accent 真源（压过 JS 内联值） ---- */
 :root{
-  --bg:#f5f5f7 !important;              /* Apple 浅灰页面底 */
-  --panel:#ffffff !important;           /* 面板/卡片纯白 */
-  --ink:#1d1d1f !important;             /* Apple 近黑文字 */
-  --muted:rgba(0,0,0,.56) !important;   /* Apple 次级文字 */
-  --line:#d2d2d7 !important;            /* Apple 发丝灰分隔线 */
-  --line-2:#d2d2d7 !important;
-  --accent:#0071e3 !important;          /* Apple Blue——唯一彩色 accent */
-  --accent-soft:#e8f1fd !important;     /* Apple 蓝浅底 */
-  --accent-2:#0071e3 !important;        /* 原 teal 第二色 → 蓝 */
-  --radius:8px !important;              /* Apple 标准圆角 */
-  --radius-s:6px !important;            /* Apple 按钮圆角 */
-  --shadow:none !important;             /* Apple：无阴影 */
-  --shadow-hover:none !important;
-  --ring:0 0 0 3px rgba(0,113,227,.14) !important;
+  --accent:var(--rc-accent) !important;  /* 真源 tokens.css --rc-accent */
 }
 
 /* ---- 2. 全局字体：Apple 紧排距 ---- */
@@ -1628,18 +1636,10 @@ body.glass .btn-add{
 /* ---- 8. 焦点环：Apple 蓝（保持无障碍）---- */
 :focus-visible{outline:2px solid rgba(0,113,227,.6) !important;outline-offset:2px !important}
 
-/* ---- 9. 暗色：Apple 暗色映射 ---- */
+/* ---- 9. 暗色：仅桥接 --ring（themes.css body.dark 未重声明它） ---- */
 body.dark,
 [data-theme="dark"]{
-  --bg:#000000 !important;              /* Apple 纯黑 */
-  --panel:#1d1d1f !important;           /* Apple 近黑面板 */
-  --ink:#f5f5f7 !important;             /* Apple 白字 */
-  --muted:rgba(255,255,255,.56) !important;
-  --line:#3a3a3c !important;            /* Apple 暗发丝 */
-  --line-2:#3a3a3c !important;
-  --accent:#2997ff !important;          /* Apple 暗底亮蓝 */
-  --accent-soft:rgba(41,151,255,.16) !important;
-  --ring:0 0 0 3px rgba(41,151,255,.22) !important;
+  --ring:var(--rc-ring) !important;  /* 真源 tokens.css --rc-ring（暗色值） */
 }
 body.dark .card,
 [data-theme="dark"] .card{
