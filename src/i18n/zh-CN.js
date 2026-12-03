@@ -59,6 +59,8 @@ window.I18N_ZH = {
   'menu.import': '导入已有简历',
   'menu.loadExample': '载入示例',
   'menu.autoOptimize': '一键自动优化',
+  'menu.diffPolish': '差异式润色',
+  'diff.title': '✍️ 差异式润色',
   'menu.star': 'STAR 结构化',
   'menu.jdKeywords': 'JD 关键词匹配',
   'menu.group.output': '产出',
