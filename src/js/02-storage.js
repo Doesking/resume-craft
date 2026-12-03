@@ -191,7 +191,57 @@ function buildExample(idx){
       ],
       projects:[{ name:'支付链路自动化平台', role:'测试负责人', tech:'Python + Pytest + Allure + Jenkins', start:'2023.01', end:'2024.06', goal:'覆盖收银、退款、对账等关键路径，降低人工回归成本。', actions:'设计分层用例与数据工厂；接入 CI 每日构建；建立失败归因看板。', results:'关键路径自动化覆盖率 85%+；误报率控制在 5% 以内。' }],
       skills:{ tech:'具备测试用例设计、接口/UI 自动化、性能测试与质量度量经验；熟练 Python/Pytest、Postman、JMeter；熟悉 CI/CD 与缺陷运营。', certs:'ISTQB 基础级', office:'擅长测试计划、风险分析与跨角色协同。' },
-      summary:'5 年测试/测开经验，熟悉金融与交易类业务；能把质量策略落到自动化与流程门禁，持续降低回归成本与线上风险。' }}
+      summary:'5 年测试/测开经验，熟悉金融与交易类业务；能把质量策略落到自动化与流程门禁，持续降低回归成本与线上风险。' }},
+    {role:'embedded', tpl:{ roleId:'embedded', stage:'social',
+      basic:{ name:'赵启明', phone:'133-0000-0000', email:'zhaoqiming@example.com', gender:'男', age:'30', politics:'群众', degree:'本科', school:'西安电子科技大学', major:'电子信息工程', gradYear:'2019', years:'5 年经验', city:'武汉', available:'一个月内', github:'https://github.com/zhaoqiming-mcu', blog:'', portfolio:'', photo:'' },
+      education:[{ school:'西安电子科技大学', major:'电子信息工程', degree:'本科', start:'2015.09', end:'2019.06', rank:'', gpa:'3.5 / 4.0', courses:'', honors:'' }],
+      experiences:[
+        { org:'某汽车电子公司', role:'嵌入式软件工程师', start:'2022.04', end:'至今', desc:'负责车身控制器（BCM）应用层开发，基于 NXP S32K + AUTOSAR 架构；主导 CAN 通信与诊断模块，完成 3 个车型项目量产交付，现场故障率下降 30%。' },
+        { org:'某消费电子公司', role:'嵌入式开发工程师', start:'2019.07', end:'2022.03', desc:'开发智能家电主控固件（STM32 + FreeRTOS）；实现 OTA 升级与低功耗管理，待机功耗降低 45%；配合硬件完成 EMC 整改。' }
+      ],
+      projects:[{ name:'车身控制器（BCM）应用层开发', role:'模块负责人', tech:'C + NXP S32K + AUTOSAR + CAN/LIN', start:'2023.02', end:'2024.05', goal:'交付符合 OEM 规范的车身控制模块，覆盖灯光、门锁、雨刮等逻辑。', actions:'基于 AUTOSAR 分层设计应用软件；实现 CAN 报文收发、UDS 诊断与 DTC 管理；编写单元测试并完成 HIL 台架验证。', results:'一次性通过 OEM 审核；量产装车 5 万+ 台，软件相关售后索赔接近于零。' }],
+      skills:{ tech:'熟练使用 C/C++ 进行嵌入式开发；掌握 STM32/NXP 等 MCU、FreeRTOS、CAN/UART/I2C/SPI；熟悉 AUTOSAR 架构、UDS 诊断与低功耗设计；会使用示波器/逻辑分析仪调试。', certs:'英语六级', office:'擅长技术文档编写、问题复盘与跨部门（硬件/测试）协作。' },
+      summary:'5 年嵌入式开发经验，深耕汽车电子与消费电子固件；熟悉从需求到量产的完整流程，重视代码规范、可测试性与现场可靠性。' }},
+    {role:'product', tpl:{ roleId:'product', stage:'social',
+      basic:{ name:'孙悦', phone:'132-0000-0000', email:'sunyue@example.com', gender:'女', age:'29', politics:'群众', degree:'本科', school:'武汉大学', major:'信息管理与信息系统', gradYear:'2020', years:'4 年经验', city:'深圳', available:'两周内', github:'', blog:'', portfolio:'', photo:'' },
+      education:[{ school:'武汉大学', major:'信息管理与信息系统', degree:'本科', start:'2016.09', end:'2020.06', rank:'', gpa:'3.6 / 4.0', courses:'', honors:'' }],
+      experiences:[
+        { org:'某 SaaS 公司', role:'高级产品经理', start:'2022.03', end:'至今', desc:'负责商家工作台从 0 到 1；通过埋点分析与用户访谈定位流失环节，改版后商家激活率提升 35%；推动需求评审与版本节奏规范化。' },
+        { org:'某电商公司', role:'产品经理', start:'2020.07', end:'2022.02', desc:'负责订单与售后流程优化；重构退款链路，客诉率下降 28%；协调研发/运营/客服落地 6 个版本迭代。' }
+      ],
+      projects:[{ name:'商家运营工作台', role:'产品负责人', tech:'Axure + 神策埋点 + SQL', start:'2023.05', end:'2024.09', goal:'为商家提供一站式经营分析工具，提升留存与 GMV。', actions:'拆解商家经营路径，定义核心指标看板；设计营销活动配置与数据回流；主导 3 轮灰度与可用性测试。', results:'商家月活提升 40%；使用工作台的商家 GMV 环比平均增长 18%。' }],
+      skills:{ tech:'具备需求分析、PRD 撰写、原型设计与项目排期能力；熟练使用 Axure/Figma、神策/GrowingIO、SQL 取数；熟悉 A/B 测试与数据分析。', certs:'NPDP 产品经理国际资格认证', office:'擅长跨部门沟通、向上汇报与用户研究。' },
+      summary:'4 年 B 端产品经验，擅长从数据与用户视角发现机会并推动落地；沟通协调能力强，能在资源有限下按节奏交付业务价值。' }},
+    {role:'ba', tpl:{ roleId:'ba', stage:'social',
+      basic:{ name:'何雅静', phone:'131-0000-0000', email:'heyajing@example.com', gender:'女', age:'27', politics:'群众', degree:'本科', school:'中南财经政法大学', major:'工商管理', gradYear:'2021', years:'3 年经验', city:'成都', available:'随时', github:'', blog:'', portfolio:'', photo:'' },
+      education:[{ school:'中南财经政法大学', major:'工商管理', degree:'本科', start:'2017.09', end:'2021.06', rank:'', gpa:'3.5 / 4.0', courses:'', honors:'' }],
+      experiences:[
+        { org:'某互联网公司', role:'商业分析师', start:'2022.06', end:'至今', desc:'负责业务线经营分析与预算管理；搭建月度经营看板，将人工报表耗时从 3 天压缩到半天；输出定价与补贴策略建议，毛利改善 2.3 个百分点。' },
+        { org:'某咨询公司', role:'分析师', start:'2021.07', end:'2022.05', desc:'参与 4 个零售/快消咨询项目；完成市场调研、竞品对标与财务建模，交付客户汇报材料。' }
+      ],
+      projects:[{ name:'经营分析看板与预算体系', role:'主要负责人', tech:'SQL + Tableau + Excel', start:'2023.03', end:'2023.12', goal:'统一业务口径，提升经营决策效率。', actions:'梳理核心指标字典与取数逻辑；搭建自动化看板与预警规则；组织跨部门口径对齐与培训。', results:'看板覆盖 5 条业务线，月度复盘会准备时间缩短 80%；异常预警平均提前 5 天发现。' }],
+      skills:{ tech:'熟练使用 SQL 进行数据提取与分析；掌握 Excel 建模、Tableau/Power BI 可视化；具备预算管理、经营复盘与商业分析框架经验。', certs:'英语六级', office:'擅长结构化表达、汇报材料撰写与跨团队协同。' },
+      summary:'3 年商业分析经验，熟悉互联网业务经营分析与预算流程；数据敏感、逻辑清晰，能把分析结论转化为可执行的业务建议。' }},
+    {role:'algo', tpl:{ roleId:'algo', stage:'social',
+      basic:{ name:'罗一鸣', phone:'130-0000-0000', email:'luoyiming@example.com', gender:'男', age:'28', politics:'群众', degree:'硕士', school:'中国科学技术大学', major:'计算机科学与技术', gradYear:'2021', years:'3 年经验', city:'北京', available:'一个月内', github:'https://github.com/luoyiming-algo', blog:'', portfolio:'', photo:'' },
+      education:[{ school:'中国科学技术大学', major:'计算机科学与技术', degree:'硕士', start:'2018.09', end:'2021.06', rank:'', gpa:'3.7 / 4.0', courses:'', honors:'研究生学业奖学金' }],
+      experiences:[
+        { org:'某推荐系统公司', role:'算法工程师', start:'2022.05', end:'至今', desc:'负责信息流召回与排序模型迭代；将排序模型升级为 DIN 注意力结构，CTR 提升 6.2%；优化特征工程与在线服务，推理耗时下降 35%。' },
+        { org:'某 AI 创业公司', role:'机器学习工程师', start:'2021.07', end:'2022.04', desc:'搭建用户画像与 Lookalike 扩量模型；用 XGBoost 替换规则策略，转化率提升 12%。' }
+      ],
+      projects:[{ name:'精排模型结构升级', role:'核心开发', tech:'Python + TensorFlow + Spark + CUDA', start:'2023.06', end:'2024.03', goal:'提升推荐精排 CTR 与 CVR 预估精度。', actions:'设计用户行为序列建模与多任务学习结构；重构特征管道并做线上 A/B；优化 embedding 与量化部署。', results:'CTR 相对提升 6.2%、CVR 提升 4.1%；单卡吞吐提升 1.5 倍。' }],
+      skills:{ tech:'熟练使用 Python、TensorFlow/PyTorch；掌握推荐/排序常用模型（DIN、MMoE）与特征工程；熟悉 Spark 数据处理、SQL、CUDA 与模型部署优化。', certs:'英语六级', office:'擅长实验设计、论文/技术调研与跨团队方案对齐。' },
+      summary:'3 年算法经验，专注推荐排序与模型落地；重视离线到线上一致性与推理性能，能独立推动模型从调研到全量上线。' }},
+    {role:'devops', tpl:{ roleId:'devops', stage:'social',
+      basic:{ name:'邓子豪', phone:'189-0000-0000', email:'dengzihao@example.com', gender:'男', age:'28', politics:'群众', degree:'本科', school:'华中科技大学', major:'计算机科学与技术', gradYear:'2020', years:'4 年经验', city:'广州', available:'两周内', github:'https://github.com/dengzihao-ops', blog:'', portfolio:'', photo:'' },
+      education:[{ school:'华中科技大学', major:'计算机科学与技术', degree:'本科', start:'2016.09', end:'2020.06', rank:'', gpa:'3.3 / 4.0', courses:'', honors:'' }],
+      experiences:[
+        { org:'某云计算公司', role:'DevOps 工程师', start:'2022.08', end:'至今', desc:'负责 200+ 节点 K8s 集群稳定性；建设 CI/CD 流水线，发布效率提升 3 倍；落地监控告警体系，平均故障恢复时间（MTTR）缩短 50%。' },
+        { org:'某游戏公司', role:'运维工程师', start:'2020.07', end:'2022.07', desc:'维护游戏服与数据库；编写自动化脚本，将开服流程从 4 小时压缩到 20 分钟；处理高负载与突发流量。' }
+      ],
+      projects:[{ name:'容器化与 CI/CD 平台建设', role:'平台负责人', tech:'K8s + Docker + Jenkins + Prometheus + Ansible', start:'2023.04', end:'2024.02', goal:'统一研发到上线的交付流程，提升发布效率与稳定性。', actions:'推动业务容器化并设计 Helm Chart；搭建 Jenkins 流水线与制品库；建设 Prometheus + Grafana 监控告警与值班机制。', results:'发布频率从周级提升到日级；线上故障 MTTR 从 40min 降到 18min。' }],
+      skills:{ tech:'熟练使用 Linux、Shell/Python 自动化；掌握 Docker、K8s、Jenkins、Ansible、Prometheus/Grafana；熟悉 Nginx、MySQL 运维与云平台（阿里云/AWS）。', certs:'CKA（Certified Kubernetes Administrator）', office:'擅长故障复盘、值班协作与运维规范文档建设。' },
+      summary:'4 年 DevOps/SRE 经验，专注容器化、CI/CD 与可观测性；以自动化和稳定性为导向，能支撑业务快速迭代下的高可用交付。' }}
   ];
   EXAMPLE_REFS=EXAMPLES;
   const src = EXAMPLES[idx===undefined ? 0 : (idx<0 ? (Math.random()*EXAMPLES.length)|0 : idx)].tpl;
