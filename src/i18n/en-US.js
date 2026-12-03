@@ -241,5 +241,7 @@ window.I18N_EN = {
   'tpl.productMagazine.desc': 'Magazine-style headline block, visually strong, suits product or operations',
   'tpl.anyNyt.name': 'General · Newspaper Columns',
   'tpl.anyNyt.desc': 'Newspaper headline style, gives a memorable look across roles',
+  'tpl.socialJobboard.name': 'Job-board',
+  'tpl.socialJobboard.desc': 'Single-column modular, keywords up front, recruiter-friendly (Boss/Liepin style)',
   'a11y.skip': 'Skip to main content'
 };

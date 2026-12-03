@@ -242,5 +242,7 @@ window.I18N_ZH = {
   'tpl.productMagazine.desc': '杂志标题块，视觉冲击强，适合产品/运营',
   'tpl.anyNyt.name': '通用·头条分栏',
   'tpl.anyNyt.desc': '报纸标题风，适合需要“记忆点”的跨岗位投递',
+  'tpl.socialJobboard.name': '社招·招聘平台',
+  'tpl.socialJobboard.desc': '单栏模块化，关键词前置，HR 易扫，对标 Boss 直聘/猎聘',
   'a11y.skip': '跳到主要内容'
 };
