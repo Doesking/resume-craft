@@ -65,6 +65,7 @@ window.I18N_ZH = {
   'menu.smartWorkbench': '智能工作台',
   'menu.exportCenter': '导出中心',
   'menu.exportMd': '导出 Markdown',
+  'menu.exportJR': '导出 JSON Resume',
   'menu.applyAssistant': '投递助手',
   'menu.group.data': '数据与帮助',
   'menu.backup': '备份数据',

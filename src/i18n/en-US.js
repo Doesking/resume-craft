@@ -64,6 +64,7 @@ window.I18N_EN = {
   'menu.smartWorkbench': 'Smart workbench',
   'menu.exportCenter': 'Export center',
   'menu.exportMd': 'Export Markdown',
+  'menu.exportJR': 'Export JSON Resume',
   'menu.applyAssistant': 'Application assistant',
   'menu.group.data': 'DATA & HELP',
   'menu.backup': 'Backup data',

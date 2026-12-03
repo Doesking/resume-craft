@@ -123,6 +123,18 @@ function handleDrop(ev){
 function handleImportFile(fileList){
   const file=fileList && fileList[0]; if(!file) return;
   const name=(file.name||'').toLowerCase();
+  if(name.endsWith('.json')){
+    const r=new FileReader();
+    r.onload=e=>{
+      try{
+        const obj=JSON.parse(e.target.result);
+        if(isJSONResume(obj)){ importJSONResume(obj); }
+        else if(obj && Array.isArray(obj.versions)){ restoreData(obj); }
+        else { toast('JSON 格式可识别，但既非 JSON Resume 也非本应用备份'); }
+      }catch(err){ toast('JSON 解析失败：'+err.message); }
+    };
+    r.readAsText(file); return;
+  }
   if(name.endsWith('.txt')){
     const r=new FileReader(); r.onload=e=>doImportText(e.target.result); r.readAsText(file); return;
   }
