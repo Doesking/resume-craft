@@ -2563,6 +2563,37 @@ function buildColumns(edu,proj,exp,skill,summary,stage){
   return renderKeys(order) + (customs.length?customHtml:'');
 }
 /* ---------------- 渲染：预览 ---------------- */
+/* ---------------- 技能可视化（借鉴 AltaCV 技能条，纯 HTML/CSS，文本仍可被 ATS 解析） ----------------
+ * 把 skills.tech 按分隔符拆成条目，渲染为「技能名 + proficiency 进度条」。
+ * 熟练度按出现顺序递减（用户通常把最熟的写在前面），可用「精通/熟练/熟悉/了解」词显式定级。
+ * 不用 canvas/SVG 图片，技能文字保留在 DOM 里，ATS 仍能抓取。
+ */
+function parseSkillEntries(tech){
+  return String(tech||'')
+    .split(/[、,，;；/\n]+/)
+    .map(s=>s.trim())
+    .filter(Boolean);
+}
+function renderSkillBars(tech){
+  const entries=parseSkillEntries(tech);
+  if(!entries.length) return '';
+  const LEVELS=[{re:/精通|精通掌握/,v:95},{re:/熟练|熟悉|掌握/,v:82},{re:/了解|基础/,v:60}];
+  const n=entries.length;
+  const bars=entries.map((raw,i)=>{
+    let name=raw, val=0;
+    for(const L of LEVELS){ if(L.re.test(raw)){ val=L.v; name=raw.replace(L.re,'').trim()||raw; break; } }
+    if(!val) val=Math.round(90 - (i/(Math.max(n-1,1)))*30); // 无显式定级：90→60 递减
+    val=Math.max(45,Math.min(97,val));
+    return { name:name||raw, val };
+  });
+  const items=bars.map(b=>`
+    <div class="skill-bar-row">
+      <span class="sb-name">${esc(b.name)}</span>
+      <span class="sb-track"><i class="sb-fill" style="width:${b.val}%"></i></span>
+    </div>`).join('');
+  return `<div class="skill-bars">${items}</div>`;
+}
+
 function renderPreview(){
   const v=getActiveVer(); const sheet=document.getElementById('sheet'); if(!v||!sheet) return;
   const b=v.basic||{};
@@ -2595,7 +2626,13 @@ function renderPreview(){
   });
 
   let skillHtml='';
-  if(v.skills.tech) skillHtml+=`<p><b>专业：</b>${esc(v.skills.tech)}</p>`;
+  if(v.skills.tech){
+    if(settings.show.skillBars!==false){
+      skillHtml+=renderSkillBars(v.skills.tech);
+    }else{
+      skillHtml+=`<p><b>专业：</b>${esc(v.skills.tech)}</p>`;
+    }
+  }
   if(v.skills.certs) skillHtml+=`<p><b>证书：</b>${esc(v.skills.certs)}</p>`;
   if(v.skills.office && settings.show.office!==false) skillHtml+=`<p><b>办公：</b>${esc(v.skills.office)}</p>`;
 
@@ -3307,7 +3344,7 @@ function renderKnobs(){
   </div>
   <div class="knob-row" style="margin-top:8px">
     <span style="font-size:11px;color:var(--muted)">模块显隐</span>
-    ${[['courses','核心课程'],['honors','荣誉竞赛'],['politics','政治面貌'],['age','年龄'],['office','办公能力']].map(([k,label])=>{
+    ${[['courses','核心课程'],['honors','荣誉竞赛'],['politics','政治面貌'],['age','年龄'],['office','办公能力'],['skillBars','技能条形图']].map(([k,label])=>{
       const on=!(settings.show && settings.show[k]===false);
       return `<span class="toggle-chip ${on?'on':''}" onclick="toggleShow('${k}')">${on?'✓ ':''}${label}</span>`;
     }).join('')}
