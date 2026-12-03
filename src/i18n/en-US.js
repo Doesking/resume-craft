@@ -98,6 +98,15 @@ window.I18N_EN = {
   'jd.projects': 'Projects/Experience',
   'jd.skills': 'Skills',
   'jd.fab': 'JD Match',
+  'jd.res.hitCount': 'Keyword match',
+  'jd.res.hit': 'Covered',
+  'jd.res.miss': 'Missing',
+  'jd.res.extra': 'Extra strengths',
+  'jd.res.extraHint': 'Extra strengths = skills you have that this JD did not ask for. Keep them as differentiators when applying to other roles.',
+  'jd.res.none': 'None',
+  'jd.res.none2': 'None, great',
+  'jd.res.none3': 'No extra skills detected',
+  'jd.res.fixBtn': 'Add missing keywords to polish suggestions',
 
   /* Import modal */
   'import.title': 'Import existing resume',

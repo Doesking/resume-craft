@@ -89,8 +89,11 @@ body.dark .page-badge .pill{background:rgba(27,31,43,.88);border-color:rgba(255,
 .kw{display:inline-block;margin:2px 4px 2px 0;padding:2px 9px;border-radius:10px;font-size:11px;font-weight:500}
 .kw.hit{background:rgba(22,160,133,.1);color:#0e7a63;border:1px solid rgba(22,160,133,.25)}
 .kw.miss{background:rgba(220,38,38,.06);color:#b91c1c;border:1px solid rgba(220,38,38,.22)}
+/* 额外优势：简历有、JD 未提的可迁移技能（借 Reactive Resume ATS 三栏） */
+.kw.extra{background:rgba(37,99,235,.08);color:#1d4ed8;border:1px solid rgba(37,99,235,.22)}
 body.dark .kw.hit{color:#2ecc9f}
 body.dark .kw.miss{color:#ff7b72}
+body.dark .kw.extra{color:#7fb0ff}
 
 .knob-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
 .knob-row label{font-size:11px;color:var(--muted);display:inline-flex;align-items:center;gap:4px}
