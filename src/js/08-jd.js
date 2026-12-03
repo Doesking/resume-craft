@@ -264,7 +264,7 @@ function renderKnobs(){
   </div>
   <div class="knob-row" style="margin-top:8px">
     <span style="font-size:11px;color:var(--muted)">模块显隐</span>
-    ${[['courses','核心课程'],['honors','荣誉竞赛'],['politics','政治面貌'],['age','年龄'],['office','办公能力']].map(([k,label])=>{
+    ${[['courses','核心课程'],['honors','荣誉竞赛'],['politics','政治面貌'],['age','年龄'],['office','办公能力'],['skillBars','技能条形图']].map(([k,label])=>{
       const on=!(settings.show && settings.show[k]===false);
       return `<span class="toggle-chip ${on?'on':''}" onclick="toggleShow('${k}')">${on?'✓ ':''}${label}</span>`;
     }).join('')}

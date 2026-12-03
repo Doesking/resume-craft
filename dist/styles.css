@@ -770,6 +770,14 @@ body.dark .kw.hit{color:#2ecc9f}
 body.dark .kw.miss{color:#ff7b72}
 body.dark .kw.extra{color:#7fb0ff}
 
+/* ---------- 技能可视化（借 AltaCV 技能条，纯 CSS，文本仍可被 ATS 解析） ---------- */
+.skill-bars{margin:2px 0}
+.skill-bar-row{display:flex;align-items:center;gap:8px;margin:3px 0}
+.skill-bar-row .sb-name{flex:0 0 auto;min-width:64px;max-width:38%;font-size:10.5px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.skill-bar-row .sb-track{flex:1 1 auto;height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.skill-bar-row .sb-fill{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));border-radius:3px}
+body.dark .skill-bar-row .sb-name{color:var(--ink-2)}
+
 .knob-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
 .knob-row label{font-size:11px;color:var(--muted);display:inline-flex;align-items:center;gap:4px}
 .knob-row select,.knob-row input[type=range]{height:30px;border:1px solid var(--line-strong);border-radius:8px;background:var(--panel);font-size:12px;padding:0 6px;color:var(--ink)}
