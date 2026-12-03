@@ -37,6 +37,7 @@ window.I18N_EN = {
   'style.timeline': 'Timeline',
   'style.magazine': 'Magazine',
   'style.nyt': 'NYT columns',
+  'style.recruiter': 'Job-board',
   'top.polishPlaceholder': 'Polish: more concise / highlight leadership',
   'top.polish': 'Polish',
   'top.polishTitle': 'Offline smart polish (Ctrl+Enter)',
