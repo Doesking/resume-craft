@@ -157,6 +157,55 @@ function renderPageBadge(){
   `;
 }
 
+/* ---------------- 一页自动适配（借鉴 OpenResume smart spacing engine，纯前端零依赖） ----------------
+ * 思路：复用现有 estimatePages() / setFontScale() / setDensity()，
+ * 异步逐步收紧字号 → 行距，每步等 DOM 重排后再测页数，直到恰好 1 页或到底。
+ * 不改内容、不隐藏模块（避免伤 ATS 与信息完整性），只动排版参数。
+ */
+let __fitRunning=false;
+async function autoFitOnePage(){
+  if(__fitRunning) return;
+  const v=getActiveVer(); if(!v){ toast('暂无简历数据'); return; }
+  const t=window.t||function(k,fb){return fb;};
+  if(estimatePages()<=1){ toast(t('fit.already','已经是一页，无需适配')); return; }
+  __fitRunning=true;
+  const btn=document.getElementById('fitBtn');
+  if(btn){ btn.disabled=true; btn.textContent=t('fit.running','适配中…'); }
+  const steps=[];
+  const wait=(ms)=>new Promise(r=>setTimeout(r,ms));
+  const origFont=settings.fontScale||100, origDensity=settings.density||'normal';
+
+  // 1) 逐档降字号（→ 85）
+  const scales=[100,95,90,85];
+  for(const s of scales){
+    if(estimatePages()<=1) break;
+    if((settings.fontScale||100)>s){
+      setFontScale(s); steps.push(t('fit.step.font','字号 ')+' '+s+'%');
+      await wait(120);
+    }
+  }
+  // 2) 仍超页 → 行距改紧凑
+  if(estimatePages()>1 && settings.density!=='tight'){
+    setDensity('tight'); steps.push(t('fit.step.density','行距紧凑'));
+    await wait(120);
+  }
+  // 3) 紧凑下再兜底降一档字号
+  if(estimatePages()>1 && (settings.fontScale||100)>85){
+    setFontScale(85); steps.push(t('fit.step.font','字号 ')+' 85%');
+    await wait(120);
+  }
+
+  const pages=estimatePages();
+  __fitRunning=false;
+  if(btn){ btn.disabled=false; btn.textContent=t('fit.btn','一页适配'); }
+  if(pages<=1){
+    toast(t('fit.done','已适配到一页')+'（'+steps.join(' → ')+'）');
+  }else{
+    setFontScale(origFont); setDensity(origDensity);
+    toast(t('fit.fail','内容较多，最紧排版仍约 ')+pages+t('fit.fail.tail',' 页；已还原排版，建议精简与目标岗位无关的经历'));
+  }
+}
+
 /* ---------------- 排版微调 UI（注入基本信息卡底部） ---------------- */
 function renderKnobs(){
   return `
@@ -174,6 +223,7 @@ function renderKnobs(){
         <option value="loose" ${settings.density==='loose'?'selected':''}>宽松</option>
       </select>
     </label>
+    <button id="fitBtn" class="row-btn" data-i18n="fit.btn" onclick="autoFitOnePage()" style="margin-left:6px">一页适配</button>
   </div>
   <div class="knob-row" style="margin-top:8px">
     <span style="font-size:11px;color:var(--muted)">模块显隐</span>

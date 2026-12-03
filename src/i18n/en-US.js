@@ -243,5 +243,13 @@ window.I18N_EN = {
   'tpl.anyNyt.desc': 'Newspaper headline style, gives a memorable look across roles',
   'tpl.socialJobboard.name': 'Job-board',
   'tpl.socialJobboard.desc': 'Single-column modular, keywords up front, recruiter-friendly (Boss/Liepin style)',
+  'fit.btn': 'Fit to one page',
+  'fit.running': 'Fitting…',
+  'fit.already': 'Already one page, no need to fit',
+  'fit.step.font': 'Font',
+  'fit.step.density': 'Tight spacing',
+  'fit.done': 'Fitted to one page',
+  'fit.fail': 'Too much content — still about ',
+  'fit.fail.tail': ' page(s) at tightest spacing. Reverted; trim roles unrelated to the target job.',
   'a11y.skip': 'Skip to main content'
 };

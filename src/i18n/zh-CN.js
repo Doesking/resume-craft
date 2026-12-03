@@ -244,5 +244,13 @@ window.I18N_ZH = {
   'tpl.anyNyt.desc': '报纸标题风，适合需要“记忆点”的跨岗位投递',
   'tpl.socialJobboard.name': '社招·招聘平台',
   'tpl.socialJobboard.desc': '单栏模块化，关键词前置，HR 易扫，对标 Boss 直聘/猎聘',
+  'fit.btn': '一页适配',
+  'fit.running': '适配中…',
+  'fit.already': '已经是一页，无需适配',
+  'fit.step.font': '字号',
+  'fit.step.density': '行距紧凑',
+  'fit.done': '已适配到一页',
+  'fit.fail': '内容较多，最紧排版仍约 ',
+  'fit.fail.tail': ' 页；已还原排版，建议精简与目标岗位无关的经历',
   'a11y.skip': '跳到主要内容'
 };
