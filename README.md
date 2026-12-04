@@ -59,7 +59,7 @@
 | **临时预览** | 也可任意 `python3 -m http.server` 本地预览 |
 
 ```bash
-git clone <本仓库地址>
+git clone https://github.com/Doesking/resume-craft.git
 cd resume-craft
 python3 -m http.server 8765
 # 打开 http://127.0.0.1:8765
