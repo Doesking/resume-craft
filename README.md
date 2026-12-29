@@ -20,6 +20,10 @@
 
 ![简历工坊界面概览](./docs/screenshot-overview.png)
 
+| 校招模式 | 社招模式 |
+|---|---|
+| ![校招模式界面](./docs/screenshot-campus.png) | ![社招模式界面](./docs/screenshot-social.png) |
+
 > 欢迎 Star / Issue / PR，一起打磨。请先阅读 [CREDITS.md](./CREDITS.md) 了解版权与借鉴声明，避免纠纷。
 
 ---
@@ -125,10 +129,12 @@ resume-craft/
 │   └── styles/          # 设计令牌与样式
 ├── tests/               # 冒烟测试与 i18n 回归测试
 ├── README.md            # 本文件
+├── README_EN.md         # 英文版 README
+├── work/                # 样例文件（sample.docx）
 ├── CREDITS.md           # 版权 / 借鉴 / 依赖声明
 ├── CONTRIBUTING.md      # 贡献指南
 ├── LICENSE              # MIT
-├── .github/workflows/   # GitHub Pages 发布
+├── .github/workflows/   # CI（ci.yml）与 GitHub Pages 发布（pages.yml）
 └── docs/                # 界面截图
 ```
 
