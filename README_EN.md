@@ -60,7 +60,7 @@ description → tailor one version per role → prepare for interviews → expor
 | **Local preview** | Or run `python3 -m http.server` for a temporary preview |
 
 ```bash
-git clone <repo-url>
+git clone https://github.com/Doesking/resume-craft.git
 cd resume-craft
 python3 -m http.server 8765
 # open http://127.0.0.1:8765
